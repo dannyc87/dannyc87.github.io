@@ -635,6 +635,136 @@
       gap: 18px;
     }
 
+    /* Embedded SVG Asset Frame (EmberTide) */
+    .asset-frame {
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c0c0f;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .asset-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    /* Interactive Character Carousel (Claude Output Styles) */
+    .style-carousel {
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c0c0f;
+      padding: 16px 18px;
+    }
+
+    .carousel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .carousel-prompt {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .carousel-prompt strong {
+      color: var(--accent-bright);
+      font-weight: 500;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .carousel-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .carousel-arrow:hover {
+      border-color: var(--accent-border);
+      color: #ffe4e6;
+      background: var(--accent-soft);
+    }
+
+    .character-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .char-tab {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .char-tab:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .char-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #ffe4e6;
+    }
+
+    .carousel-stage {
+      min-height: 116px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 2px solid var(--accent-bright);
+    }
+
+    .carousel-char-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .carousel-sample {
+      font-size: 13.5px;
+      color: #e4e4e7;
+      line-height: 1.62;
+    }
+
+    .carousel-sample em { color: #fda4af; font-style: italic; }
+
     /* Footer */
     footer {
       margin-top: 64px;
@@ -793,7 +923,7 @@
             <span class="lens-badge" data-i18n="mpBadge">Technique + Tech</span>
             <span class="vis-badge" data-i18n="visPrivateOrg">Private Org Platform · Case Study</span>
           </div>
-          <span class="vis-badge">2026 · Bolster / Credit Saint</span>
+          <span class="vis-badge" data-i18n="mpYearBadge">2026 · Internal AI Platform</span>
         </div>
 
         <h2 class="project-title" data-i18n="mpTitle">Claude Code Plugin Marketplace</h2>
@@ -907,6 +1037,10 @@
           A dark developer theme family (teal → ember gradient) engineered from <strong>one OKLCH-verified colour palette</strong> and generated cleanly across <strong>11+ targets</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, JetBrains IDEs, and the Claude desktop app.
         </p>
 
+        <div class="asset-frame">
+          <img src="./assets/embertide-palette.svg" alt="EmberTide OKLCH dark theme colour palette" loading="lazy" />
+        </div>
+
         <blockquote class="takeaway" data-i18n="etTakeaway">
           "Define the truth once, verify contrast perceptually, and generate every target automatically."
         </blockquote>
@@ -946,65 +1080,103 @@
         </div>
       </article>
 
-      <!-- Compact Grid: Faena + Claude Output Styles -->
-      <div class="compact-grid">
-        <!-- 05 / FAENA -->
-        <article class="project-card spotlight" data-lenses="philosophy tech">
-          <div class="card-top">
-            <div class="badge-row">
-              <span class="lens-badge" data-i18n="fnBadge">Philosophy</span>
-              <span class="vis-badge" data-i18n="visPrivate">Private Repo</span>
+      <!-- 05 / CLAUDE OUTPUT STYLES (Interactive 5-Character Carousel) -->
+      <article class="project-card spotlight" data-lenses="technique philosophy">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="csBadge">Technique + Philosophy</span>
+            <span class="vis-badge public" data-i18n="visPublic">Public · Open Source</span>
+          </div>
+          <span class="vis-badge">2026 · Claude Code</span>
+        </div>
+
+        <h2 class="project-title">Claude Output Styles</h2>
+        <div class="project-angle" data-i18n="csAngle">Behavioral &amp; Communication Presets · Severity Scaling · 5 Character Personas</div>
+
+        <p class="project-summary" data-i18n-html="csSummary">
+          Open-source collection of custom output styles for <strong>Claude Code</strong>—structured system prompts that tune agent tone, signal-to-noise ratio, and severity-scaled behavior while keeping technical guidance razor-sharp. Try the same debugging prompt across all five presets below:
+        </p>
+
+        <!-- Interactive 5-Character Carousel -->
+        <div class="style-carousel" id="styleCarousel">
+          <div class="carousel-top">
+            <span class="carousel-prompt" data-i18n-html="carouselPrompt"><strong>$ prompt:</strong> "Auth middleware is timing out in production — found an unawaited DB call."</span>
+            <div class="carousel-controls">
+              <button class="carousel-arrow" id="prevStyleBtn" type="button" aria-label="Previous style">←</button>
+              <button class="carousel-arrow" id="nextStyleBtn" type="button" aria-label="Next style">→</button>
             </div>
-            <span class="vis-badge">macOS · Swift</span>
           </div>
 
-          <h2 class="project-title">Faena</h2>
-          <div class="project-angle" data-i18n="fnAngle">Calm Native macOS Time Tracking</div>
-
-          <p class="project-summary" data-i18n-html="fnSummary">
-            Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, XcodeGen, and fast <code>swift test</code> checks.
-          </p>
-
-          <div class="card-footer">
-            <div class="tag-row">
-              <span class="tag">Swift · macOS</span>
-              <span class="tag">XcodeGen</span>
-              <span class="tag">Local-First UX</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 06 / CLAUDE OUTPUT STYLES -->
-        <article class="project-card spotlight" data-lenses="technique philosophy">
-          <div class="card-top">
-            <div class="badge-row">
-              <span class="lens-badge" data-i18n="csBadge">Technique</span>
-              <span class="vis-badge public" data-i18n="visPublic">Public · Open Source</span>
-            </div>
-            <span class="vis-badge">Claude Code</span>
+          <div class="character-tabs" role="tablist" aria-label="Character output styles">
+            <button class="char-tab active" type="button" role="tab" data-style="gordon">Gordon Ramsay</button>
+            <button class="char-tab" type="button" role="tab" data-style="attenborough">David Attenborough</button>
+            <button class="char-tab" type="button" role="tab" data-style="jcvd">Jean Claude</button>
+            <button class="char-tab" type="button" role="tab" data-style="snoop">Snoop Dogg</button>
+            <button class="char-tab" type="button" role="tab" data-style="wake">Alan Wake</button>
           </div>
 
-          <h2 class="project-title">Claude Output Styles</h2>
-          <div class="project-angle" data-i18n="csAngle">Behavioral &amp; Communication Presets for Coding Agents</div>
+          <div class="carousel-stage" aria-live="polite">
+            <div class="carousel-char-meta" id="carouselMeta"></div>
+            <p class="carousel-sample" id="carouselSample"></p>
+          </div>
+        </div>
 
-          <p class="project-summary" data-i18n-html="csSummary">
-            Open-source collection of custom output styles for <strong>Claude Code</strong>—tuning agent personality, signal-to-noise ratio, and behavioral guardrails to match how senior engineers actually collaborate with AI.
-          </p>
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Context Engineering</span>
+            <span class="tag">System Prompt Architecture</span>
+            <span class="tag">Claude Code</span>
+          </div>
+          <div class="card-links">
+            <a class="repo-link" href="https://github.com/dannyc87/claude-output-styles" target="_blank" rel="noopener noreferrer">
+              <span>github.com/dannyc87/claude-output-styles</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
 
-          <div class="card-footer">
-            <div class="tag-row">
-              <span class="tag">Context Engineering</span>
-              <span class="tag">Agent Ergonomics</span>
+      <!-- 06 / FAENA -->
+      <article class="project-card spotlight" data-lenses="philosophy tech">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="fnBadge">Philosophy</span>
+            <span class="vis-badge" data-i18n="visPrivateCase">Private Repo · Case Study</span>
+          </div>
+          <span class="vis-badge">2026 · macOS / SwiftUI</span>
+        </div>
+
+        <h2 class="project-title">Faena</h2>
+        <div class="project-angle" data-i18n="fnAngle">Calm Native macOS Time Tracking · Local-First SQLite · Non-Intrusive UX</div>
+
+        <p class="project-summary" data-i18n-html="fnSummary">
+          Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, local SQLite, XcodeGen, and fast <code>swift test</code> checks.
+        </p>
+
+        <div class="media-slot">
+          <div class="media-slot-info">
+            <div class="media-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
-            <div class="card-links">
-              <a class="repo-link" href="https://github.com/dannyc87/claude-output-styles" target="_blank" rel="noopener noreferrer">
-                <span>GitHub</span>
-                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
+            <div>
+              <div class="media-slot-title" data-i18n="fnMediaTitle">macOS Menu Bar, Daily Timeline &amp; Weekly Reports (Captures Next)</div>
+              <div class="media-slot-desc" data-i18n="fnMediaDesc">Reserved for native macOS UI captures generated from Faena's snapshot &amp; wireframe board suite.</div>
             </div>
           </div>
-        </article>
-      </div>
+          <div class="media-slot-pills">
+            <span class="slot-pill" data-i18n="fnPillCaptures">macOS Captures · Soon</span>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Swift · SwiftUI · macOS</span>
+            <span class="tag">SQLite · FaenaKit</span>
+            <span class="tag">XcodeGen</span>
+            <span class="tag">Local-First UX</span>
+          </div>
+        </div>
+      </article>
     </div>
 
     <footer>
@@ -1050,6 +1222,7 @@
           hsH2: '<strong>One source of truth:</strong> Every weapon, demon, feel timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code> resources)—zero magic numbers in scripts.',
           hsH3: '<strong>Verification sets the pace:</strong> Git worktrees per ticket, board-first visual approval before production builds, automated GUT logic tests, headless runs, and an auto-generated product wiki built directly from docs and data.',
           mpBadge: 'Technique + Tech',
+          mpYearBadge: '2026 · Internal AI Platform',
           mpTitle: 'Claude Code Plugin Marketplace',
           mpAngle: 'AI-First DevEx Platform · 7 Plugins · 50+ Skills · 30+ Agents · MCP Server',
           mpSummary: 'Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions across Mobile, Backend, QA, and Product squads) to turn ad-hoc prompting into a structured, repeatable engineering platform—complete with <strong>5-phase Spec-Driven Development (SDD)</strong>, cross-plugin agent auto-discovery, parallel multi-persona code audits, and an internal API <strong>MCP server</strong>.',
@@ -1074,11 +1247,15 @@
           etH1: '<strong>Perceptual colour math:</strong> Built in OKLCH colour space so syntax roles and UI surfaces keep consistent perceived lightness and contrast across every terminal and IDE.',
           etH2: '<strong>Multi-repo codegen discipline:</strong> Python generators compile one canonical palette definition into native config formats for terminals, VS Code workbench + syntax themes, JetBrains schemes, and Claude Desktop.',
           fnBadge: 'Philosophy',
-          fnAngle: 'Calm Native macOS Time Tracking',
-          fnSummary: 'Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, XcodeGen, and fast <code>swift test</code> checks.',
-          csBadge: 'Technique',
-          csAngle: 'Behavioral & Communication Presets for Coding Agents',
-          csSummary: 'Open-source collection of custom output styles for <strong>Claude Code</strong>—tuning agent personality, signal-to-noise ratio, and behavioral guardrails to match how senior engineers actually collaborate with AI.',
+          fnAngle: 'Calm Native macOS Time Tracking · Local-First SQLite · Non-Intrusive UX',
+          fnSummary: 'Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, local SQLite, XcodeGen, and fast <code>swift test</code> checks.',
+          fnMediaTitle: 'macOS Menu Bar, Daily Timeline & Weekly Reports (Captures Next)',
+          fnMediaDesc: 'Reserved for native macOS UI captures generated from Faena\'s snapshot & wireframe board suite.',
+          fnPillCaptures: 'macOS Captures · Soon',
+          csBadge: 'Technique + Philosophy',
+          csAngle: 'Behavioral & Communication Presets · Severity Scaling · 5 Character Personas',
+          csSummary: 'Open-source collection of custom output styles for <strong>Claude Code</strong>—structured system prompts that tune agent tone, signal-to-noise ratio, and severity-scaled behavior while keeping technical guidance razor-sharp. Try the same debugging prompt across all five presets below:',
+          carouselPrompt: '<strong>$ prompt:</strong> "Auth middleware is timing out in production — found an unawaited DB call."',
           footerLeft: 'Daniel Clowes · Madrid, ES',
           footerCv: 'Interactive CV'
         },
@@ -1112,6 +1289,7 @@
           hsH2: '<strong>Una única fuente de verdad:</strong> Cada arma, demonio, timing, color y ratio vive en datos (<code>design/data/*.json</code> sincronizados a recursos <code>.tres</code> de Godot), sin números mágicos en scripts.',
           hsH3: '<strong>La verificación marca el ritmo:</strong> Git worktrees por ticket, aprobación visual de boards antes de construir, tests automáticos GUT, ejecuciones headless y una wiki de producto autogenerada desde docs y datos.',
           mpBadge: 'Técnica + Tecnología',
+          mpYearBadge: '2026 · Plataforma IA Interna',
           mpTitle: 'Marketplace de Plugins para Claude Code',
           mpAngle: 'Plataforma DevEx AI-First · 7 Plugins · 50+ Skills · 30+ Agentes · Servidor MCP',
           mpSummary: 'Inicié y arquitecté un <strong>marketplace interno de plugins para Claude Code</strong> (ampliado junto al equipo en Mobile, Backend, QA y Producto) para pasar de prompts aislados a una plataforma estructurada—con <strong>Spec-Driven Development (SDD) en 5 fases</strong>, autodescubrimiento de agentes entre plugins, auditorías de código multi-persona en paralelo y un <strong>servidor MCP</strong> para APIs internas.',
@@ -1136,11 +1314,15 @@
           etH1: '<strong>Colorimetría perceptual:</strong> Construido en espacio de color OKLCH para mantener luminosidad y contraste consistentes en cada terminal e IDE.',
           etH2: '<strong>Generación multirepo:</strong> Generadores en Python compilan una sola definición canónica en formatos nativos para terminales, VS Code, JetBrains y Claude Desktop.',
           fnBadge: 'Filosofía',
-          fnAngle: 'Control de Tiempo Nativo y Discreto para macOS',
-          fnSummary: 'App personal en la barra de menú de macOS con registro de actividad que <strong>sugiere sin interrumpir</strong>, línea temporal diaria e informes semanales que siempre cuadran—construida sobre <code>FaenaKit</code>, XcodeGen y tests rápidos en Swift.',
-          csBadge: 'Técnica',
-          csAngle: 'Presets de Comportamiento y Tono para Agentes de Código',
-          csSummary: 'Colección open-source de estilos de salida personalizados para <strong>Claude Code</strong>—ajustando personalidad, densidad de señal y guardrails para colaborar con agentes de forma natural.',
+          fnAngle: 'Control de Tiempo Nativo para macOS · SQLite Local-First · UX Discreta',
+          fnSummary: 'App personal en la barra de menú de macOS con registro de actividad que <strong>sugiere sin interrumpir</strong>, línea temporal diaria e informes semanales que siempre cuadran—construida sobre <code>FaenaKit</code>, SQLite local, XcodeGen y tests rápidos en Swift.',
+          fnMediaTitle: 'Barra de Menú macOS, Línea Temporal e Informes (Capturas Próximamente)',
+          fnMediaDesc: 'Espacio reservado para capturas nativas de macOS generadas desde la suite de snapshots y boards de Faena.',
+          fnPillCaptures: 'Capturas macOS · Pronto',
+          csBadge: 'Técnica + Filosofía',
+          csAngle: 'Presets de Comportamiento y Tono · Escalado por Severidad · 5 Personajes',
+          csSummary: 'Colección open-source de estilos de salida personalizados para <strong>Claude Code</strong>—system prompts estructurados que ajustan tono, señal y severidad manteniendo la precisión técnica intacta. Prueba el mismo prompt de debugging en los cinco estilos:',
+          carouselPrompt: '<strong>$ prompt:</strong> "Auth middleware is timing out in production — found an unawaited DB call."',
           footerLeft: 'Daniel Clowes · Madrid, ES',
           footerCv: 'CV Interactivo'
         }
@@ -1229,6 +1411,53 @@
       try { savedLang = localStorage.getItem('cv-lang'); } catch (_) {}
       const initialLang = (urlLang === 'es' || urlLang === 'en') ? urlLang : (savedLang === 'es' ? 'es' : 'en');
       setLanguage(initialLang, false);
+
+      // Claude Output Styles Interactive Carousel
+      const STYLE_SAMPLES = [
+        {
+          id: 'gordon',
+          meta: '/output-style Gordon Ramsay · Level 4 Review (Production Timeout)',
+          sample: 'An <em>unawaited</em> database call in the auth middleware?! It\'s <em>RAW</em>! You\'re leaking connections until the pool chokes. Right—calm down, breathe. Add <code>await</code> on line 42, wrap it in a 3-second abort timeout, and write a regression test before it touches staging. Chef doesn\'t serve untested code.'
+        },
+        {
+          id: 'attenborough',
+          meta: '/output-style David Attenborough · Documentary Field Note',
+          sample: 'Here, deep in the auth middleware, we observe a rare but perilous phenomenon: an unawaited database query, drifting loose from the request lifecycle. Left unchecked, these orphaned promises exhaust the connection pool. A single <code>await</code>—paired with a bounded timeout—restores balance to the ecosystem.'
+        },
+        {
+          id: 'jcvd',
+          meta: '/output-style Jean Claude · Action-Hero Precision',
+          sample: '<em>Brick not hit back!</em> — but production, <em>mon ami</em>, production hits back. That unawaited query is wasted movement; the middleware moves on while the database is still fighting. Put <code>await</code> in place, add a clean timeout guard, and run the test suite. Never skip leg day, never skip tests. <em>Oss!</em>'
+        },
+        {
+          id: 'snoop',
+          meta: '/output-style Snoop Dogg · Real Talk Mode',
+          sample: '<em>Real talk</em> though — an unawaited DB call in auth is gonna jam up the whole show. Keep it smooth: drop an <code>await</code> on that lookup, cap it with a clean timeout so nothing hangs, and sound-check it with a test before we ship. Laid-back don\'t mean lazy.'
+        },
+        {
+          id: 'wake',
+          meta: '/output-style Alan Wake · Manuscript Investigation',
+          sample: 'I start with the timeout. Timeouts are the ones that come back. On line 42, a database call runs unawaited—a loose thread left in the dark while the middleware moves on. I add the <code>await</code>, bind it to an explicit timeout, and leave a test page for the next writer. <em>It\'s not a loop. It\'s a spiral.</em>'
+        }
+      ];
+
+      const charTabs = document.querySelectorAll('.char-tab');
+      const carouselMeta = document.getElementById('carouselMeta');
+      const carouselSample = document.getElementById('carouselSample');
+      let styleIdx = 0;
+
+      function renderStyle(idx) {
+        styleIdx = (idx + STYLE_SAMPLES.length) % STYLE_SAMPLES.length;
+        const item = STYLE_SAMPLES[styleIdx];
+        carouselMeta.textContent = item.meta;
+        carouselSample.innerHTML = item.sample;
+        charTabs.forEach((t, i) => t.classList.toggle('active', i === styleIdx));
+      }
+
+      charTabs.forEach((tab, i) => tab.addEventListener('click', () => renderStyle(i)));
+      document.getElementById('prevStyleBtn').addEventListener('click', () => renderStyle(styleIdx - 1));
+      document.getElementById('nextStyleBtn').addEventListener('click', () => renderStyle(styleIdx + 1));
+      renderStyle(0);
     })();
   </script>
 </body>
