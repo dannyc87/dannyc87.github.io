@@ -499,14 +499,24 @@
       border-radius: 6px;
     }
 
-    /* Takeaway Quote */
+    /* Takeaway Callout */
     .takeaway {
       border-left: 2px solid var(--accent);
       padding: 6px 0 6px 14px;
       margin-bottom: 18px;
       font-size: 13.5px;
       color: var(--text-secondary);
-      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .takeaway-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      margin-bottom: 3px;
     }
 
     /* Expandable "Under the Hood" Drawer */
@@ -1259,9 +1269,10 @@
           </div>
         </div>
 
-        <blockquote class="takeaway" data-i18n="hsTakeaway">
-          "AI doesn't replace engineering discipline—discipline, automated checks, and pairing each model with programmatic Python cleanup are what make multi-agent AI ship real software."
-        </blockquote>
+        <div class="takeaway">
+          <span class="takeaway-label" data-i18n="takeawayLabel">Takeaway</span>
+          <span data-i18n="hsTakeaway">AI doesn't replace engineering discipline—automated checks, data-driven rules, and pairing each model with programmatic Python cleanup are what make multi-agent workflows ship real software.</span>
+        </div>
 
         <details class="hood-details">
           <summary class="hood-summary">
@@ -1303,9 +1314,10 @@
           Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions across Mobile, Backend, QA, and Product squads) to turn ad-hoc prompting into a structured, repeatable engineering platform—complete with <strong>5-phase Spec-Driven Development (SDD)</strong>, cross-plugin agent auto-discovery, parallel multi-persona code audits, and an internal API <strong>MCP server</strong>.
         </p>
 
-        <blockquote class="takeaway" data-i18n="mpTakeaway">
-          "Build the reusable system once with zero per-repo friction, so every squad ships faster with higher quality."
-        </blockquote>
+        <div class="takeaway">
+          <span class="takeaway-label" data-i18n="takeawayLabel">Takeaway</span>
+          <span data-i18n="mpTakeaway">Build the reusable system once with zero per-repo friction, so every squad ships faster with higher quality.</span>
+        </div>
 
         <details class="hood-details">
           <summary class="hood-summary">
@@ -1375,9 +1387,10 @@
           </div>
         </div>
 
-        <blockquote class="takeaway" data-i18n="bcTakeaway">
-          "Wireframes settle structure before a line of Swift is written; a single theme.json supplies the look, and 2,800 unit tests keep every change honest."
-        </blockquote>
+        <div class="takeaway">
+          <span class="takeaway-label" data-i18n="takeawayLabel">Takeaway</span>
+          <span data-i18n="bcTakeaway">Wireframes settle structure before a line of Swift is written; a single theme.json supplies the look, and 2,800 unit tests keep every change honest.</span>
+        </div>
 
         <details class="hood-details">
           <summary class="hood-summary">
@@ -1547,9 +1560,10 @@
           </div>
         </div>
 
-        <blockquote class="takeaway" data-i18n="etTakeaway">
-          "Define the truth once, verify contrast perceptually, and generate every target automatically."
-        </blockquote>
+        <div class="takeaway">
+          <span class="takeaway-label" data-i18n="takeawayLabel">Takeaway</span>
+          <span data-i18n="etTakeaway">Define the truth once, verify contrast perceptually, and generate every target automatically.</span>
+        </div>
 
         <details class="hood-details">
           <summary class="hood-summary">
@@ -2008,6 +2022,7 @@
           lensTech: 'Tech',
           countLabel: (n) => `${n} project${n === 1 ? '' : 's'}`,
           underHood: 'Under the hood — architecture & workflow',
+          takeawayLabel: 'Takeaway',
           visPrivateCase: 'Private Repo · Case Study',
           visPrivateOrg: 'Private Org Platform · Case Study',
           visPublic: 'Public · Open Source',
@@ -2019,7 +2034,7 @@
           hsCapCast: 'Live integer-scaled sprites straight from Godot\'s production sheets (PixelLab image-to-animation + Python/Pillow cleanup), themed in Hellspire\'s Ashen Halls palette.',
           hsCapBrute: 'Brute full animation sheet — including chest beat, charge wind-up, and Python-generated charge skid (no rig in production).',
           hsCapBoss: 'Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls. Gameplay video & WebGL 2 slice coming once the new HUD/UI lands.',
-          hsTakeaway: '"AI doesn\'t replace engineering discipline—discipline, automated checks, and pairing each model with programmatic Python cleanup are what make multi-agent AI ship real software."',
+          hsTakeaway: 'AI doesn\'t replace engineering discipline—automated checks, data-driven rules, and pairing each model with programmatic Python cleanup are what make multi-agent workflows ship real software.',
           hsH1: '<strong>Pragmatic tool selection:</strong> Tried PixelLab, Gemini image generation, code-written sprites, three.js/Blender 3D-to-sprite renders, and a jointed 3D puppet. Judged by eye, 3D/puppet motion looked unnatural and Gemini character sheets didn\'t hold up—so <strong>PixelLab</strong> (<code>animate_image_pixminimax</code> + style/rotate tools) handles character animation while <strong>Gemini</strong> supplies walls and props.',
           hsH2: '<strong>Code over generation where it fits:</strong> Python (Pillow) scripts remove stray specks, snap colours to each character\'s own palette, restore eye-glow alpha, and generate idle bob, stun wobble/stars, melee swipe, and charge skid directly in code. Walls and props pass through a separate GDScript quantiser (<code>tools/art/quantize.gd</code>).',
           hsH3: '<strong>One source of truth &amp; verification:</strong> Every weapon, demon, timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code>), paired with git worktrees per ticket, automated GUT tests, headless runs, and a working 36 MB HTML5/WebGL 2 export.',
@@ -2028,7 +2043,7 @@
           mpTitle: 'Claude Code Plugin Marketplace',
           mpAngle: 'AI-First DevEx Platform · 7 Plugins · 50+ Skills · 30+ Agents · MCP Server',
           mpSummary: 'Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions across Mobile, Backend, QA, and Product squads) to turn ad-hoc prompting into a structured, repeatable engineering platform—complete with <strong>5-phase Spec-Driven Development (SDD)</strong>, cross-plugin agent auto-discovery, parallel multi-persona code audits, and an internal API <strong>MCP server</strong>.',
-          mpTakeaway: '"Build the reusable system once with zero per-repo friction, so every squad ships faster with higher quality."',
+          mpTakeaway: 'Build the reusable system once with zero per-repo friction, so every squad ships faster with higher quality.',
           mpH1: '<strong>Cross-plugin auto-discovery:</strong> Installing <code>mobile</code> or <code>backend</code> automatically wires domain-specific accessibility, security, performance, and infrastructure auditors into <code>/core:audit</code> and <code>/core:plan</code> with zero manual config.',
           mpH2: '<strong>Zero-config repo detection:</strong> Base branch, ticket prefix, and tech stack are detected live from git history and manifests, layered cleanly through a central <code>skills-config</code> resolver + <code>doctor --fix</code> CLI.',
           mpH3: '<strong>Full-org coverage:</strong> Dedicated plugins for Core Engineering, React Native Mobile, Serverless TypeScript Backend, Playwright QA Squad, Product Management (Jira/Confluence sync), and an MCP server calling internal APIs.',
@@ -2036,14 +2051,14 @@
           bcAngle: 'Board-First Native iOS 26 Craft · Swift 6 & Liquid Glass · 6,347-Food Offline Pipeline',
           bcSummary: 'A personal iPhone food diary in <strong>SwiftUI &amp; Swift 6 (iOS 26+ Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and an offline dataset of <strong>6,347 foods in 8,390 forms</strong> consolidated from 4 public databases (USDA, CIQUAL, Fineli, CoFID). Designed and built with Claude using a strict <strong>board-first workflow</strong> where every screen is approved as a wireframe before code is written.',
           bcCap: 'Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.',
-          bcTakeaway: '"Wireframes settle structure before a line of Swift is written; a single theme.json supplies the look, and 2,800 unit tests keep every change honest."',
+          bcTakeaway: 'Wireframes settle structure before a line of Swift is written; a single theme.json supplies the look, and 2,800 unit tests keep every change honest.',
           bcH1: '<strong>49 permanent screen boards:</strong> Greyscale boards (<code>DIA-01</code>, <code>ADD-01</code>, etc.) cover empty, offline, error, long-name, and over-goal states before coding starts. Design decisions happen on the board—from Week report redesigns to one-tap logging merged the same day.',
           bcH2: '<strong>Modular Swift 6 package &amp; 3,100+ tests:</strong> Domain, analytics, food data, storage, Health, on-device intelligence, and UI live in separate modules (UI never imports storage), backed by <strong>2,799 unit tests</strong> in <code>BocadoKit</code> running natively on macOS plus <strong>327 UI tests</strong>.',
           bcH3: '<strong>Reproducible 4-database nutrition ETL:</strong> Consolidates 11,373 USDA FoodData Central and ANSES CIQUAL records—enriched by Fineli and UK CoFID—into <strong>6,347 foods (8,390 forms)</strong> from checksummed sources where missing nutrients stay unknown, never <code>0</code>.',
           etBadge: 'Philosophy + Tech',
           etAngle: 'Single Source of Truth & Codegen · Perceptually Checked OKLCH Dark Theme Across 11+ Tools',
           etSummary: 'A dark developer theme family (teal → ember gradient) engineered from <strong>one OKLCH-verified colour palette</strong> and generated cleanly across <strong>11+ targets</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, JetBrains IDEs, and the Claude desktop app.',
-          etTakeaway: '"Define the truth once, verify contrast perceptually, and generate every target automatically."',
+          etTakeaway: 'Define the truth once, verify contrast perceptually, and generate every target automatically.',
           etH1: '<strong>Perceptual colour math:</strong> Built in OKLCH colour space so syntax roles and UI surfaces keep consistent perceived lightness and contrast across every terminal and IDE.',
           etH2: '<strong>Multi-repo codegen discipline:</strong> Python generators compile one canonical palette definition into native config formats for terminals, VS Code workbench + syntax themes, JetBrains schemes, and Claude Desktop.',
           fnBadge: 'Philosophy',
@@ -2073,6 +2088,7 @@
           lensTech: 'Tecnología',
           countLabel: (n) => `${n} ${n === 1 ? 'proyecto' : 'proyectos'}`,
           underHood: 'Por dentro — arquitectura y flujo de trabajo',
+          takeawayLabel: 'Clave',
           visPrivateCase: 'Repo privado · Caso de estudio',
           visPrivateOrg: 'Plataforma interna · Caso de estudio',
           visPublic: 'Público · Open Source',
@@ -2084,7 +2100,7 @@
           hsCapCast: 'Sprites reales a escala entera desde las hojas de producción de Godot (PixelLab image-to-animation + limpieza en Python/Pillow), con la paleta visual de Ashen Halls.',
           hsCapBrute: 'Hoja completa del Brute — golpe de pecho, carga y derrape generado en Python (sin rig en producción).',
           hsCapBoss: 'Combate contra el Imp King — 16 instantes con marcas de tiempo en Ashen Halls. Vídeo de gameplay y slice WebGL 2 próximamente con el nuevo HUD/UI.',
-          hsTakeaway: '"La IA no sustituye la disciplina de ingeniería: la disciplina, las verificaciones automáticas y combinar cada modelo con limpieza programática en Python son lo que hace que la IA multi-agente entregue software real."',
+          hsTakeaway: 'La IA no sustituye la disciplina de ingeniería: las verificaciones automáticas, los datos como fuente única y combinar cada modelo con limpieza en Python son lo que hace que el trabajo multi-agente entregue software real.',
           hsH1: '<strong>Selección pragmática de herramientas:</strong> Se probaron PixelLab, generación con Gemini, sprites en código, renders 3D (three.js y Blender) y una marioneta 3D articulada. Evaluado a ojo, el movimiento 3D/marioneta no resultaba natural y las hojas de personaje de Gemini no aguantaban—así que <strong>PixelLab</strong> (<code>animate_image_pixminimax</code>) anima personajes y <strong>Gemini</strong> genera muros y props.',
           hsH2: '<strong>Código antes que generación cuando encaja:</strong> Scripts en Python (Pillow) limpian píxeles sueltos, ajustan la paleta de cada personaje, restauran el alpha de ojos y generan el balanceo idle, aturdimiento, golpe cuerpo a cuerpo y derrape directamente en código. Muros y props pasan por <code>tools/art/quantize.gd</code>.',
           hsH3: '<strong>Una única fuente de verdad y verificación:</strong> Armas, demonios, timings, colores y ratios viven en datos (<code>design/data/*.json</code> a <code>.tres</code>), con git worktrees por ticket, tests automáticos GUT, ejecuciones headless y un build HTML5/WebGL 2 de 36 MB.',
@@ -2093,7 +2109,7 @@
           mpTitle: 'Marketplace de Plugins para Claude Code',
           mpAngle: 'Plataforma DevEx AI-First · 7 Plugins · 50+ Skills · 30+ Agentes · Servidor MCP',
           mpSummary: 'Inicié y arquitecté un <strong>marketplace interno de plugins para Claude Code</strong> (ampliado junto al equipo en Mobile, Backend, QA y Producto) para pasar de prompts aislados a una plataforma estructurada—con <strong>Spec-Driven Development (SDD) en 5 fases</strong>, autodescubrimiento de agentes entre plugins, auditorías de código multi-persona en paralelo y un <strong>servidor MCP</strong> para APIs internas.',
-          mpTakeaway: '"Construir el sistema reutilizable una sola vez sin fricción por repositorio para que cada equipo entregue más rápido y con mayor calidad."',
+          mpTakeaway: 'Construir el sistema reutilizable una sola vez sin fricción por repositorio para que cada equipo entregue más rápido y con mayor calidad.',
           mpH1: '<strong>Autodescubrimiento entre plugins:</strong> Instalar <code>mobile</code> o <code>backend</code> conecta automáticamente auditores de accesibilidad, seguridad, rendimiento e infraestructura en <code>/core:audit</code> y <code>/core:plan</code> sin configuración manual.',
           mpH2: '<strong>Detección zero-config:</strong> La rama base, el prefijo de ticket y el stack se detectan en vivo desde git y manifiestos, resueltos mediante capas con <code>skills-config</code> y <code>doctor --fix</code>.',
           mpH3: '<strong>Cobertura de toda la organización:</strong> Plugins dedicados para Core, Mobile React Native, Backend TypeScript Serverless, QA Squad con Playwright, Producto (Jira/Confluence) y un servidor MCP para APIs internas.',
@@ -2101,14 +2117,14 @@
           bcAngle: 'Producto Nativo iOS 26 · Swift 6 y Liquid Glass · 6.347 Alimentos Offline',
           bcSummary: 'Diario nutricional personal para iPhone en <strong>SwiftUI y Swift 6 (iOS 26+ Liquid Glass)</strong> con escaneo de códigos de barras vía <strong>VisionKit</strong>, consulta a Open Food Facts y un dataset offline de <strong>6.347 alimentos en 8.390 formas</strong> consolidado desde 4 bases públicas (USDA, CIQUAL, Fineli, CoFID). Diseñado y construido con Claude mediante un flujo <strong>board-first</strong> donde cada pantalla se aprueba como wireframe antes de programarse.',
           bcCap: 'Board de pantalla actual aprobado (izquierda) junto a captura del simulador iOS 26 con datos de ejemplo (derecha). Los boards se aprueban antes de programar y se actualizan tras el merge.',
-          bcTakeaway: '"Los wireframes fijan la estructura antes de escribir Swift; un único theme.json define el aspecto y 2.800 tests unitarios respaldan cada cambio."',
+          bcTakeaway: 'Los wireframes fijan la estructura antes de escribir Swift; un único theme.json define el aspecto y 2.800 tests unitarios respaldan cada cambio.',
           bcH1: '<strong>49 boards permanentes:</strong> Boards en escala de grises (<code>DIA-01</code>, <code>ADD-01</code>, etc.) definen estados vacíos, offline, errores, textos largos y objetivos antes de escribir código.',
           bcH2: '<strong>Paquete Swift 6 modular y 3.100+ tests:</strong> Dominio, analítica, datos, almacenamiento, Health, inteligencia en dispositivo e interfaz viven en módulos separados, con <strong>2.799 tests unitarios</strong> en <code>BocadoKit</code> nativos en macOS más <strong>327 tests de UI</strong>.',
           bcH3: '<strong>ETL nutricional reproducible de 4 fuentes:</strong> Consolida 11.373 registros de USDA y ANSES CIQUAL—enriquecidos con Fineli y CoFID—en <strong>6.347 alimentos (8.390 formas)</strong> desde fuentes verificadas por checksum donde los nutrientes faltantes quedan como desconocidos, nunca <code>0</code>.',
           etBadge: 'Filosofía + Tecnología',
           etAngle: 'Fuente Única de Verdad y Codegen · Tema Oscuro OKLCH Generado para 11+ Herramientas',
           etSummary: 'Familia de temas oscuros para desarrolladores (gradiente teal → brasa) diseñada desde <strong>una única paleta verificada en OKLCH</strong> y generada automáticamente para <strong>11+ entornos</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, IDEs JetBrains y Claude Desktop.',
-          etTakeaway: '"Definir la verdad una vez, verificar el contraste perceptualmente y generar cada destino de forma automática."',
+          etTakeaway: 'Definir la verdad una vez, verificar el contraste perceptualmente y generar cada destino de forma automática.',
           etH1: '<strong>Colorimetría perceptual:</strong> Construido en espacio de color OKLCH para mantener luminosidad y contraste consistentes en cada terminal e IDE.',
           etH2: '<strong>Generación multirepo:</strong> Generadores en Python compilan una sola definición canónica en formatos nativos para terminales, VS Code, JetBrains y Claude Desktop.',
           fnBadge: 'Filosofía',
