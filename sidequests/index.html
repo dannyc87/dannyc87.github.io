@@ -722,6 +722,146 @@
 
     .stat-pill strong { color: var(--accent-bright); font-weight: 600; }
 
+    /* Hellspire Animated Cast & Palette Stage */
+    .hs-stage {
+      background: #140f0e;
+      border: 1px solid #3a2f2b;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .hs-gradient-strip {
+      height: 5px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #221a2b, #443652, #c2531f, #ff8a3a, #ffb040, #d42030, #ff2f7a);
+      box-shadow: 0 0 18px rgba(212, 32, 48, 0.35);
+    }
+
+    .hs-stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #ffb040;
+    }
+
+    .hs-stage-header span:last-child {
+      color: #a39484;
+    }
+
+    .hs-cast-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hs-actor-card {
+      background:
+        radial-gradient(120px 80px at 50% 62%, rgba(255, 138, 58, 0.14), transparent 72%),
+        #221a2b;
+      border: 1px solid #3a2f2b;
+      border-radius: 8px;
+      padding: 14px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hs-actor-canvas {
+      width: 144px;
+      height: 144px;
+      image-rendering: pixelated;
+      margin-bottom: 8px;
+    }
+
+    .hs-actor-name {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: #eadfcb;
+      margin-bottom: 2px;
+    }
+
+    .hs-actor-role {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #a39484;
+      margin-bottom: 8px;
+    }
+
+    .hs-pose-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .hs-pose-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #a39484;
+      background: rgba(11, 7, 6, 0.55);
+      border: 1px solid #3a2f2b;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hs-pose-pill:hover { color: #eadfcb; border-color: #c2531f; }
+    .hs-pose-pill.active {
+      background: rgba(194, 83, 31, 0.28);
+      border-color: #ff8a3a;
+      color: #ffb040;
+    }
+
+    .hs-palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid #2b2220;
+    }
+
+    .hs-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1b1413;
+      border: 1px solid #3a2f2b;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #eadfcb;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .hs-swatch:hover {
+      border-color: var(--hs-col);
+      transform: translateY(-1px);
+    }
+
+    .hs-swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--hs-col);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    @media (max-width: 720px) {
+      .hs-cast-grid { grid-template-columns: 1fr; }
+    }
+
     .et-gradient-strip {
       height: 6px;
       border-radius: 999px;
@@ -1065,13 +1205,52 @@
         <!-- Hellspire Real Media Showcase -->
         <div class="asset-frame">
           <div class="character-tabs" role="tablist" aria-label="Hellspire media showcase" style="margin-bottom: 12px;">
-            <button class="char-tab active" type="button" role="tab" data-hs-view="imp">Imp Sprite Sheet</button>
+            <button class="char-tab active" type="button" role="tab" data-hs-view="cast">Animated Cast &amp; Palette</button>
             <button class="char-tab" type="button" role="tab" data-hs-view="brute">Brute Sprite Sheet</button>
             <button class="char-tab" type="button" role="tab" data-hs-view="boss">Boss Contact Sheet</button>
           </div>
-          <div class="media-panel visible" id="hsImpPanel">
-            <img class="pixel-art" src="../assets/hellspire/imp_all_frames.png" alt="Hellspire Imp full animation sprite sheet" loading="lazy" />
-            <p class="media-caption" data-i18n="hsCapImp">Imp full animation sheet — PixelLab image-to-animation from base drawings, followed by Python (Pillow) speck cleanup, palette snapping, eye-glow alpha restore, and second-wing pixel compositing.</p>
+          <div class="media-panel visible" id="hsCastPanel">
+            <div class="hs-stage">
+              <div class="hs-gradient-strip"></div>
+              <div class="hs-stage-header">
+                <span>ASHEN HALLS · LIVE PIXEL-SNAPPED CAST (320×180 PIPELINE)</span>
+                <span>Click poses to preview · Click swatches to copy hex</span>
+              </div>
+              <div class="hs-cast-grid">
+                <div class="hs-actor-card">
+                  <canvas class="hs-actor-canvas" id="hsCanvasCyclops" width="144" height="144"></canvas>
+                  <div class="hs-actor-name">Cyclops</div>
+                  <div class="hs-actor-role">Player · Revolver + Glare</div>
+                  <div class="hs-pose-pills" data-actor="cyclops">
+                    <button class="hs-pose-pill active" type="button" data-pose="run">Run</button>
+                    <button class="hs-pose-pill" type="button" data-pose="dash">Dash</button>
+                    <button class="hs-pose-pill" type="button" data-pose="idle">Idle</button>
+                  </div>
+                </div>
+                <div class="hs-actor-card">
+                  <canvas class="hs-actor-canvas" id="hsCanvasBrute" width="144" height="144"></canvas>
+                  <div class="hs-actor-name">Brute</div>
+                  <div class="hs-actor-role">Charger · Chest Beat &amp; Slam</div>
+                  <div class="hs-pose-pills" data-actor="brute">
+                    <button class="hs-pose-pill active" type="button" data-pose="slam">Beat &amp; Slam</button>
+                    <button class="hs-pose-pill" type="button" data-pose="charge">Charge</button>
+                    <button class="hs-pose-pill" type="button" data-pose="idle">Idle</button>
+                  </div>
+                </div>
+                <div class="hs-actor-card">
+                  <canvas class="hs-actor-canvas" id="hsCanvasBat" width="144" height="144"></canvas>
+                  <div class="hs-actor-name">Gloom Bat</div>
+                  <div class="hs-actor-role">Flyer · Swoop &amp; Dive</div>
+                  <div class="hs-pose-pills" data-actor="bat">
+                    <button class="hs-pose-pill active" type="button" data-pose="fly">Flight</button>
+                    <button class="hs-pose-pill" type="button" data-pose="swoop">Swoop</button>
+                    <button class="hs-pose-pill" type="button" data-pose="dive">Dive</button>
+                  </div>
+                </div>
+              </div>
+              <div class="hs-palette-row" id="hsPaletteRow"></div>
+            </div>
+            <p class="media-caption" data-i18n="hsCapCast">Live integer-scaled sprites straight from Godot's production sheets (PixelLab image-to-animation + Python/Pillow cleanup), paired with Hellspire's Ashen Halls &amp; threat palette from design/data/palette.json.</p>
           </div>
           <div class="media-panel" id="hsBrutePanel">
             <img class="pixel-art" src="../assets/hellspire/brute_all_frames.png" alt="Hellspire Brute full animation sprite sheet" loading="lazy" />
@@ -1840,7 +2019,7 @@
           hsAngle: 'Multi-Agent AI Factory · Hybrid Art Pipeline (PixelLab + Gemini + Python) · Godot 4.8 Roguelite',
           hsSummary: 'A head-on, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180, HUD at 640×360, integer-upscaled, with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: <strong>Claude</strong> handles statically typed GDScript, engine systems, and PR coordination; <strong>Gemini</strong> supplies wall/prop art and design boards; and after testing 3D renders, puppets, and code-drawn sprites by eye, <strong>PixelLab</strong> won character animation—cleaned, palette-snapped, and augmented in Python (Pillow).',
           hsCapClip: 'Cyclops in-game capture (720p, 28 Dec build — earlier HUD layout). HTML5/WebGL 2 export already builds cleanly via tools/game.sh build web.',
-          hsCapImp: 'Imp full animation sheet — PixelLab image-to-animation from base drawings, followed by Python (Pillow) speck cleanup, palette snapping, eye-glow alpha restore, and second-wing pixel compositing.',
+          hsCapCast: 'Live integer-scaled sprites straight from Godot\'s production sheets (PixelLab image-to-animation + Python/Pillow cleanup), paired with Hellspire\'s Ashen Halls & threat palette from design/data/palette.json.',
           hsCapBrute: 'Brute full animation sheet — including chest beat, charge wind-up, and Python-generated charge skid (no rig in production).',
           hsCapBoss: 'Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls. Gameplay video & WebGL 2 slice coming once the new HUD/UI lands.',
           hsTakeaway: '"AI doesn\'t replace engineering discipline—discipline, automated checks, and pairing each model with programmatic Python cleanup are what make multi-agent AI ship real software."',
@@ -1905,7 +2084,7 @@
           hsAngle: 'Factoría Multi-Agente · Pipeline Híbrido (PixelLab + Gemini + Python) · Roguelite Godot 4.8',
           hsSummary: 'Roguelite run-and-gun con alturas en <strong>Godot 4.8</strong> (3D real renderizado a 320×180, HUD a 640×360, escalado por píxeles enteros, iluminación escalonada, props destructibles y fuego propagable). Construido como laboratorio de <strong>ingeniería multi-agente</strong>: <strong>Claude</strong> lleva el GDScript tipado, sistemas de motor y coordinación de PRs; <strong>Gemini</strong> aporta muros, props y boards; y tras probar renders 3D, marionetas y sprites en código a ojo, <strong>PixelLab</strong> ganó en animación de personajes—limpiados, ajustados a paleta y completados en Python (Pillow).',
           hsCapClip: 'Captura in-game de Cyclops (720p, build del 28 dic — HUD anterior). La exportación HTML5/WebGL 2 ya compila con tools/game.sh build web.',
-          hsCapImp: 'Hoja completa del Imp — animación de PixelLab desde los diseños base, más limpieza de motas, ajuste de paleta, alpha de ojos y composición de la segunda ala en Python (Pillow).',
+          hsCapCast: 'Sprites reales a escala entera desde las hojas de producción de Godot (PixelLab image-to-animation + limpieza en Python/Pillow), junto a la paleta Ashen Halls de design/data/palette.json.',
           hsCapBrute: 'Hoja completa del Brute — golpe de pecho, carga y derrape generado en Python (sin rig en producción).',
           hsCapBoss: 'Combate contra el Imp King — 16 instantes con marcas de tiempo en Ashen Halls. Vídeo de gameplay y slice WebGL 2 próximamente con el nuevo HUD/UI.',
           hsTakeaway: '"La IA no sustituye la disciplina de ingeniería: la disciplina, las verificaciones automáticas y combinar cada modelo con limpieza programática en Python son lo que hace que la IA multi-agente entregue software real."',
@@ -2192,7 +2371,7 @@
       // Hellspire Media Tabs
       const hsTabs = document.querySelectorAll('[data-hs-view]');
       const hsPanels = {
-        imp: document.getElementById('hsImpPanel'),
+        cast: document.getElementById('hsCastPanel'),
         brute: document.getElementById('hsBrutePanel'),
         boss: document.getElementById('hsBossPanel')
       };
@@ -2205,6 +2384,111 @@
           });
         });
       });
+
+      // Hellspire Live Animated Cast (Cyclops, Brute, Gloom Bat) + Palette Strip
+      const HS_PALETTE = [
+        { name: 'Ashen Stone', hex: '#221a2b' },
+        { name: 'Wall Top', hex: '#443652' },
+        { name: 'Ember Rune', hex: '#c2531f' },
+        { name: 'Brazier', hex: '#ff8a3a' },
+        { name: 'Blood', hex: '#d42030' },
+        { name: 'Player', hex: '#46d9ff' },
+        { name: 'Threat', hex: '#ff2f7a' },
+        { name: 'Pickup', hex: '#d4ff3a' },
+        { name: 'Bone', hex: '#eadfcb' }
+      ];
+      const hsPalRow = document.getElementById('hsPaletteRow');
+      if (hsPalRow) {
+        HS_PALETTE.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'hs-swatch';
+          b.style.setProperty('--hs-col', c.hex);
+          b.innerHTML = `<span class="hs-swatch-dot"></span><span>${c.name}</span><span style="color:#a39484">${c.hex}</span>`;
+          b.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(c.hex).then(() => showToast(`Copied ${c.name} (${c.hex})`));
+            }
+          });
+          hsPalRow.appendChild(b);
+        });
+      }
+
+      const HS_ACTORS = {
+        cyclops: {
+          canvas: document.getElementById('hsCanvasCyclops'),
+          src: '../assets/hellspire/cyclops_wraps.png',
+          fw: 64, fh: 64, scale: 2.25,
+          pose: 'run', frame: 0,
+          poses: {
+            run: { row: 2, frames: 8, fps: 10 },
+            dash: { row: 4, frames: 8, fps: 11 },
+            idle: { row: 0, frames: 8, fps: 7 }
+          }
+        },
+        brute: {
+          canvas: document.getElementById('hsCanvasBrute'),
+          src: '../assets/hellspire/brute.png',
+          fw: 64, fh: 52, scale: 2.25,
+          pose: 'slam', frame: 0,
+          poses: {
+            slam: { row: 2, frames: 5, fps: 6 },
+            charge: { row: 1, frames: 6, fps: 9 },
+            idle: { row: 0, frames: 4, fps: 5 }
+          }
+        },
+        bat: {
+          canvas: document.getElementById('hsCanvasBat'),
+          src: '../assets/hellspire/gloom_bat_red.png',
+          fw: 64, fh: 64, scale: 2.25,
+          pose: 'fly', frame: 0,
+          poses: {
+            fly: { row: 4, frames: 8, fps: 10 },
+            swoop: { row: 1, frames: 8, fps: 10 },
+            dive: { row: 6, frames: 4, fps: 8 }
+          }
+        }
+      };
+
+      Object.entries(HS_ACTORS).forEach(([key, actor]) => {
+        if (!actor.canvas) return;
+        const img = new Image();
+        img.src = actor.src;
+        actor.img = img;
+        actor.lastTick = 0;
+
+        const pills = document.querySelectorAll(`.hs-pose-pills[data-actor="${key}"] .hs-pose-pill`);
+        pills.forEach((p) => {
+          p.addEventListener('click', () => {
+            actor.pose = p.dataset.pose;
+            actor.frame = 0;
+            pills.forEach((x) => x.classList.toggle('active', x === p));
+          });
+        });
+      });
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function animateHellspire(ts) {
+        Object.values(HS_ACTORS).forEach((actor) => {
+          if (!actor.canvas || !actor.img || !actor.img.complete || !actor.img.naturalWidth) return;
+          const spec = actor.poses[actor.pose];
+          const stepMs = 1000 / spec.fps;
+          if (!reduceMotion && ts - actor.lastTick >= stepMs) {
+            actor.frame = (actor.frame + 1) % spec.frames;
+            actor.lastTick = ts;
+          }
+          const ctx = actor.canvas.getContext('2d');
+          ctx.clearRect(0, 0, actor.canvas.width, actor.canvas.height);
+          ctx.imageSmoothingEnabled = false;
+          const dw = Math.round(actor.fw * actor.scale);
+          const dh = Math.round(actor.fh * actor.scale);
+          const dx = Math.round((actor.canvas.width - dw) / 2);
+          const dy = Math.round((actor.canvas.height - dh) / 2);
+          ctx.drawImage(actor.img, actor.frame * actor.fw, spec.row * actor.fh, actor.fw, actor.fh, dx, dy, dw, dh);
+        });
+        requestAnimationFrame(animateHellspire);
+      }
+      requestAnimationFrame(animateHellspire);
 
       // Bocado Board vs App Tabs
       const bcTabs = document.querySelectorAll('[data-bc-view]');
