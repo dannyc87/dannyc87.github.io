@@ -1416,18 +1416,312 @@
           Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, local SQLite, XcodeGen, and fast <code>swift test</code> checks.
         </p>
 
-        <div class="media-slot">
-          <div class="media-slot-info">
-            <div class="media-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <div>
-              <div class="media-slot-title" data-i18n="fnMediaTitle">macOS Menu Bar, Daily Timeline &amp; Weekly Reports (Captures Next)</div>
-              <div class="media-slot-desc" data-i18n="fnMediaDesc">Reserved for native macOS UI captures generated from Faena's snapshot &amp; wireframe board suite.</div>
-            </div>
+        <div class="asset-frame">
+          <div class="character-tabs" role="tablist" aria-label="Faena macOS previews" style="margin-bottom: 12px;">
+            <button class="char-tab active" type="button" role="tab" data-fn-view="timeline">Daily Timeline</button>
+            <button class="char-tab" type="button" role="tab" data-fn-view="menubar">Menu Bar Popover</button>
+            <button class="char-tab" type="button" role="tab" data-fn-view="reports">Weekly Reports</button>
           </div>
-          <div class="media-slot-pills">
-            <span class="slot-pill" data-i18n="fnPillCaptures">macOS Captures · Soon</span>
+
+          <!-- Faena 1: Daily Timeline + Activity Suggestions -->
+          <div class="et-svg-panel visible" id="fnTimelinePanel">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-label="Faena macOS daily timeline with activity suggestions">
+              <rect x="0" y="0" width="880" height="460" rx="12" fill="#0A1F27" stroke="#24404A" stroke-width="1.5"/>
+              <!-- macOS Toolbar -->
+              <path d="M 1 12 Q 1 1 12 1 L 868 1 Q 879 1 879 12 L 879 44 L 1 44 Z" fill="#142931"/>
+              <line x1="1" y1="44" x2="879" y2="44" stroke="#24404A" stroke-width="1"/>
+              <circle cx="20" cy="22" r="5.5" fill="#C23626"/>
+              <circle cx="38" cy="22" r="5.5" fill="#FEBD5C"/>
+              <circle cx="56" cy="22" r="5.5" fill="#199647"/>
+              <!-- Segmented Window Tabs -->
+              <rect x="295" y="10" width="290" height="24" rx="6" fill="#0A1F27" stroke="#24404A" stroke-width="1"/>
+              <rect x="297" y="12" width="94" height="20" rx="5" fill="#1C3139"/>
+              <g font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">
+                <text x="344" y="26" fill="#F6EBCA" font-weight="600">Today</text>
+                <text x="440" y="26" fill="#8D9BA0">Reports</text>
+                <text x="536" y="26" fill="#8D9BA0">Projects</text>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="end">
+                <circle cx="776" cy="22" r="4" fill="#199647"/>
+                <text x="860" y="26" fill="#F6EBCA">Total 6:45</text>
+              </g>
+
+              <!-- Column Headers -->
+              <g font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#8D9BA0">
+                <text x="72" y="68">TRACKED ENTRIES</text>
+                <text x="414" y="68">PRIVATE ACTIVITY EVIDENCE</text>
+                <text x="668" y="68">INSPECTOR</text>
+              </g>
+              <line x1="396" y1="50" x2="396" y2="448" stroke="#1C3139" stroke-width="1"/>
+              <line x1="650" y1="50" x2="650" y2="448" stroke="#1C3139" stroke-width="1"/>
+
+              <!-- Hour Grid (09:00 - 15:00) -->
+              <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#566165">
+                <text x="20" y="98">09:00</text><line x1="68" y1="94" x2="638" y2="94" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="156">10:00</text><line x1="68" y1="152" x2="638" y2="152" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="214">11:00</text><line x1="68" y1="210" x2="638" y2="210" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="272">12:00</text><line x1="68" y1="268" x2="638" y2="268" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="330">13:00</text><line x1="68" y1="326" x2="638" y2="326" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="388">14:00</text><line x1="68" y1="384" x2="638" y2="384" stroke="#142931" stroke-width="1"/>
+              </g>
+
+              <!-- Entry 1: Hellspire (09:00 - 11:00) -->
+              <rect x="72" y="94" width="308" height="110" rx="8" fill="#1C3139" stroke="#C23626" stroke-width="1.2"/>
+              <rect x="72" y="94" width="5" height="110" rx="2.5" fill="#C23626"/>
+              <text x="90" y="118" fill="#F6EBCA" font-family="Inter, sans-serif" font-size="13" font-weight="600">Hellspire · Combat Loop</text>
+              <text x="90" y="138" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="11">09:00 – 11:00 · 2:00</text>
+              <text x="90" y="160" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11.5">Godot 4.8 · Headless test verification</text>
+
+              <!-- Suggested Untimed Gap (11:15 - 12:15) -->
+              <rect x="72" y="218" width="308" height="74" rx="8" fill="#142931" stroke="#00B4D8" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="88" y="240" fill="#00B4D8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">SUGGESTED BLOCK · RULE MATCH</text>
+              <text x="88" y="259" fill="#F6EBCA" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Bocado · SwiftUI Wireframes (1:00)</text>
+              <rect x="256" y="268" width="56" height="18" rx="4" fill="#199647"/>
+              <text x="284" y="280.5" text-anchor="middle" fill="#001219" font-family="Inter, sans-serif" font-size="10" font-weight="700">Accept</text>
+              <rect x="318" y="268" width="52" height="18" rx="4" fill="#1C3139" stroke="#566165" stroke-width="1"/>
+              <text x="344" y="280.5" text-anchor="middle" fill="#E9D8A6" font-family="Inter, sans-serif" font-size="10">Ignore</text>
+
+              <!-- Entry 2: Running Entry (12:30 - Now) -->
+              <rect x="72" y="302" width="308" height="118" rx="8" fill="#1C3139" stroke="#199647" stroke-width="1.5"/>
+              <rect x="72" y="302" width="5" height="118" rx="2.5" fill="#199647"/>
+              <circle cx="94" cy="322" r="4" fill="#8FE259"/>
+              <text x="106" y="326" fill="#F6EBCA" font-family="Inter, sans-serif" font-size="13" font-weight="600">Faena · Timeline Polish</text>
+              <text x="90" y="346" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="11">12:30 – Running · 1:42</text>
+              <text x="90" y="368" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11.5">Xcode · FaenaKit / TimelineScreen.swift</text>
+
+              <!-- Activity Evidence Column (Private, Local-Only) -->
+              <g font-family="JetBrains Mono, monospace" font-size="10.5">
+                <rect x="412" y="96" width="222" height="52" rx="6" fill="#142931" stroke="#1C3139"/>
+                <text x="424" y="116" fill="#F26E3F">Godot.app</text>
+                <text x="424" y="134" fill="#8D9BA0">hellspire — 1h 12m</text>
+
+                <rect x="412" y="156" width="222" height="48" rx="6" fill="#142931" stroke="#1C3139"/>
+                <text x="424" y="176" fill="#65DCB9">Ghostty</text>
+                <text x="424" y="194" fill="#8D9BA0">tools/game.sh check — 46m</text>
+
+                <rect x="412" y="218" width="222" height="74" rx="6" fill="#142931" stroke="#00B4D8" stroke-width="1"/>
+                <text x="424" y="238" fill="#0AD6FF">Xcode · Bocado.xcodeproj</text>
+                <text x="424" y="256" fill="#E9D8A6">DiaryView.swift — 58m</text>
+                <text x="424" y="276" fill="#566165">Local only · never synced</text>
+
+                <rect x="412" y="304" width="222" height="114" rx="6" fill="#142931" stroke="#1C3139"/>
+                <text x="424" y="324" fill="#8FE259">Xcode · Faena.xcodeproj</text>
+                <text x="424" y="342" fill="#8D9BA0">TimelineScreen.swift — 1h 08m</text>
+                <text x="424" y="366" fill="#65DCB9">Ghostty · swift test</text>
+                <text x="424" y="384" fill="#8D9BA0">42 tests passed — 31m</text>
+              </g>
+
+              <!-- Inspector Column -->
+              <g font-family="Inter, sans-serif">
+                <rect x="666" y="88" width="196" height="332" rx="8" fill="#142931" stroke="#1C3139"/>
+                <text x="682" y="114" fill="#8D9BA0" font-size="10.5" font-weight="600" letter-spacing="0.06em">SELECTED ENTRY</text>
+                <text x="682" y="138" fill="#F6EBCA" font-size="14" font-weight="600">Faena</text>
+                <text x="682" y="156" fill="#E9D8A6" font-size="12">Timeline Polish</text>
+
+                <line x1="682" y1="174" x2="846" y2="174" stroke="#1C3139"/>
+                <text x="682" y="196" fill="#8D9BA0" font-size="10.5">START</text>
+                <text x="846" y="196" text-anchor="end" fill="#F6EBCA" font-family="JetBrains Mono, monospace" font-size="11.5">12:30</text>
+                <text x="682" y="220" fill="#8D9BA0" font-size="10.5">ELAPSED</text>
+                <text x="846" y="220" text-anchor="end" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="11.5">1:42</text>
+                <text x="682" y="244" fill="#8D9BA0" font-size="10.5">OVERLAPS</text>
+                <text x="846" y="244" text-anchor="end" fill="#65DCB9" font-family="JetBrains Mono, monospace" font-size="11.5">0 (verified)</text>
+
+                <rect x="682" y="274" width="164" height="30" rx="6" fill="#F26E3F"/>
+                <text x="764" y="293" text-anchor="middle" fill="#001219" font-size="12" font-weight="700">Stop Timer</text>
+
+                <text x="682" y="336" fill="#8D9BA0" font-size="10.5" font-weight="600">PRINCIPLES</text>
+                <text x="682" y="356" fill="#E9D8A6" font-size="11">• Honest non-overlapping totals</text>
+                <text x="682" y="376" fill="#E9D8A6" font-size="11">• Rules suggest, you decide</text>
+                <text x="682" y="396" fill="#E9D8A6" font-size="11">• Privacy-first local SQLite</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Faena 2: Menu Bar Popover -->
+          <div class="et-svg-panel" id="fnMenubarPanel">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-label="Faena macOS menu bar popover preview">
+              <!-- Subtle macOS Desktop Backdrop -->
+              <rect x="0" y="0" width="880" height="460" rx="12" fill="#001219" stroke="#24404A" stroke-width="1.5"/>
+              <!-- macOS Top Menu Bar -->
+              <path d="M 1 12 Q 1 1 12 1 L 868 1 Q 879 1 879 12 L 879 30 L 1 30 Z" fill="#142931"/>
+              <line x1="1" y1="30" x2="879" y2="30" stroke="#24404A"/>
+              <g font-family="Inter, sans-serif" font-size="11.5" fill="#E9D8A6">
+                <text x="18" y="19" font-weight="700"></text>
+                <text x="42" y="19" font-weight="600">Xcode</text>
+                <text x="92" y="19" fill="#8D9BA0">File  Edit  View  Product</text>
+              </g>
+              <!-- Active Menu Bar Extra Pill -->
+              <rect x="520" y="4" width="132" height="22" rx="5" fill="#1C3139" stroke="#199647" stroke-width="1"/>
+              <circle cx="534" cy="15" r="4" fill="#8FE259"/>
+              <text x="546" y="19" fill="#F6EBCA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Faena · 1:42</text>
+              <text x="790" y="19" fill="#8D9BA0" font-family="JetBrains Mono, monospace" font-size="11">Wed 14:12</text>
+
+              <!-- Popover Caret + Card -->
+              <polygon points="586,34 578,44 594,44" fill="#142931"/>
+              <rect x="384" y="44" width="320" height="390" rx="12" fill="#0A1F27" stroke="#2A4A56" stroke-width="1.5"/>
+
+              <!-- Active Timer Header -->
+              <rect x="398" y="58" width="292" height="82" rx="9" fill="#142931" stroke="#199647" stroke-width="1.2"/>
+              <circle cx="416" cy="80" r="4.5" fill="#8FE259"/>
+              <text x="428" y="84" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">RUNNING · ⌘⇧T</text>
+              <text x="414" y="108" fill="#F6EBCA" font-family="Inter, sans-serif" font-size="14" font-weight="600">Faena · Timeline Polish</text>
+              <text x="414" y="128" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">1:42:18</text>
+              <rect x="616" y="96" width="60" height="28" rx="6" fill="#F26E3F"/>
+              <text x="646" y="114" text-anchor="middle" fill="#001219" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Stop</text>
+
+              <!-- Review Notice Banner -->
+              <rect x="398" y="152" width="292" height="44" rx="8" fill="#142931" stroke="#00B4D8" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="412" y="171" fill="#0AD6FF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">1 untimed gap suggested (1:00)</text>
+              <text x="412" y="187" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="10.5">Bocado · SwiftUI Wireframes — Review →</text>
+
+              <!-- Quick Switch Projects -->
+              <text x="404" y="220" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.06em">SWITCH PROJECT</text>
+              <g font-family="Inter, sans-serif" font-size="12.5">
+                <rect x="398" y="230" width="292" height="36" rx="7" fill="#142931"/>
+                <circle cx="416" cy="248" r="5" fill="#C23626"/>
+                <text x="430" y="252" fill="#F6EBCA">Hellspire</text>
+                <text x="676" y="252" text-anchor="end" fill="#8D9BA0" font-family="JetBrains Mono, monospace" font-size="11">2:00 today</text>
+
+                <rect x="398" y="272" width="292" height="36" rx="7" fill="#142931"/>
+                <circle cx="416" cy="290" r="5" fill="#00B4D8"/>
+                <text x="430" y="294" fill="#F6EBCA">Bocado</text>
+                <text x="676" y="294" text-anchor="end" fill="#8D9BA0" font-family="JetBrains Mono, monospace" font-size="11">1:15 today</text>
+
+                <rect x="398" y="314" width="292" height="36" rx="7" fill="#142931"/>
+                <circle cx="416" cy="332" r="5" fill="#FEBD5C"/>
+                <text x="430" y="336" fill="#F6EBCA">EmberTide</text>
+                <text x="676" y="336" text-anchor="end" fill="#8D9BA0" font-family="JetBrains Mono, monospace" font-size="11">0:45 today</text>
+              </g>
+
+              <!-- Popover Footer -->
+              <line x1="398" y1="368" x2="690" y2="368" stroke="#1C3139"/>
+              <text x="404" y="392" fill="#E9D8A6" font-family="Inter, sans-serif" font-size="11.5">Today: 6:45</text>
+              <text x="684" y="392" text-anchor="end" fill="#65DCB9" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Open Timeline ⌘1</text>
+              <text x="404" y="416" fill="#566165" font-family="JetBrains Mono, monospace" font-size="10">Recorder: Active (local only) · Pause</text>
+
+              <!-- Left Callout Note -->
+              <g font-family="Inter, sans-serif">
+                <text x="48" y="130" fill="#65DCB9" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.06em">MENU BAR EXTRA</text>
+                <text x="48" y="160" fill="#F6EBCA" font-size="22" font-weight="700">Always one click away.</text>
+                <text x="48" y="186" fill="#F6EBCA" font-size="22" font-weight="700">Never in your face.</text>
+                <text x="48" y="220" fill="#8D9BA0" font-size="13">Start, switch, or stop from the</text>
+                <text x="48" y="240" fill="#8D9BA0" font-size="13">menu bar or global shortcut.</text>
+                <text x="48" y="274" fill="#8D9BA0" font-size="13">Untimed gaps surface gently for</text>
+                <text x="48" y="294" fill="#8D9BA0" font-size="13">review—nothing is logged silently.</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Faena 3: Weekly Reports -->
+          <div class="et-svg-panel" id="fnReportsPanel">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-label="Faena weekly reports chart preview">
+              <rect x="0" y="0" width="880" height="460" rx="12" fill="#0A1F27" stroke="#24404A" stroke-width="1.5"/>
+              <!-- Toolbar -->
+              <path d="M 1 12 Q 1 1 12 1 L 868 1 Q 879 1 879 12 L 879 44 L 1 44 Z" fill="#142931"/>
+              <line x1="1" y1="44" x2="879" y2="44" stroke="#24404A"/>
+              <circle cx="20" cy="22" r="5.5" fill="#C23626"/>
+              <circle cx="38" cy="22" r="5.5" fill="#FEBD5C"/>
+              <circle cx="56" cy="22" r="5.5" fill="#199647"/>
+              <rect x="295" y="10" width="290" height="24" rx="6" fill="#0A1F27" stroke="#24404A"/>
+              <rect x="393" y="12" width="94" height="20" rx="5" fill="#1C3139"/>
+              <g font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">
+                <text x="344" y="26" fill="#8D9BA0">Today</text>
+                <text x="440" y="26" fill="#F6EBCA" font-weight="600">Reports</text>
+                <text x="536" y="26" fill="#8D9BA0">Projects</text>
+              </g>
+              <text x="858" y="26" text-anchor="end" fill="#65DCB9" font-family="JetBrains Mono, monospace" font-size="11.5">Week 52 · 28:45</text>
+
+              <!-- Summary KPI Row -->
+              <g font-family="Inter, sans-serif">
+                <rect x="28" y="64" width="260" height="72" rx="9" fill="#142931" stroke="#1C3139"/>
+                <text x="46" y="88" fill="#8D9BA0" font-size="10.5" font-weight="600" letter-spacing="0.06em">WEEK TOTAL (VERIFIED SUM)</text>
+                <text x="46" y="120" fill="#F6EBCA" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">28:45</text>
+
+                <rect x="308" y="64" width="260" height="72" rx="9" fill="#142931" stroke="#1C3139"/>
+                <text x="326" y="88" fill="#8D9BA0" font-size="10.5" font-weight="600" letter-spacing="0.06em">DAILY AVERAGE</text>
+                <text x="326" y="120" fill="#65DCB9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">5:45</text>
+
+                <rect x="588" y="64" width="264" height="72" rx="9" fill="#142931" stroke="#1C3139"/>
+                <text x="606" y="88" fill="#8D9BA0" font-size="10.5" font-weight="600" letter-spacing="0.06em">OVERLAPPING ENTRIES</text>
+                <text x="606" y="120" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">0</text>
+              </g>
+
+              <!-- Stacked Weekly Bar Chart -->
+              <rect x="28" y="156" width="540" height="278" rx="9" fill="#142931" stroke="#1C3139"/>
+              <text x="48" y="182" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">HOURS BY DAY</text>
+              <!-- Horizontal gridlines -->
+              <g stroke="#1C3139" stroke-width="1">
+                <line x1="56" y1="220" x2="544" y2="220"/>
+                <line x1="56" y1="276" x2="544" y2="276"/>
+                <line x1="56" y1="332" x2="544" y2="332"/>
+                <line x1="56" y1="388" x2="544" y2="388"/>
+              </g>
+              <!-- Stacked Bars (Mon-Fri + Sat/Sun) -->
+              <!-- Mon (6:15) -->
+              <rect x="76" y="232" width="44" height="68" rx="4" fill="#C23626"/>
+              <rect x="76" y="302" width="44" height="44" rx="4" fill="#00B4D8"/>
+              <rect x="76" y="348" width="44" height="40" rx="4" fill="#199647"/>
+              <!-- Tue (5:45) -->
+              <rect x="144" y="248" width="44" height="58" rx="4" fill="#C23626"/>
+              <rect x="144" y="308" width="44" height="48" rx="4" fill="#00B4D8"/>
+              <rect x="144" y="358" width="44" height="30" rx="4" fill="#FEBD5C"/>
+              <!-- Wed (6:45) -->
+              <rect x="212" y="216" width="44" height="72" rx="4" fill="#C23626"/>
+              <rect x="212" y="290" width="44" height="42" rx="4" fill="#00B4D8"/>
+              <rect x="212" y="334" width="44" height="54" rx="4" fill="#199647"/>
+              <!-- Thu (5:30) -->
+              <rect x="280" y="256" width="44" height="54" rx="4" fill="#C23626"/>
+              <rect x="280" y="312" width="44" height="46" rx="4" fill="#199647"/>
+              <rect x="280" y="360" width="44" height="28" rx="4" fill="#FEBD5C"/>
+              <!-- Fri (4:30) -->
+              <rect x="348" y="284" width="44" height="44" rx="4" fill="#00B4D8"/>
+              <rect x="348" y="330" width="44" height="58" rx="4" fill="#199647"/>
+              <!-- Sat/Sun (empty) -->
+              <rect x="416" y="384" width="44" height="4" rx="2" fill="#1C3139"/>
+              <rect x="484" y="384" width="44" height="4" rx="2" fill="#1C3139"/>
+
+              <g font-family="JetBrains Mono, monospace" font-size="11" fill="#8D9BA0" text-anchor="middle">
+                <text x="98" y="412">Mon</text>
+                <text x="166" y="412">Tue</text>
+                <text x="234" y="412" fill="#F6EBCA">Wed</text>
+                <text x="302" y="412">Thu</text>
+                <text x="370" y="412">Fri</text>
+                <text x="438" y="412">Sat</text>
+                <text x="506" y="412">Sun</text>
+              </g>
+
+              <!-- Project Breakdown Card -->
+              <rect x="588" y="156" width="264" height="278" rx="9" fill="#142931" stroke="#1C3139"/>
+              <text x="608" y="182" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">BY PROJECT</text>
+              <g font-family="Inter, sans-serif" font-size="12.5">
+                <circle cx="614" cy="218" r="5" fill="#C23626"/>
+                <text x="628" y="222" fill="#F6EBCA">Hellspire</text>
+                <text x="832" y="222" text-anchor="end" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">11:30</text>
+                <rect x="608" y="232" width="224" height="5" rx="2.5" fill="#0A1F27"/>
+                <rect x="608" y="232" width="90" height="5" rx="2.5" fill="#C23626"/>
+
+                <circle cx="614" cy="268" r="5" fill="#199647"/>
+                <text x="628" y="272" fill="#F6EBCA">Faena</text>
+                <text x="832" y="272" text-anchor="end" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">8:15</text>
+                <rect x="608" y="282" width="224" height="5" rx="2.5" fill="#0A1F27"/>
+                <rect x="608" y="282" width="64" height="5" rx="2.5" fill="#199647"/>
+
+                <circle cx="614" cy="318" r="5" fill="#00B4D8"/>
+                <text x="628" y="322" fill="#F6EBCA">Bocado</text>
+                <text x="832" y="322" text-anchor="end" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">6:30</text>
+                <rect x="608" y="332" width="224" height="5" rx="2.5" fill="#0A1F27"/>
+                <rect x="608" y="332" width="51" height="5" rx="2.5" fill="#00B4D8"/>
+
+                <circle cx="614" cy="368" r="5" fill="#FEBD5C"/>
+                <text x="628" y="372" fill="#F6EBCA">EmberTide</text>
+                <text x="832" y="372" text-anchor="end" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">2:30</text>
+                <rect x="608" y="382" width="224" height="5" rx="2.5" fill="#0A1F27"/>
+                <rect x="608" y="382" width="20" height="5" rx="2.5" fill="#FEBD5C"/>
+              </g>
+              <line x1="608" y1="402" x2="832" y2="402" stroke="#1C3139"/>
+              <text x="608" y="420" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11.5">Exact sum</text>
+              <text x="832" y="420" text-anchor="end" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">28:45 ✓</text>
+            </svg>
           </div>
         </div>
 
@@ -1809,6 +2103,24 @@
           const key = tab.dataset.etView;
           etTabs.forEach((t) => t.classList.toggle('active', t === tab));
           Object.entries(etPanels).forEach(([name, panel]) => {
+            if (panel) panel.classList.toggle('visible', name === key);
+          });
+        });
+      });
+
+      // Faena macOS Preview Tabs (Timeline / Menu Bar / Reports)
+      const fnTabs = document.querySelectorAll('[data-fn-view]');
+      const fnPanels = {
+        timeline: document.getElementById('fnTimelinePanel'),
+        menubar: document.getElementById('fnMenubarPanel'),
+        reports: document.getElementById('fnReportsPanel')
+      };
+
+      fnTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.fnView;
+          fnTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          Object.entries(fnPanels).forEach(([name, panel]) => {
             if (panel) panel.classList.toggle('visible', name === key);
           });
         });
