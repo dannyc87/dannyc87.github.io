@@ -872,6 +872,119 @@
       .hs-cast-grid { grid-template-columns: 1fr; }
     }
 
+    /* Bocado Huerta Dark Stage */
+    .bc-stage {
+      background: #17211d;
+      border: 1px solid #3d4542;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .bc-gradient-strip {
+      height: 5px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #13814b, #6fd3a0, #549ac9, #7fbef3, #c3518d, #f6da6f);
+      box-shadow: 0 0 18px rgba(111, 211, 160, 0.25);
+    }
+
+    .bc-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .bc-mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: #101815;
+      border: 1px solid #3d4542;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .bc-mode-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #99a69d;
+      background: transparent;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .bc-mode-btn:hover { color: #e8f0ea; }
+
+    .bc-mode-btn.active {
+      background: #324a3f;
+      color: #6fd3a0;
+      box-shadow: inset 0 0 0 1px rgba(111, 211, 160, 0.45);
+    }
+
+    .bc-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .bc-pane {
+      background: #1f2a26;
+      border: 1px solid #3d4542;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bc-pane-label {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #6fd3a0;
+      margin-bottom: 12px;
+    }
+
+    .bc-pane-label span:last-child { color: #99a69d; }
+
+    .bc-phone-wrap {
+      width: 100%;
+      max-width: 290px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.65);
+      background: #0f1613;
+    }
+
+    .bc-phone-wrap.wf-bg {
+      background: #f5f7f5;
+      padding: 4px;
+    }
+
+    .bc-phone-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .bc-compare-grid { grid-template-columns: 1fr; }
+    }
+
     .et-gradient-strip {
       height: 6px;
       border-radius: 999px;
@@ -1366,25 +1479,44 @@
           <span class="stat-pill"><strong>440</strong> PRs in 11 weeks</span>
         </div>
 
-        <!-- Bocado Board vs App Showcase -->
+        <!-- Bocado Huerta-Themed Board vs App Showcase -->
         <div class="asset-frame">
-          <div class="character-tabs" role="tablist" aria-label="Bocado wireframe and app comparisons" style="margin-bottom: 12px;">
-            <button class="char-tab active" type="button" role="tab" data-bc-view="diary">Diary (DIA-01)</button>
-            <button class="char-tab" type="button" role="tab" data-bc-view="add">Add Food (ADD-01)</button>
-            <button class="char-tab" type="button" role="tab" data-bc-view="log">Log Food (ADD-02)</button>
+          <div class="bc-stage">
+            <div class="bc-gradient-strip"></div>
+            <div class="bc-toolbar">
+              <div class="character-tabs" role="tablist" aria-label="Bocado screen selector" style="margin-bottom: 0;">
+                <button class="char-tab active" type="button" role="tab" data-bc-screen="diary">Diary (DIA-01)</button>
+                <button class="char-tab" type="button" role="tab" data-bc-screen="add">Add Food (ADD-01)</button>
+                <button class="char-tab" type="button" role="tab" data-bc-screen="log">Log Food (ADD-02)</button>
+              </div>
+              <div class="bc-mode-toggle" role="group" aria-label="iOS appearance mode">
+                <button class="bc-mode-btn active" type="button" data-bc-mode="dark">Dark</button>
+                <button class="bc-mode-btn" type="button" data-bc-mode="light">Light</button>
+              </div>
+            </div>
+
+            <div class="bc-compare-grid">
+              <div class="bc-pane">
+                <div class="bc-pane-label">
+                  <span>Wireframe Board</span>
+                  <span id="bcBoardId">DIA-01</span>
+                </div>
+                <div class="bc-phone-wrap wf-bg">
+                  <img id="bcWfImg" src="../assets/bocado/wf-diary.png" alt="Bocado approved wireframe board" loading="lazy" />
+                </div>
+              </div>
+              <div class="bc-pane">
+                <div class="bc-pane-label">
+                  <span>SwiftUI · iOS 26</span>
+                  <span id="bcModeTag">Huerta Dark</span>
+                </div>
+                <div class="bc-phone-wrap">
+                  <img id="bcAppImg" src="../assets/bocado/app-diary-dark.png" alt="Bocado iOS 26 simulator capture" loading="lazy" />
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="media-panel visible" id="bcDiaryPanel">
-            <img class="bocado-pair" src="../assets/bocado/diary.png" alt="Bocado Diary screen board side-by-side with iOS 26 simulator app" loading="lazy" />
-            <p class="media-caption" data-i18n="bcCap">Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.</p>
-          </div>
-          <div class="media-panel" id="bcAddPanel">
-            <img class="bocado-pair" src="../assets/bocado/add-food.png" alt="Bocado Add Food screen board side-by-side with iOS 26 simulator app" loading="lazy" />
-            <p class="media-caption" data-i18n="bcCap">Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.</p>
-          </div>
-          <div class="media-panel" id="bcLogPanel">
-            <img class="bocado-pair" src="../assets/bocado/log-food.png" alt="Bocado Log Food screen board side-by-side with iOS 26 simulator app" loading="lazy" />
-            <p class="media-caption" data-i18n="bcCap">Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.</p>
-          </div>
+          <p class="media-caption" data-i18n="bcCap">Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Toggle Dark / Light to preview Bocado's Huerta theme tokens in action.</p>
         </div>
 
         <div class="takeaway">
@@ -2050,7 +2182,7 @@
           bcBadge: 'Philosophy + Tech',
           bcAngle: 'Board-First Native iOS 26 Craft · Swift 6 & Liquid Glass · 6,347-Food Offline Pipeline',
           bcSummary: 'A personal iPhone food diary in <strong>SwiftUI &amp; Swift 6 (iOS 26+ Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and an offline dataset of <strong>6,347 foods in 8,390 forms</strong> consolidated from 4 public databases (USDA, CIQUAL, Fineli, CoFID). Designed and built with Claude using a strict <strong>board-first workflow</strong> where every screen is approved as a wireframe before code is written.',
-          bcCap: 'Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.',
+          bcCap: 'Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Toggle Dark / Light to preview Bocado\'s Huerta theme tokens in action.',
           bcTakeaway: 'Wireframes settle structure before a line of Swift is written; a single theme.json supplies the look, and 2,800 unit tests keep every change honest.',
           bcH1: '<strong>49 permanent screen boards:</strong> Greyscale boards (<code>DIA-01</code>, <code>ADD-01</code>, etc.) cover empty, offline, error, long-name, and over-goal states before coding starts. Design decisions happen on the board—from Week report redesigns to one-tap logging merged the same day.',
           bcH2: '<strong>Modular Swift 6 package &amp; 3,100+ tests:</strong> Domain, analytics, food data, storage, Health, on-device intelligence, and UI live in separate modules (UI never imports storage), backed by <strong>2,799 unit tests</strong> in <code>BocadoKit</code> running natively on macOS plus <strong>327 UI tests</strong>.',
@@ -2116,7 +2248,7 @@
           bcBadge: 'Filosofía + Tecnología',
           bcAngle: 'Producto Nativo iOS 26 · Swift 6 y Liquid Glass · 6.347 Alimentos Offline',
           bcSummary: 'Diario nutricional personal para iPhone en <strong>SwiftUI y Swift 6 (iOS 26+ Liquid Glass)</strong> con escaneo de códigos de barras vía <strong>VisionKit</strong>, consulta a Open Food Facts y un dataset offline de <strong>6.347 alimentos en 8.390 formas</strong> consolidado desde 4 bases públicas (USDA, CIQUAL, Fineli, CoFID). Diseñado y construido con Claude mediante un flujo <strong>board-first</strong> donde cada pantalla se aprueba como wireframe antes de programarse.',
-          bcCap: 'Board de pantalla actual aprobado (izquierda) junto a captura del simulador iOS 26 con datos de ejemplo (derecha). Los boards se aprueban antes de programar y se actualizan tras el merge.',
+          bcCap: 'Board de pantalla actual aprobado (izquierda) junto a captura del simulador iOS 26 con datos de ejemplo (derecha). Alterna Dark / Light para ver el tema Huerta en acción.',
           bcTakeaway: 'Los wireframes fijan la estructura antes de escribir Swift; un único theme.json define el aspecto y 2.800 tests unitarios respaldan cada cambio.',
           bcH1: '<strong>49 boards permanentes:</strong> Boards en escala de grises (<code>DIA-01</code>, <code>ADD-01</code>, etc.) definen estados vacíos, offline, errores, textos largos y objetivos antes de escribir código.',
           bcH2: '<strong>Paquete Swift 6 modular y 3.100+ tests:</strong> Dominio, analítica, datos, almacenamiento, Health, inteligencia en dispositivo e interfaz viven en módulos separados, con <strong>2.799 tests unitarios</strong> en <code>BocadoKit</code> nativos en macOS más <strong>327 tests de UI</strong>.',
@@ -2778,22 +2910,50 @@
       }
       requestAnimationFrame(animateHellspire);
 
-      // Bocado Board vs App Tabs
-      const bcTabs = document.querySelectorAll('[data-bc-view]');
-      const bcPanels = {
-        diary: document.getElementById('bcDiaryPanel'),
-        add: document.getElementById('bcAddPanel'),
-        log: document.getElementById('bcLogPanel')
+      // Bocado Board vs App Stage (Screen tabs + Dark/Light toggle)
+      const BC_SCREENS = {
+        diary: {
+          board: 'DIA-01',
+          wf: '../assets/bocado/wf-diary.png',
+          dark: '../assets/bocado/app-diary-dark.png',
+          light: '../assets/bocado/app-diary-light.jpg'
+        },
+        add: {
+          board: 'ADD-01',
+          wf: '../assets/bocado/wf-add-food.png',
+          dark: '../assets/bocado/app-add-food-dark.png',
+          light: '../assets/bocado/app-add-food-light.jpg'
+        },
+        log: {
+          board: 'ADD-02',
+          wf: '../assets/bocado/wf-log-food.png',
+          dark: '../assets/bocado/app-log-food-dark.png',
+          light: '../assets/bocado/app-log-food-light.png'
+        }
       };
-      bcTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const key = tab.dataset.bcView;
-          bcTabs.forEach((t) => t.classList.toggle('active', t === tab));
-          Object.entries(bcPanels).forEach(([name, panel]) => {
-            if (panel) panel.classList.toggle('visible', name === key);
-          });
-        });
-      });
+      let bcScreen = 'diary';
+      let bcMode = 'dark';
+      const bcScreenTabs = document.querySelectorAll('[data-bc-screen]');
+      const bcModeBtns = document.querySelectorAll('[data-bc-mode]');
+      const bcWfImg = document.getElementById('bcWfImg');
+      const bcAppImg = document.getElementById('bcAppImg');
+      const bcBoardId = document.getElementById('bcBoardId');
+      const bcModeTag = document.getElementById('bcModeTag');
+
+      function renderBocado() {
+        const s = BC_SCREENS[bcScreen];
+        if (!s || !bcWfImg || !bcAppImg) return;
+        bcWfImg.src = s.wf;
+        bcAppImg.src = s[bcMode];
+        if (bcBoardId) bcBoardId.textContent = s.board;
+        if (bcModeTag) bcModeTag.textContent = bcMode === 'dark' ? 'Huerta Dark' : 'Huerta Light';
+        bcScreenTabs.forEach((t) => t.classList.toggle('active', t.dataset.bcScreen === bcScreen));
+        bcModeBtns.forEach((b) => b.classList.toggle('active', b.dataset.bcMode === bcMode));
+      }
+
+      bcScreenTabs.forEach((t) => t.addEventListener('click', () => { bcScreen = t.dataset.bcScreen; renderBocado(); }));
+      bcModeBtns.forEach((b) => b.addEventListener('click', () => { bcMode = b.dataset.bcMode; renderBocado(); }));
+      renderBocado();
     })();
   </script>
 </body>
