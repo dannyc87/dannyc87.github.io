@@ -652,6 +652,141 @@
       border-radius: 6px;
     }
 
+    /* Interactive EmberTide OKLCH Palette & Contrast Matrix */
+    .et-palette-panel {
+      display: none;
+      background: #001219;
+      border: 1px solid #0d2b36;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .et-palette-panel.visible { display: block; }
+
+    .et-gradient-strip {
+      height: 6px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #008388, #00b4d8, #65dcb9, #8fe259, #ee9b00, #f26e3f, #c23626, #cf76ff);
+      box-shadow: 0 0 18px rgba(0, 180, 216, 0.25);
+    }
+
+    .et-palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #65dcb9;
+    }
+
+    .et-palette-header span:last-child {
+      color: #e9d8a6;
+      opacity: 0.72;
+    }
+
+    .et-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 9px;
+    }
+
+    .et-swatch {
+      position: relative;
+      border-radius: 8px;
+      border: 1px solid rgba(233, 216, 166, 0.12);
+      background: #001a24;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .et-swatch:hover {
+      transform: translateY(-2px);
+      border-color: var(--sw-color);
+      box-shadow: 0 6px 18px -10px var(--sw-color);
+    }
+
+    .et-swatch-bar {
+      height: 28px;
+      border-radius: 5px;
+      background: var(--sw-color);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 4px 6px;
+    }
+
+    .et-contrast-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: rgba(0, 18, 25, 0.84);
+      color: #f6ebca;
+      backdrop-filter: blur(4px);
+    }
+
+    .et-swatch-name {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #f6ebca;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .et-swatch-hex {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #8fa3aa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .et-wcag-badge {
+      font-size: 9.5px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(101, 220, 185, 0.14);
+      color: #65dcb9;
+    }
+
+    .et-wcag-badge.aa {
+      background: rgba(238, 155, 0, 0.16);
+      color: #febd5c;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #18181b;
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: var(--mono);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
     /* Interactive Character Carousel (Claude Output Styles) */
     .style-carousel {
       margin-bottom: 18px;
@@ -1039,11 +1174,19 @@
 
         <div class="asset-frame">
           <div class="character-tabs" role="tablist" aria-label="EmberTide previews" style="margin-bottom: 12px;">
-            <button class="char-tab active" type="button" role="tab" data-et-view="terminal">Terminal (Ghostty)</button>
+            <button class="char-tab active" type="button" role="tab" data-et-view="palette">OKLCH Palette &amp; Contrast</button>
+            <button class="char-tab" type="button" role="tab" data-et-view="terminal">Terminal (Ghostty)</button>
             <button class="char-tab" type="button" role="tab" data-et-view="vscode">VS Code</button>
-            <button class="char-tab" type="button" role="tab" data-et-view="palette">OKLCH Palette</button>
           </div>
-          <img id="etPreviewImg" src="./assets/embertide-terminal.svg" alt="EmberTide dark terminal theme preview" loading="lazy" />
+          <div class="et-palette-panel visible" id="etPalettePanel">
+            <div class="et-gradient-strip"></div>
+            <div class="et-palette-header">
+              <span>WCAG 2.1 CONTRAST vs #001219 (INK BLACK)</span>
+              <span>Click any swatch to copy hex</span>
+            </div>
+            <div class="et-swatch-grid" id="etSwatchGrid"></div>
+          </div>
+          <img id="etPreviewImg" src="./assets/embertide-terminal.svg" alt="EmberTide dark terminal theme preview" loading="lazy" style="display: none;" />
         </div>
 
         <blockquote class="takeaway" data-i18n="etTakeaway">
@@ -1193,6 +1336,8 @@
       </span>
     </footer>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -1464,21 +1609,102 @@
       document.getElementById('nextStyleBtn').addEventListener('click', () => renderStyle(styleIdx + 1));
       renderStyle(0);
 
-      // EmberTide Preview Tabs (Terminal / VS Code / Palette)
+      // EmberTide Interactive OKLCH Palette & Preview Tabs
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      const ET_BG = '#001219';
+      const ET_TOKENS = [
+        { name: 'Vanilla Custard', hex: '#f6ebca' },
+        { name: 'Warm Ivory', hex: '#e9d8a6' },
+        { name: 'Pearl Aqua', hex: '#65dcb9' },
+        { name: 'Sky Flash', hex: '#0ad6ff' },
+        { name: 'Azure', hex: '#00b4d8' },
+        { name: 'Lagoon Teal', hex: '#008388' },
+        { name: 'Neon Lime', hex: '#8fe259' },
+        { name: 'Forest Kelly', hex: '#199647' },
+        { name: 'Marigold', hex: '#febd5c' },
+        { name: 'Golden Orange', hex: '#ee9b00' },
+        { name: 'Molten Rust', hex: '#f26e3f' },
+        { name: 'Crimson Ember', hex: '#c23626' },
+        { name: 'Lilac Flash', hex: '#cf76ff' },
+        { name: 'Electric Violet', hex: '#ab51e3' }
+      ];
+
+      function relLuminance(hex) {
+        const rgb = [1, 3, 5].map((i) => {
+          const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+          return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+      }
+
+      function contrastRatio(hexA, hexB) {
+        const l1 = relLuminance(hexA);
+        const l2 = relLuminance(hexB);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+
+      const swatchGrid = document.getElementById('etSwatchGrid');
+      if (swatchGrid) {
+        ET_TOKENS.forEach((tok) => {
+          const ratio = contrastRatio(tok.hex, ET_BG);
+          const grade = ratio >= 7 ? 'AAA' : (ratio >= 4.5 ? 'AA' : 'UI');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'et-swatch';
+          btn.style.setProperty('--sw-color', tok.hex);
+          btn.innerHTML = `
+            <div class="et-swatch-bar">
+              <span class="et-contrast-pill">${ratio.toFixed(1)}:1</span>
+            </div>
+            <div class="et-swatch-name">${tok.name}</div>
+            <div class="et-swatch-hex">
+              <span>${tok.hex}</span>
+              <span class="et-wcag-badge ${grade === 'AAA' ? '' : 'aa'}">${grade}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(tok.hex).then(() => showToast(`Copied ${tok.name} (${tok.hex})`));
+            } else {
+              showToast(`${tok.name} ${tok.hex}`);
+            }
+          });
+          swatchGrid.appendChild(btn);
+        });
+      }
+
       const ET_VIEWS = {
         terminal: { src: './assets/embertide-terminal.svg', alt: 'EmberTide dark terminal theme preview' },
-        vscode: { src: './assets/embertide-vscode.svg', alt: 'EmberTide VS Code theme preview' },
-        palette: { src: './assets/embertide-palette.svg', alt: 'EmberTide OKLCH dark theme colour palette' }
+        vscode: { src: './assets/embertide-vscode.svg', alt: 'EmberTide VS Code theme preview' }
       };
       const etTabs = document.querySelectorAll('[data-et-view]');
       const etImg = document.getElementById('etPreviewImg');
+      const etPalettePanel = document.getElementById('etPalettePanel');
+
       etTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          const view = ET_VIEWS[tab.dataset.etView];
-          if (!view || !etImg) return;
-          etImg.src = view.src;
-          etImg.alt = view.alt;
+          const key = tab.dataset.etView;
           etTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          if (key === 'palette') {
+            etPalettePanel.classList.add('visible');
+            etImg.style.display = 'none';
+          } else {
+            const view = ET_VIEWS[key];
+            if (!view) return;
+            etPalettePanel.classList.remove('visible');
+            etImg.src = view.src;
+            etImg.alt = view.alt;
+            etImg.style.display = 'block';
+          }
         });
       });
     })();
