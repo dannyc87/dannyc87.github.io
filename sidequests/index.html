@@ -1205,7 +1205,7 @@
         <!-- Hellspire Real Media Showcase -->
         <div class="asset-frame">
           <div class="character-tabs" role="tablist" aria-label="Hellspire media showcase" style="margin-bottom: 12px;">
-            <button class="char-tab active" type="button" role="tab" data-hs-view="cast">Animated Cast &amp; Palette</button>
+            <button class="char-tab active" type="button" role="tab" data-hs-view="cast">Animated Cast</button>
             <button class="char-tab" type="button" role="tab" data-hs-view="brute">Brute Sprite Sheet</button>
             <button class="char-tab" type="button" role="tab" data-hs-view="boss">Boss Contact Sheet</button>
           </div>
@@ -1214,43 +1214,40 @@
               <div class="hs-gradient-strip"></div>
               <div class="hs-stage-header">
                 <span>ASHEN HALLS · LIVE PIXEL-SNAPPED CAST (320×180 PIPELINE)</span>
-                <span>Click poses to preview · Click swatches to copy hex</span>
+                <span>Click poses to switch animations</span>
               </div>
               <div class="hs-cast-grid">
                 <div class="hs-actor-card">
-                  <canvas class="hs-actor-canvas" id="hsCanvasCyclops" width="144" height="144"></canvas>
+                  <canvas class="hs-actor-canvas" id="hsCanvasCyclops" width="160" height="160"></canvas>
                   <div class="hs-actor-name">Cyclops</div>
                   <div class="hs-actor-role">Player · Revolver + Glare</div>
                   <div class="hs-pose-pills" data-actor="cyclops">
-                    <button class="hs-pose-pill active" type="button" data-pose="run">Run</button>
-                    <button class="hs-pose-pill" type="button" data-pose="dash">Dash</button>
-                    <button class="hs-pose-pill" type="button" data-pose="idle">Idle</button>
+                    <button class="hs-pose-pill active" type="button" data-pose="walk">Walk</button>
+                    <button class="hs-pose-pill" type="button" data-pose="somersault">Somersault</button>
+                    <button class="hs-pose-pill" type="button" data-pose="glare">Glare</button>
                   </div>
                 </div>
                 <div class="hs-actor-card">
-                  <canvas class="hs-actor-canvas" id="hsCanvasBrute" width="144" height="144"></canvas>
+                  <canvas class="hs-actor-canvas" id="hsCanvasBrute" width="160" height="160"></canvas>
                   <div class="hs-actor-name">Brute</div>
-                  <div class="hs-actor-role">Charger · Chest Beat &amp; Slam</div>
+                  <div class="hs-actor-role">Charger · Chest Beat &amp; Slump</div>
                   <div class="hs-pose-pills" data-actor="brute">
-                    <button class="hs-pose-pill active" type="button" data-pose="slam">Beat &amp; Slam</button>
-                    <button class="hs-pose-pill" type="button" data-pose="charge">Charge</button>
-                    <button class="hs-pose-pill" type="button" data-pose="idle">Idle</button>
+                    <button class="hs-pose-pill active" type="button" data-pose="charge">Charge</button>
+                    <button class="hs-pose-pill" type="button" data-pose="stun">Stun</button>
                   </div>
                 </div>
                 <div class="hs-actor-card">
-                  <canvas class="hs-actor-canvas" id="hsCanvasBat" width="144" height="144"></canvas>
+                  <canvas class="hs-actor-canvas" id="hsCanvasBat" width="160" height="160"></canvas>
                   <div class="hs-actor-name">Gloom Bat</div>
-                  <div class="hs-actor-role">Flyer · Swoop &amp; Dive</div>
+                  <div class="hs-actor-role">Flyer · Orbit &amp; Swipe</div>
                   <div class="hs-pose-pills" data-actor="bat">
-                    <button class="hs-pose-pill active" type="button" data-pose="fly">Flight</button>
-                    <button class="hs-pose-pill" type="button" data-pose="swoop">Swoop</button>
-                    <button class="hs-pose-pill" type="button" data-pose="dive">Dive</button>
+                    <button class="hs-pose-pill active" type="button" data-pose="flight">Flight</button>
+                    <button class="hs-pose-pill" type="button" data-pose="attack">Attack</button>
                   </div>
                 </div>
               </div>
-              <div class="hs-palette-row" id="hsPaletteRow"></div>
             </div>
-            <p class="media-caption" data-i18n="hsCapCast">Live integer-scaled sprites straight from Godot's production sheets (PixelLab image-to-animation + Python/Pillow cleanup), paired with Hellspire's Ashen Halls &amp; threat palette from design/data/palette.json.</p>
+            <p class="media-caption" data-i18n="hsCapCast">Live integer-scaled sprites straight from Godot's production sheets (PixelLab image-to-animation + Python/Pillow cleanup), themed in Hellspire's Ashen Halls palette.</p>
           </div>
           <div class="media-panel" id="hsBrutePanel">
             <img class="pixel-art" src="../assets/hellspire/brute_all_frames.png" alt="Hellspire Brute full animation sprite sheet" loading="lazy" />
@@ -2019,7 +2016,7 @@
           hsAngle: 'Multi-Agent AI Factory · Hybrid Art Pipeline (PixelLab + Gemini + Python) · Godot 4.8 Roguelite',
           hsSummary: 'A head-on, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180, HUD at 640×360, integer-upscaled, with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: <strong>Claude</strong> handles statically typed GDScript, engine systems, and PR coordination; <strong>Gemini</strong> supplies wall/prop art and design boards; and after testing 3D renders, puppets, and code-drawn sprites by eye, <strong>PixelLab</strong> won character animation—cleaned, palette-snapped, and augmented in Python (Pillow).',
           hsCapClip: 'Cyclops in-game capture (720p, 28 Dec build — earlier HUD layout). HTML5/WebGL 2 export already builds cleanly via tools/game.sh build web.',
-          hsCapCast: 'Live integer-scaled sprites straight from Godot\'s production sheets (PixelLab image-to-animation + Python/Pillow cleanup), paired with Hellspire\'s Ashen Halls & threat palette from design/data/palette.json.',
+          hsCapCast: 'Live integer-scaled sprites straight from Godot\'s production sheets (PixelLab image-to-animation + Python/Pillow cleanup), themed in Hellspire\'s Ashen Halls palette.',
           hsCapBrute: 'Brute full animation sheet — including chest beat, charge wind-up, and Python-generated charge skid (no rig in production).',
           hsCapBoss: 'Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls. Gameplay video & WebGL 2 slice coming once the new HUD/UI lands.',
           hsTakeaway: '"AI doesn\'t replace engineering discipline—discipline, automated checks, and pairing each model with programmatic Python cleanup are what make multi-agent AI ship real software."',
@@ -2084,7 +2081,7 @@
           hsAngle: 'Factoría Multi-Agente · Pipeline Híbrido (PixelLab + Gemini + Python) · Roguelite Godot 4.8',
           hsSummary: 'Roguelite run-and-gun con alturas en <strong>Godot 4.8</strong> (3D real renderizado a 320×180, HUD a 640×360, escalado por píxeles enteros, iluminación escalonada, props destructibles y fuego propagable). Construido como laboratorio de <strong>ingeniería multi-agente</strong>: <strong>Claude</strong> lleva el GDScript tipado, sistemas de motor y coordinación de PRs; <strong>Gemini</strong> aporta muros, props y boards; y tras probar renders 3D, marionetas y sprites en código a ojo, <strong>PixelLab</strong> ganó en animación de personajes—limpiados, ajustados a paleta y completados en Python (Pillow).',
           hsCapClip: 'Captura in-game de Cyclops (720p, build del 28 dic — HUD anterior). La exportación HTML5/WebGL 2 ya compila con tools/game.sh build web.',
-          hsCapCast: 'Sprites reales a escala entera desde las hojas de producción de Godot (PixelLab image-to-animation + limpieza en Python/Pillow), junto a la paleta Ashen Halls de design/data/palette.json.',
+          hsCapCast: 'Sprites reales a escala entera desde las hojas de producción de Godot (PixelLab image-to-animation + limpieza en Python/Pillow), con la paleta visual de Ashen Halls.',
           hsCapBrute: 'Hoja completa del Brute — golpe de pecho, carga y derrape generado en Python (sin rig en producción).',
           hsCapBoss: 'Combate contra el Imp King — 16 instantes con marcas de tiempo en Ashen Halls. Vídeo de gameplay y slice WebGL 2 próximamente con el nuevo HUD/UI.',
           hsTakeaway: '"La IA no sustituye la disciplina de ingeniería: la disciplina, las verificaciones automáticas y combinar cada modelo con limpieza programática en Python son lo que hace que la IA multi-agente entregue software real."',
@@ -2385,107 +2382,182 @@
         });
       });
 
-      // Hellspire Live Animated Cast (Cyclops, Brute, Gloom Bat) + Palette Strip
-      const HS_PALETTE = [
-        { name: 'Ashen Stone', hex: '#221a2b' },
-        { name: 'Wall Top', hex: '#443652' },
-        { name: 'Ember Rune', hex: '#c2531f' },
-        { name: 'Brazier', hex: '#ff8a3a' },
-        { name: 'Blood', hex: '#d42030' },
-        { name: 'Player', hex: '#46d9ff' },
-        { name: 'Threat', hex: '#ff2f7a' },
-        { name: 'Pickup', hex: '#d4ff3a' },
-        { name: 'Bone', hex: '#eadfcb' }
-      ];
-      const hsPalRow = document.getElementById('hsPaletteRow');
-      if (hsPalRow) {
-        HS_PALETTE.forEach((c) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'hs-swatch';
-          b.style.setProperty('--hs-col', c.hex);
-          b.innerHTML = `<span class="hs-swatch-dot"></span><span>${c.name}</span><span style="color:#a39484">${c.hex}</span>`;
-          b.addEventListener('click', () => {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(c.hex).then(() => showToast(`Copied ${c.name} (${c.hex})`));
-            }
-          });
-          hsPalRow.appendChild(b);
-        });
+      // Hellspire Live Animated Cast (Cyclops, Brute, Gloom Bat)
+      function loadSprite(src) {
+        const img = new Image();
+        img.src = src;
+        return img;
       }
 
-      const HS_ACTORS = {
-        cyclops: {
-          canvas: document.getElementById('hsCanvasCyclops'),
-          src: '../assets/hellspire/cyclops_wraps.png',
-          fw: 64, fh: 64, scale: 2.25,
-          pose: 'run', frame: 0,
-          poses: {
-            run: { row: 2, frames: 8, fps: 10 },
-            dash: { row: 4, frames: 8, fps: 11 },
-            idle: { row: 0, frames: 8, fps: 7 }
-          }
-        },
-        brute: {
-          canvas: document.getElementById('hsCanvasBrute'),
-          src: '../assets/hellspire/brute.png',
-          fw: 64, fh: 52, scale: 2.25,
-          pose: 'slam', frame: 0,
-          poses: {
-            slam: { row: 2, frames: 5, fps: 6 },
-            charge: { row: 1, frames: 6, fps: 9 },
-            idle: { row: 0, frames: 4, fps: 5 }
-          }
-        },
-        bat: {
-          canvas: document.getElementById('hsCanvasBat'),
-          src: '../assets/hellspire/gloom_bat_red.png',
-          fw: 64, fh: 64, scale: 2.25,
-          pose: 'fly', frame: 0,
-          poses: {
-            fly: { row: 4, frames: 8, fps: 10 },
-            swoop: { row: 1, frames: 8, fps: 10 },
-            dive: { row: 6, frames: 4, fps: 8 }
-          }
-        }
+      const HS_IMGS = {
+        cyclops: loadSprite('../assets/hellspire/cyclops_wraps.png'),
+        revolver: loadSprite('../assets/hellspire/revolver.png'),
+        brute: loadSprite('../assets/hellspire/brute.png'),
+        bat: loadSprite('../assets/hellspire/gloom_bat_red.png'),
+        swipe: loadSprite('../assets/hellspire/swipe_imp.png')
       };
 
-      Object.entries(HS_ACTORS).forEach(([key, actor]) => {
-        if (!actor.canvas) return;
-        const img = new Image();
-        img.src = actor.src;
-        actor.img = img;
-        actor.lastTick = 0;
+      const hsState = {
+        cyclops: { canvas: document.getElementById('hsCanvasCyclops'), pose: 'walk' },
+        brute: { canvas: document.getElementById('hsCanvasBrute'), pose: 'charge' },
+        bat: { canvas: document.getElementById('hsCanvasBat'), pose: 'flight' }
+      };
 
+      Object.keys(hsState).forEach((key) => {
         const pills = document.querySelectorAll(`.hs-pose-pills[data-actor="${key}"] .hs-pose-pill`);
         pills.forEach((p) => {
           p.addEventListener('click', () => {
-            actor.pose = p.dataset.pose;
-            actor.frame = 0;
+            hsState[key].pose = p.dataset.pose;
             pills.forEach((x) => x.classList.toggle('active', x === p));
           });
         });
       });
 
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function drawCell(ctx, img, col, row, fw, fh, cx, cy, scale, flipX) {
+        const dw = Math.round(fw * scale);
+        const dh = Math.round(fh * scale);
+        ctx.save();
+        ctx.translate(Math.round(cx), Math.round(cy));
+        if (flipX) ctx.scale(-1, 1);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, col * fw, row * fh, fw, fh, Math.round(-dw / 2), Math.round(-dh / 2), dw, dh);
+        ctx.restore();
+      }
+
+      function drawStar(ctx, x, y, r, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x - r), Math.round(y - 1), Math.round(r * 2 + 1), 2);
+        ctx.fillRect(Math.round(x - 1), Math.round(y - r), 2, Math.round(r * 2 + 1));
+      }
+
       function animateHellspire(ts) {
-        Object.values(HS_ACTORS).forEach((actor) => {
-          if (!actor.canvas || !actor.img || !actor.img.complete || !actor.img.naturalWidth) return;
-          const spec = actor.poses[actor.pose];
-          const stepMs = 1000 / spec.fps;
-          if (!reduceMotion && ts - actor.lastTick >= stepMs) {
-            actor.frame = (actor.frame + 1) % spec.frames;
-            actor.lastTick = ts;
-          }
-          const ctx = actor.canvas.getContext('2d');
-          ctx.clearRect(0, 0, actor.canvas.width, actor.canvas.height);
+        const t = reduceMotion ? 0 : ts / 1000;
+
+        // 1. CYCLOPS: Walk (4-dir patrol aiming revolver) | Somersault | Glare
+        const cyc = hsState.cyclops;
+        if (cyc.canvas && HS_IMGS.cyclops.complete && HS_IMGS.cyclops.naturalWidth) {
+          const ctx = cyc.canvas.getContext('2d');
+          ctx.clearRect(0, 0, 160, 160);
           ctx.imageSmoothingEnabled = false;
-          const dw = Math.round(actor.fw * actor.scale);
-          const dh = Math.round(actor.fh * actor.scale);
-          const dx = Math.round((actor.canvas.width - dw) / 2);
-          const dy = Math.round((actor.canvas.height - dh) / 2);
-          ctx.drawImage(actor.img, actor.frame * actor.fw, spec.row * actor.fh, actor.fw, actor.fh, dx, dy, dw, dh);
-        });
+
+          if (cyc.pose === 'walk') {
+            // Smooth figure-patrol moving in 4 directions while aiming revolver
+            const phase = (t * 0.45) % 4;
+            const frame = Math.floor(t * 10) % 8;
+            let px = 80, py = 84, row = 2, flipX = false, aim = 0;
+            if (phase < 1) { // right
+              px = 60 + phase * 40; py = 92; row = 2; flipX = false; aim = -0.12;
+            } else if (phase < 2) { // up-back
+              const u = phase - 1;
+              px = 100; py = 92 - u * 26; row = 3; flipX = false; aim = -1.25;
+            } else if (phase < 3) { // left
+              const u = phase - 2;
+              px = 100 - u * 40; py = 66; row = 2; flipX = true; aim = Math.PI + 0.12;
+            } else { // down-front
+              const u = phase - 3;
+              px = 60; py = 66 + u * 26; row = 2; flipX = false; aim = 0.7;
+            }
+            drawCell(ctx, HS_IMGS.cyclops, frame, row, 64, 64, px, py, 2.0, flipX);
+            if (HS_IMGS.revolver.complete && HS_IMGS.revolver.naturalWidth) {
+              ctx.save();
+              ctx.translate(Math.round(px + (flipX ? -12 : 12)), Math.round(py + 6));
+              ctx.rotate(aim);
+              if (Math.cos(aim) < 0) ctx.scale(1, -1);
+              ctx.imageSmoothingEnabled = false;
+              ctx.drawImage(HS_IMGS.revolver, -4, -9, 32, 18);
+              ctx.restore();
+            }
+          } else if (cyc.pose === 'somersault') {
+            const frame = Math.floor(t * 11) % 8;
+            const ox = Math.sin(t * 2.2) * 18;
+            drawCell(ctx, HS_IMGS.cyclops, frame, 4, 64, 64, 80 + ox, 82, 2.15, ox < 0);
+          } else { // glare
+            const frame = Math.floor(t * 9) % 8;
+            const pulse = 0.22 + 0.18 * Math.sin(t * 7);
+            const grad = ctx.createRadialGradient(80, 62, 4, 80, 74, 58);
+            grad.addColorStop(0, `rgba(70, 217, 255, ${pulse + 0.18})`);
+            grad.addColorStop(1, 'rgba(70, 217, 255, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(80, 60);
+            ctx.lineTo(148, 120);
+            ctx.lineTo(12, 120);
+            ctx.closePath();
+            ctx.fill();
+            drawCell(ctx, HS_IMGS.cyclops, frame, 6, 64, 64, 80, 82, 2.15, false);
+          }
+        }
+
+        // 2. BRUTE: Charge (Chest Beat -> Charge -> Skid & Slump) | Stun (wobble + orbiting stars)
+        const br = hsState.brute;
+        if (br.canvas && HS_IMGS.brute.complete && HS_IMGS.brute.naturalWidth) {
+          const ctx = br.canvas.getContext('2d');
+          ctx.clearRect(0, 0, 160, 160);
+          ctx.imageSmoothingEnabled = false;
+
+          if (br.pose === 'charge') {
+            // Full 20-step cycle: Chest beat (6) -> Charge (8) -> Skid (3) -> Slump (3)
+            const seq = [
+              { r: 2, c: 0, dx: 0 }, { r: 2, c: 1, dx: 0 }, { r: 2, c: 2, dx: 0 },
+              { r: 2, c: 0, dx: 0 }, { r: 2, c: 1, dx: 0 }, { r: 2, c: 2, dx: 0 },
+              { r: 1, c: 0, dx: -14 }, { r: 1, c: 1, dx: -8 }, { r: 1, c: 2, dx: -2 },
+              { r: 1, c: 3, dx: 4 }, { r: 1, c: 4, dx: 10 }, { r: 1, c: 5, dx: 16 },
+              { r: 1, c: 2, dx: 20 }, { r: 1, c: 3, dx: 22 },
+              { r: 2, c: 3, dx: 18 }, { r: 2, c: 4, dx: 14 }, { r: 2, c: 4, dx: 10 },
+              { r: 4, c: 0, dx: 6 }, { r: 4, c: 0, dx: 4 }, { r: 4, c: 0, dx: 2 }
+            ];
+            const step = seq[Math.floor(t * 7.5) % seq.length];
+            drawCell(ctx, HS_IMGS.brute, step.c, step.r, 64, 52, 80 + step.dx, 86, 2.1, false);
+          } else { // stun (StunLook-style sway + 3 orbiting golden stars)
+            const sway = Math.cos(t * 5) * 4;
+            const lift = Math.sin(t * 5) < -0.3 ? -2 : 0;
+            // Far stars behind horns
+            for (let i = 0; i < 3; i++) {
+              const a = t * 4 + (i * Math.PI * 2) / 3;
+              if (Math.sin(a) < 0) {
+                drawStar(ctx, 80 + Math.cos(a) * 28, 42 + Math.sin(a) * 7, 2.5, '#ffb040');
+              }
+            }
+            drawCell(ctx, HS_IMGS.brute, 0, 0, 64, 52, 80 + sway, 86 + lift, 2.1, false);
+            // Near stars in front of horns
+            for (let i = 0; i < 3; i++) {
+              const a = t * 4 + (i * Math.PI * 2) / 3;
+              if (Math.sin(a) >= 0) {
+                drawStar(ctx, 80 + Math.cos(a) * 28, 42 + Math.sin(a) * 7, 3.5, '#ffe27a');
+              }
+            }
+          }
+        }
+
+        // 3. GLOOM BAT: Flight (circular orbit) | Attack (swoop + swipe_imp VFX)
+        const bat = hsState.bat;
+        if (bat.canvas && HS_IMGS.bat.complete && HS_IMGS.bat.naturalWidth) {
+          const ctx = bat.canvas.getContext('2d');
+          ctx.clearRect(0, 0, 160, 160);
+          ctx.imageSmoothingEnabled = false;
+
+          if (bat.pose === 'flight') {
+            const a = t * 2.1;
+            const px = 80 + Math.cos(a) * 28;
+            const py = 80 + Math.sin(a) * 18;
+            const frame = Math.floor(t * 10) % 8;
+            const goingUp = Math.cos(a) < 0; // back view on top arc
+            const row = Math.sin(a) < 0 ? 5 : 4;
+            drawCell(ctx, HS_IMGS.bat, frame, row, 64, 64, px, py, 1.9, goingUp);
+          } else { // attack with swipe VFX
+            const step = Math.floor(t * 9) % 8;
+            const batFrame = step < 4 ? step : 3;
+            const lunge = step >= 2 && step <= 5 ? 10 : 0;
+            drawCell(ctx, HS_IMGS.bat, batFrame, 6, 64, 64, 72 + lunge, 82, 2.05, false);
+            if (step >= 2 && step <= 6 && HS_IMGS.swipe.complete && HS_IMGS.swipe.naturalWidth) {
+              const swipeFrame = step - 2; // 0..4 (5 frames of 64x64)
+              drawCell(ctx, HS_IMGS.swipe, swipeFrame, 0, 64, 64, 100, 84, 1.75, false);
+            }
+          }
+        }
+
         requestAnimationFrame(animateHellspire);
       }
       requestAnimationFrame(animateHellspire);
