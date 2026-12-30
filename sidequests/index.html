@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Clowes — Sidequests &amp; AI Engineering Showcases</title>
+  <meta name="description" content="Sidequests by Daniel Clowes — Forward Deployed Engineer &amp; AI Systems Builder. Multi-agent workflows, Claude Code platforms, native iOS/macOS craft, and open-source tooling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dannyc87.github.io/sidequests/" />
+  <meta property="og:title" content="Daniel Clowes — Sidequests" />
+  <meta property="og:description" content="Multi-agent AI factories, Claude Code plugin marketplaces, native SwiftUI apps, and single-source-of-truth developer tooling." />
+  <meta property="og:image" content="https://dannyc87.github.io/cv/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --bg-card: #131317;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #e11d48;
+      --accent-bright: #f43f5e;
+      --accent-soft: rgba(225, 29, 72, 0.12);
+      --accent-border: rgba(225, 29, 72, 0.38);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(920px 520px at 16% -10%, rgba(225, 29, 72, 0.095), transparent 60%),
+        radial-gradient(720px 440px at 88% 4%, rgba(225, 29, 72, 0.055), transparent 65%),
+        var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      z-index: 100;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.6);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 44px 24px 96px;
+    }
+
+    /* Top Bar & Unified Site Nav */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .nav-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 5px 13px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover { color: var(--text-primary); }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: #ffe4e6;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-bright);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover { color: var(--text-primary); }
+
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: #ffe4e6;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #ffe4e6;
+    }
+
+    .btn-accent:hover {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: var(--accent-bright);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 44px; }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-bright);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-name {
+      font-size: clamp(34px, 5vw, 50px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .hero-name span { color: var(--accent-bright); }
+
+    .hero-sub {
+      max-width: 720px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      margin-bottom: 26px;
+    }
+
+    .hero-sub strong { color: var(--text-primary); font-weight: 500; }
+
+    /* Lens Filter Bar */
+    .lens-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .lens-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lens-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lens-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .lens-chip.active {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(225, 29, 72, 0.35);
+    }
+
+    .lens-count {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Spotlight Base */
+    .spotlight {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(225, 29, 72, 0.11),
+        transparent 62%
+      );
+    }
+
+    .spotlight:hover::after { opacity: 1; }
+    .spotlight:hover { border-color: rgba(255, 255, 255, 0.14); }
+
+    /* Showcase Cards */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+    }
+
+    .project-card.featured {
+      border-color: rgba(225, 29, 72, 0.28);
+      background:
+        radial-gradient(600px 260px at 96% 0%, rgba(225, 29, 72, 0.08), transparent 65%),
+        var(--bg-card);
+    }
+
+    .project-card.hidden-card {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lens-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #ffe4e6;
+    }
+
+    .vis-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .vis-badge.public {
+      color: #d4d4d8;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .project-title {
+      font-size: clamp(21px, 2.8vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .project-angle {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--accent-bright);
+      margin-bottom: 14px;
+    }
+
+    .project-summary {
+      font-size: 14.5px;
+      color: #d4d4d8;
+      line-height: 1.66;
+      margin-bottom: 18px;
+    }
+
+    .project-summary strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Media Showcase Slot (Ready for Video / Wireframes / Demo) */
+    .media-slot {
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px dashed rgba(225, 29, 72, 0.28);
+      background:
+        linear-gradient(135deg, rgba(225, 29, 72, 0.05), rgba(255, 255, 255, 0.015)),
+        #0c0c0f;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .media-slot-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .media-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .media-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .media-slot-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .media-slot-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .media-slot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slot-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.1);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* Takeaway Quote */
+    .takeaway {
+      border-left: 2px solid var(--accent);
+      padding: 6px 0 6px 14px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    /* Expandable "Under the Hood" Drawer */
+    .hood-details {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hood-summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.18s ease;
+    }
+
+    .hood-summary::-webkit-details-marker { display: none; }
+    .hood-summary:hover { color: var(--text-primary); }
+
+    .hood-chevron {
+      display: inline-block;
+      color: var(--accent-bright);
+      transition: transform 0.2s ease;
+    }
+
+    .hood-details[open] .hood-chevron { transform: rotate(90deg); }
+
+    .hood-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      padding-left: 2px;
+    }
+
+    .hood-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: #d4d4d8;
+      line-height: 1.58;
+    }
+
+    .hood-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .hood-list strong { color: var(--text-primary); font-weight: 500; }
+
+    /* Tags & Links Footer inside Card */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #ffe4e6;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .repo-link:hover {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: var(--accent-bright);
+    }
+
+    .repo-link svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Two-column Compact Grid for Smaller Utilities */
+    .compact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    /* Embedded SVG Asset Frame (EmberTide) */
+    .asset-frame {
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c0c0f;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .asset-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    /* Interactive EmberTide OKLCH Palette & Contrast Matrix */
+    .et-palette-panel {
+      display: none;
+      background: #001219;
+      border: 1px solid #0d2b36;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .et-palette-panel.visible { display: block; }
+
+    .et-svg-panel { display: none; }
+    .et-svg-panel.visible { display: block; }
+    .et-svg-panel svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+    .et-gradient-strip {
+      height: 6px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #008388, #00b4d8, #65dcb9, #8fe259, #ee9b00, #f26e3f, #c23626, #cf76ff);
+      box-shadow: 0 0 18px rgba(0, 180, 216, 0.25);
+    }
+
+    .et-palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #65dcb9;
+    }
+
+    .et-palette-header span:last-child {
+      color: #e9d8a6;
+      opacity: 0.72;
+    }
+
+    .et-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 9px;
+    }
+
+    .et-swatch {
+      position: relative;
+      border-radius: 8px;
+      border: 1px solid rgba(233, 216, 166, 0.12);
+      background: #001a24;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .et-swatch:hover {
+      transform: translateY(-2px);
+      border-color: var(--sw-color);
+      box-shadow: 0 6px 18px -10px var(--sw-color);
+    }
+
+    .et-swatch-bar {
+      height: 28px;
+      border-radius: 5px;
+      background: var(--sw-color);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 4px 6px;
+    }
+
+    .et-contrast-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: rgba(0, 18, 25, 0.84);
+      color: #f6ebca;
+      backdrop-filter: blur(4px);
+    }
+
+    .et-swatch-name {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #f6ebca;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .et-swatch-hex {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #8fa3aa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .et-wcag-badge {
+      font-size: 9.5px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(101, 220, 185, 0.14);
+      color: #65dcb9;
+    }
+
+    .et-wcag-badge.aa {
+      background: rgba(238, 155, 0, 0.16);
+      color: #febd5c;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #18181b;
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: var(--mono);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Interactive Character Carousel (Claude Output Styles) */
+    .style-carousel {
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c0c0f;
+      padding: 16px 18px;
+    }
+
+    .carousel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .carousel-prompt {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .carousel-prompt strong {
+      color: var(--accent-bright);
+      font-weight: 500;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .carousel-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .carousel-arrow:hover {
+      border-color: var(--accent-border);
+      color: #ffe4e6;
+      background: var(--accent-soft);
+    }
+
+    .character-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .char-tab {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .char-tab:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .char-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #ffe4e6;
+    }
+
+    .carousel-stage {
+      min-height: 116px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 2px solid var(--accent-bright);
+    }
+
+    .carousel-char-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .carousel-sample {
+      font-size: 13.5px;
+      color: #e4e4e7;
+      line-height: 1.62;
+    }
+
+    .carousel-sample em { color: #fda4af; font-style: italic; }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--accent-bright); }
+
+    @media (max-width: 768px) {
+      .container { padding: 32px 18px 72px; }
+      .project-card { padding: 20px; }
+      .compact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot { animation: none; }
+      .spotlight::after { display: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="../cv/" data-i18n="navCv">CV</a>
+          <a class="nav-link active" href="./" data-i18n="navPortfolio">Sidequests</a>
+        </nav>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span data-i18n="status">Madrid, ES &amp; Remote</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="es">ES</button>
+        </div>
+        <a class="btn" href="https://github.com/dannyc87" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn-accent" href="../cv/">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span data-i18n="viewCv">View CV</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-eyebrow" data-i18n="eyebrow">Sidequests · 2026</div>
+      <h1 class="hero-name">Daniel Clowes<span>.</span></h1>
+      <p class="hero-sub" data-i18n-html="heroSub">
+        Six projects built to test a single thesis: <strong>compose fast from the right building blocks and AI workflows, then reinvest the saved effort into architecture, craft, and quality</strong>. Each showcase below highlights a specific <strong>technique</strong>, <strong>philosophy</strong>, or <strong>tech stack</strong>.
+      </p>
+    </header>
+
+    <!-- Lens Filter Bar -->
+    <div class="lens-bar">
+      <div class="lens-chips" role="group" aria-label="Filter projects by angle">
+        <button class="lens-chip active" type="button" data-lens="all" data-i18n="lensAll">All Work</button>
+        <button class="lens-chip" type="button" data-lens="technique" data-i18n="lensTechnique">Technique</button>
+        <button class="lens-chip" type="button" data-lens="philosophy" data-i18n="lensPhilosophy">Philosophy</button>
+        <button class="lens-chip" type="button" data-lens="tech" data-i18n="lensTech">Tech</button>
+      </div>
+      <span class="lens-count" id="lensCount">6 projects</span>
+    </div>
+
+    <!-- Projects Stack -->
+    <div class="projects-stack">
+      <!-- 01 / HELLSPIRE (Headline Showcase) -->
+      <article class="project-card featured spotlight" data-lenses="technique philosophy tech">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="hsBadge">Headline · Technique + Philosophy</span>
+            <span class="vis-badge" data-i18n="visPrivateCase">Private Repo · Case Study</span>
+          </div>
+          <span class="vis-badge">2026 · Godot 4.8</span>
+        </div>
+
+        <h2 class="project-title">Hellspire</h2>
+        <div class="project-angle" data-i18n="hsAngle">Multi-Agent AI Factory · Specialist Model Evaluation · Real 3D Pixel-Art Roguelite</div>
+
+        <p class="project-summary" data-i18n-html="hsSummary">
+          A top-down, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180 with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: splitting lanes by model strength—<strong>Claude</strong> for headless-tested gameplay logic, geometry, and PR coordination; <strong>Gemini</strong> for visual boards and art direction; and benchmarking specialist pixel-art models until <strong>PixelLab</strong> proved the clear winner.
+        </p>
+
+        <!-- Media Showcase Slot -->
+        <div class="media-slot">
+          <div class="media-slot-info">
+            <div class="media-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div>
+              <div class="media-slot-title" data-i18n="hsMediaTitle">Gameplay Showcase &amp; Playable Web Slice (Coming Next)</div>
+              <div class="media-slot-desc" data-i18n="hsMediaDesc">Reserved for the 60s gameplay + multi-agent workflow video, PixelLab sprite boards, and an HTML5 playable demo export.</div>
+            </div>
+          </div>
+          <div class="media-slot-pills">
+            <span class="slot-pill" data-i18n="hsPillVideo">Video Reel · Soon</span>
+            <span class="slot-pill" data-i18n="hsPillDemo">Web Demo · Planned</span>
+          </div>
+        </div>
+
+        <blockquote class="takeaway" data-i18n="hsTakeaway">
+          "AI doesn't replace engineering discipline—discipline, automated checks, and picking the right specialist model per task are what make multi-agent AI ship real software."
+        </blockquote>
+
+        <details class="hood-details">
+          <summary class="hood-summary">
+            <span class="hood-chevron">▸</span>
+            <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
+          </summary>
+          <ul class="hood-list">
+            <li data-i18n-html="hsH1"><strong>Model specialization by lane:</strong> Claude handles statically typed GDScript, engine systems, and headless-verifiable PRs; Gemini owns boards, palettes, and visual assets; specialist pixel-art models were trialed head-to-head with <strong>PixelLab</strong> winning production sprite quality.</li>
+            <li data-i18n-html="hsH2"><strong>One source of truth:</strong> Every weapon, demon, feel timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code> resources)—zero magic numbers in scripts.</li>
+            <li data-i18n-html="hsH3"><strong>Verification sets the pace:</strong> Git worktrees per ticket, board-first visual approval before production builds, automated GUT logic tests, headless runs, and an auto-generated product wiki built directly from docs and data.</li>
+          </ul>
+        </details>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Multi-Agent Orchestration</span>
+            <span class="tag">Claude · Gemini · PixelLab</span>
+            <span class="tag">Godot 4.8 · GDScript</span>
+            <span class="tag">Data-Driven Architecture</span>
+            <span class="tag">Headless CI &amp; Worktrees</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 / CLAUDE CODE PLUGIN MARKETPLACE -->
+      <article class="project-card spotlight" data-lenses="technique tech">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="mpBadge">Technique + Tech</span>
+            <span class="vis-badge" data-i18n="visPrivateOrg">Private Org Platform · Case Study</span>
+          </div>
+          <span class="vis-badge" data-i18n="mpYearBadge">2026 · Internal AI Platform</span>
+        </div>
+
+        <h2 class="project-title" data-i18n="mpTitle">Claude Code Plugin Marketplace</h2>
+        <div class="project-angle" data-i18n="mpAngle">AI-First DevEx Platform · 7 Plugins · 50+ Skills · 30+ Agents · MCP Server</div>
+
+        <p class="project-summary" data-i18n-html="mpSummary">
+          Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions across Mobile, Backend, QA, and Product squads) to turn ad-hoc prompting into a structured, repeatable engineering platform—complete with <strong>5-phase Spec-Driven Development (SDD)</strong>, cross-plugin agent auto-discovery, parallel multi-persona code audits, and an internal API <strong>MCP server</strong>.
+        </p>
+
+        <blockquote class="takeaway" data-i18n="mpTakeaway">
+          "Build the reusable system once with zero per-repo friction, so every squad ships faster with higher quality."
+        </blockquote>
+
+        <details class="hood-details">
+          <summary class="hood-summary">
+            <span class="hood-chevron">▸</span>
+            <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
+          </summary>
+          <ul class="hood-list">
+            <li data-i18n-html="mpH1"><strong>Cross-plugin auto-discovery:</strong> Installing <code>mobile</code> or <code>backend</code> automatically wires domain-specific accessibility, security, performance, and infrastructure auditors into <code>/core:audit</code> and <code>/core:plan</code> with zero manual config.</li>
+            <li data-i18n-html="mpH2"><strong>Zero-config repo detection:</strong> Base branch, ticket prefix, and tech stack are detected live from git history and manifests, layered cleanly through a central <code>skills-config</code> resolver + <code>doctor --fix</code> CLI.</li>
+            <li data-i18n-html="mpH3"><strong>Full-org coverage:</strong> Dedicated plugins for Core Engineering, React Native Mobile, Serverless TypeScript Backend, Playwright QA Squad, Product Management (Jira/Confluence sync), and an MCP server calling internal APIs.</li>
+          </ul>
+        </details>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Claude Code Plugins</span>
+            <span class="tag">Model Context Protocol (MCP)</span>
+            <span class="tag">Spec-Driven Dev (SDD)</span>
+            <span class="tag">Multi-Agent Audits</span>
+            <span class="tag">Semantic Release</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 / BOCADO -->
+      <article class="project-card spotlight" data-lenses="philosophy tech technique">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="bcBadge">Philosophy + Tech</span>
+            <span class="vis-badge" data-i18n="visPrivateCase">Private Repo · Case Study</span>
+          </div>
+          <span class="vis-badge">2026 · iOS 26 / SwiftUI</span>
+        </div>
+
+        <h2 class="project-title">Bocado</h2>
+        <div class="project-angle" data-i18n="bcAngle">Pragmatic Native iOS Craft · Claude Wireframing · Unified Nutrition Data Pipeline</div>
+
+        <p class="project-summary" data-i18n-html="bcSummary">
+          A fast, personal food diary for iPhone built in <strong>SwiftUI (iOS 26 Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and a custom local nutrition dataset unified from <strong>4 public food composition databases</strong> (USDA, CIQUAL, Fineli, CoFID). Also the proving ground where my structured AI factory workflow and <strong>Claude-driven wireframing</strong> process originated.
+        </p>
+
+        <!-- Wireframes Showcase Slot -->
+        <div class="media-slot">
+          <div class="media-slot-info">
+            <div class="media-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div>
+              <div class="media-slot-title" data-i18n="bcMediaTitle">Claude Wireframes → Shipped iOS 26 Screens (Coming Next)</div>
+              <div class="media-slot-desc" data-i18n="bcMediaDesc">Reserved for side-by-side comparisons of approved Claude wireframe artifacts alongside the implemented SwiftUI Liquid Glass views.</div>
+            </div>
+          </div>
+          <div class="media-slot-pills">
+            <span class="slot-pill" data-i18n="bcPillWireframes">Wireframes · Adding Soon</span>
+          </div>
+        </div>
+
+        <blockquote class="takeaway" data-i18n="bcTakeaway">
+          "Zero-friction UX backed by clean data pipelines, approved wireframes before code, and local-first simplicity."
+        </blockquote>
+
+        <details class="hood-details">
+          <summary class="hood-summary">
+            <span class="hood-chevron">▸</span>
+            <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
+          </summary>
+          <ul class="hood-list">
+            <li data-i18n-html="bcH1"><strong>Wireframe-first UI delivery:</strong> Screens are designed and approved as interactive wireframes with Claude first, then implemented screen-by-screen to match exact layout, typography, and swipe ergonomics.</li>
+            <li data-i18n-html="bcH2"><strong>Modular &amp; testable Swift architecture:</strong> Core domain logic lives in <code>Packages/BocadoKit</code> so unit tests run natively on macOS via <code>swift test</code> without booting an iOS Simulator; Xcode projects are generated reproducibly via XcodeGen.</li>
+            <li data-i18n-html="bcH3"><strong>Multi-source nutrition ETL:</strong> Bundled offline food catalogue normalized across USDA FoodData Central, ANSES CIQUAL, Fineli, and UK CoFID under EU per-100g reference intakes.</li>
+          </ul>
+        </details>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Swift · SwiftUI · iOS 26</span>
+            <span class="tag">VisionKit</span>
+            <span class="tag">Claude Wireframing</span>
+            <span class="tag">Data Normalization</span>
+            <span class="tag">XcodeGen · SwiftPM</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 / EMBERTIDE SUITE (PUBLIC) -->
+      <article class="project-card spotlight" data-lenses="philosophy tech">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="etBadge">Philosophy + Tech</span>
+            <span class="vis-badge public" data-i18n="visPublic">Public · Open Source</span>
+          </div>
+          <span class="vis-badge">2026 · Python &amp; JS</span>
+        </div>
+
+        <h2 class="project-title">EmberTide Suite</h2>
+        <div class="project-angle" data-i18n="etAngle">Single Source of Truth &amp; Codegen · Perceptually Checked OKLCH Dark Theme Across 11+ Tools</div>
+
+        <p class="project-summary" data-i18n-html="etSummary">
+          A dark developer theme family (teal → ember gradient) engineered from <strong>one OKLCH-verified colour palette</strong> and generated cleanly across <strong>11+ targets</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, JetBrains IDEs, and the Claude desktop app.
+        </p>
+
+        <div class="asset-frame">
+          <div class="character-tabs" role="tablist" aria-label="EmberTide previews" style="margin-bottom: 12px;">
+            <button class="char-tab active" type="button" role="tab" data-et-view="vscode">VS Code</button>
+            <button class="char-tab" type="button" role="tab" data-et-view="terminal">Terminal (Ghostty)</button>
+            <button class="char-tab" type="button" role="tab" data-et-view="palette">OKLCH Palette &amp; Contrast</button>
+          </div>
+          <div class="et-palette-panel" id="etPalettePanel">
+            <div class="et-gradient-strip"></div>
+            <div class="et-palette-header">
+              <span>WCAG 2.1 CONTRAST vs #001219 (INK BLACK)</span>
+              <span>Click any swatch to copy hex</span>
+            </div>
+            <div class="et-swatch-grid" id="etSwatchGrid"></div>
+          </div>
+          <div class="et-svg-panel" id="etTerminalPanel">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-label="EmberTide dark terminal theme preview">
+              <rect x="0" y="0" width="880" height="470" rx="12" fill="#001219" stroke="#16323d" stroke-width="1.5"/>
+              <path d="M 1 12 Q 1 1 12 1 L 868 1 Q 879 1 879 12 L 879 38 L 1 38 Z" fill="#001b25"/>
+              <line x1="1" y1="38" x2="879" y2="38" stroke="#0d2b36" stroke-width="1"/>
+              <circle cx="22" cy="19.5" r="5.5" fill="#c23626"/>
+              <circle cx="40" cy="19.5" r="5.5" fill="#ee9b00"/>
+              <circle cx="58" cy="19.5" r="5.5" fill="#199647"/>
+              <text x="440" y="23.5" text-anchor="middle" fill="#65dcb9" font-family="Inter, sans-serif" font-size="12" opacity="0.85">danny@macbook — ~/Projects/embertide (zsh · Ghostty)</text>
+              <g font-family="JetBrains Mono, monospace" font-size="13.5">
+                <text x="26" y="72"><tspan fill="#65dcb9" font-weight="600">~/Projects/embertide</tspan><tspan fill="#566165"> on </tspan><tspan fill="#cf76ff">main</tspan><tspan fill="#ee9b00"> ❯ </tspan><tspan fill="#f6ebca">python3 scripts/build.py --verify</tspan></text>
+                <text x="26" y="102" fill="#00b4d8">▸ EmberTide OKLCH Palette Compiler v1.4</text>
+                <text x="26" y="126"><tspan fill="#8fe259">  ✓</tspan><tspan fill="#e9d8a6"> Verified 16 ANSI + 8 UI tokens in OKLCH </tspan><tspan fill="#566165">(min contrast 7.4:1 AA/AAA)</tspan></text>
+                <text x="26" y="150"><tspan fill="#8fe259">  ✓</tspan><tspan fill="#e9d8a6"> Generated </tspan><tspan fill="#febd5c">alacritty</tspan><tspan fill="#566165">, </tspan><tspan fill="#febd5c">ghostty</tspan><tspan fill="#566165">, </tspan><tspan fill="#febd5c">iterm2</tspan><tspan fill="#566165">, </tspan><tspan fill="#febd5c">kitty</tspan><tspan fill="#566165">, </tspan><tspan fill="#febd5c">wezterm</tspan><tspan fill="#566165">, </tspan><tspan fill="#febd5c">warp</tspan></text>
+                <text x="26" y="174"><tspan fill="#8fe259">  ✓</tspan><tspan fill="#e9d8a6"> Generated </tspan><tspan fill="#0ad6ff">tmux</tspan><tspan fill="#566165">, </tspan><tspan fill="#0ad6ff">windows-terminal</tspan><tspan fill="#566165">, </tspan><tspan fill="#0ad6ff">vscode</tspan><tspan fill="#566165">, </tspan><tspan fill="#0ad6ff">jetbrains</tspan><tspan fill="#566165">, </tspan><tspan fill="#f26e3f">claude-desktop</tspan></text>
+                <text x="26" y="198"><tspan fill="#566165">  → 11 targets compiled in </tspan><tspan fill="#65dcb9">42ms</tspan><tspan fill="#566165"> · zero drift from SPEC.md</tspan></text>
+                <text x="26" y="238"><tspan fill="#65dcb9" font-weight="600">~/Projects/embertide</tspan><tspan fill="#566165"> on </tspan><tspan fill="#cf76ff">main</tspan><tspan fill="#ee9b00"> ❯ </tspan><tspan fill="#f6ebca">git status -sb</tspan></text>
+                <text x="26" y="264" fill="#00b4d8">## main...origin/main</text>
+                <text x="26" y="288"><tspan fill="#ee9b00"> M </tspan><tspan fill="#e9d8a6">ghostty/EmberTide</tspan></text>
+                <text x="26" y="312"><tspan fill="#8fe259"> A </tspan><tspan fill="#e9d8a6">assets/palette.svg</tspan></text>
+                <text x="26" y="336"><tspan fill="#f26e3f"> D </tspan><tspan fill="#566165">legacy/manual-colors.json</tspan></text>
+                <text x="26" y="378"><tspan fill="#65dcb9" font-weight="600">~/Projects/embertide</tspan><tspan fill="#566165"> on </tspan><tspan fill="#cf76ff">main</tspan><tspan fill="#ee9b00"> ❯ </tspan><tspan fill="#f6ebca">./scripts/preview-ansi.sh</tspan></text>
+                <g transform="translate(26, 396)">
+                  <rect x="0" y="0" width="44" height="22" rx="4" fill="#001219" stroke="#566165" stroke-width="1"/>
+                  <rect x="52" y="0" width="44" height="22" rx="4" fill="#c23626"/>
+                  <rect x="104" y="0" width="44" height="22" rx="4" fill="#199647"/>
+                  <rect x="156" y="0" width="44" height="22" rx="4" fill="#ee9b00"/>
+                  <rect x="208" y="0" width="44" height="22" rx="4" fill="#00b4d8"/>
+                  <rect x="260" y="0" width="44" height="22" rx="4" fill="#ab51e3"/>
+                  <rect x="312" y="0" width="44" height="22" rx="4" fill="#008388"/>
+                  <rect x="364" y="0" width="44" height="22" rx="4" fill="#e9d8a6"/>
+                  <rect x="424" y="0" width="44" height="22" rx="4" fill="#566165"/>
+                  <rect x="476" y="0" width="44" height="22" rx="4" fill="#f26e3f"/>
+                  <rect x="528" y="0" width="44" height="22" rx="4" fill="#8fe259"/>
+                  <rect x="580" y="0" width="44" height="22" rx="4" fill="#febd5c"/>
+                  <rect x="632" y="0" width="44" height="22" rx="4" fill="#0ad6ff"/>
+                  <rect x="684" y="0" width="44" height="22" rx="4" fill="#cf76ff"/>
+                  <rect x="736" y="0" width="44" height="22" rx="4" fill="#65dcb9"/>
+                  <rect x="788" y="0" width="40" height="22" rx="4" fill="#f6ebca"/>
+                </g>
+                <text x="26" y="448"><tspan fill="#65dcb9" font-weight="600">~/Projects/embertide</tspan><tspan fill="#566165"> on </tspan><tspan fill="#cf76ff">main</tspan><tspan fill="#ee9b00"> ❯ </tspan></text>
+                <rect x="285" y="434" width="9" height="17" rx="1.5" fill="#ee9b00"/>
+              </g>
+            </svg>
+          </div>
+          <div class="et-svg-panel visible" id="etVscodePanel">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-label="EmberTide VS Code theme preview">
+              <rect x="0" y="0" width="880" height="470" rx="12" fill="#001219" stroke="#16323d" stroke-width="1.5"/>
+              <path d="M 1 12 Q 1 1 12 1 L 868 1 Q 879 1 879 12 L 879 34 L 1 34 Z" fill="#000d12"/>
+              <circle cx="20" cy="17.5" r="5" fill="#c23626"/>
+              <circle cx="37" cy="17.5" r="5" fill="#ee9b00"/>
+              <circle cx="54" cy="17.5" r="5" fill="#199647"/>
+              <text x="440" y="21" text-anchor="middle" fill="#566165" font-family="Inter, sans-serif" font-size="11.5">handler.ts — serverless-api (EmberTide Dark)</text>
+              <rect x="1" y="34" width="44" height="412" fill="#000d12"/>
+              <line x1="45" y1="34" x2="45" y2="446" stroke="#0b242e" stroke-width="1"/>
+              <rect x="1" y="44" width="2.5" height="28" fill="#ee9b00"/>
+              <rect x="14" y="49" width="16" height="18" rx="2" fill="none" stroke="#e9d8a6" stroke-width="1.5"/>
+              <circle cx="22" cy="96" r="7" fill="none" stroke="#566165" stroke-width="1.5"/>
+              <path d="M 16 134 L 22 126 L 28 134 M 22 126 L 22 142" fill="none" stroke="#566165" stroke-width="1.5"/>
+              <rect x="46" y="34" width="174" height="412" fill="#00161f"/>
+              <line x1="220" y1="34" x2="220" y2="446" stroke="#0b242e" stroke-width="1"/>
+              <g font-family="Inter, sans-serif" font-size="11.5">
+                <text x="60" y="56" fill="#566165" font-weight="600" letter-spacing="0.06em">EXPLORER</text>
+                <text x="60" y="82" fill="#65dcb9" font-weight="600">▾ src</text>
+                <text x="72" y="106" fill="#00b4d8">▾ lambdas</text>
+                <rect x="52" y="114" width="162" height="24" rx="4" fill="#0b2836"/>
+                <text x="84" y="130" fill="#f6ebca" font-weight="500">handler.ts</text>
+                <text x="84" y="154" fill="#a8b5b8">authGuard.ts</text>
+                <text x="84" y="178" fill="#a8b5b8">dynamoRepo.ts</text>
+                <text x="72" y="204" fill="#00b4d8">▾ infra</text>
+                <text x="84" y="228" fill="#a8b5b8">apiStack.ts</text>
+                <text x="60" y="254" fill="#566165">▸ tests</text>
+                <text x="60" y="278" fill="#febd5c">cdk.json</text>
+                <text x="60" y="302" fill="#566165">package.json</text>
+              </g>
+              <rect x="221" y="34" width="658" height="34" fill="#000d12"/>
+              <rect x="221" y="34" width="146" height="34" fill="#001219"/>
+              <rect x="221" y="34" width="146" height="2" fill="#ee9b00"/>
+              <text x="240" y="55" fill="#f6ebca" font-family="Inter, sans-serif" font-size="11.5">TS  handler.ts</text>
+              <text x="386" y="55" fill="#566165" font-family="Inter, sans-serif" font-size="11.5">TS  apiStack.ts</text>
+              <line x1="221" y1="68" x2="879" y2="68" stroke="#0b242e" stroke-width="1"/>
+              <g font-family="JetBrains Mono, monospace" font-size="12.5">
+                <rect x="221" y="242" width="658" height="23" fill="#06202b"/>
+                <g fill="#566165" text-anchor="end">
+                  <text x="252" y="96">1</text><text x="252" y="119">2</text><text x="252" y="142">3</text>
+                  <text x="252" y="165">4</text><text x="252" y="188">5</text><text x="252" y="211">6</text>
+                  <text x="252" y="234">7</text><text x="252" y="257" fill="#ee9b00">8</text><text x="252" y="280">9</text>
+                  <text x="252" y="303">10</text><text x="252" y="326">11</text><text x="252" y="349">12</text>
+                  <text x="252" y="372">13</text><text x="252" y="395">14</text><text x="252" y="418">15</text>
+                </g>
+                <text x="268" y="96"><tspan fill="#cf76ff">import</tspan><tspan fill="#e9d8a6"> { APIGatewayProxyHandlerV2 } </tspan><tspan fill="#cf76ff">from</tspan><tspan fill="#8fe259"> 'aws-lambda'</tspan><tspan fill="#566165">;</tspan></text>
+                <text x="268" y="119"><tspan fill="#cf76ff">import</tspan><tspan fill="#e9d8a6"> { verifySession } </tspan><tspan fill="#cf76ff">from</tspan><tspan fill="#8fe259"> './authGuard'</tspan><tspan fill="#566165">;</tspan></text>
+                <text x="268" y="142"><tspan fill="#cf76ff">import</tspan><tspan fill="#e9d8a6"> { getCreditPlan } </tspan><tspan fill="#cf76ff">from</tspan><tspan fill="#8fe259"> './dynamoRepo'</tspan><tspan fill="#566165">;</tspan></text>
+                <text x="268" y="188" fill="#566165">// Framework-less serverless handler — lean primitives, strict timeout</text>
+                <text x="268" y="211"><tspan fill="#cf76ff">export const</tspan><tspan fill="#0ad6ff"> handler</tspan><tspan fill="#e9d8a6">: </tspan><tspan fill="#febd5c">APIGatewayProxyHandlerV2</tspan><tspan fill="#e9d8a6"> = </tspan><tspan fill="#cf76ff">async</tspan><tspan fill="#e9d8a6"> (event) =&gt; {</tspan></text>
+                <text x="268" y="234"><tspan fill="#cf76ff">  const</tspan><tspan fill="#e9d8a6"> user = </tspan><tspan fill="#cf76ff">await</tspan><tspan fill="#0ad6ff"> verifySession</tspan><tspan fill="#e9d8a6">(event.headers.authorization);</tspan></text>
+                <text x="268" y="257"><tspan fill="#cf76ff">  const</tspan><tspan fill="#e9d8a6"> plan = </tspan><tspan fill="#cf76ff">await</tspan><tspan fill="#0ad6ff"> getCreditPlan</tspan><tspan fill="#e9d8a6">(user.sub, { </tspan><tspan fill="#65dcb9">timeoutMs</tspan><tspan fill="#e9d8a6">: </tspan><tspan fill="#f26e3f">2500</tspan><tspan fill="#e9d8a6"> });</tspan></text>
+                <text x="268" y="280"><tspan fill="#cf76ff">  if</tspan><tspan fill="#e9d8a6"> (!plan) </tspan><tspan fill="#cf76ff">return</tspan><tspan fill="#e9d8a6"> { </tspan><tspan fill="#65dcb9">statusCode</tspan><tspan fill="#e9d8a6">: </tspan><tspan fill="#f26e3f">404</tspan><tspan fill="#e9d8a6">, </tspan><tspan fill="#65dcb9">body</tspan><tspan fill="#e9d8a6">: </tspan><tspan fill="#8fe259">'Plan not found'</tspan><tspan fill="#e9d8a6"> };</tspan></text>
+                <text x="268" y="326"><tspan fill="#cf76ff">  return</tspan><tspan fill="#e9d8a6"> {</tspan></text>
+                <text x="268" y="349"><tspan fill="#65dcb9">    statusCode</tspan><tspan fill="#e9d8a6">: </tspan><tspan fill="#f26e3f">200</tspan><tspan fill="#e9d8a6">,</tspan></text>
+                <text x="268" y="372"><tspan fill="#65dcb9">    headers</tspan><tspan fill="#e9d8a6">: { </tspan><tspan fill="#8fe259">'content-type'</tspan><tspan fill="#e9d8a6">: </tspan><tspan fill="#8fe259">'application/json'</tspan><tspan fill="#e9d8a6"> },</tspan></text>
+                <text x="268" y="395"><tspan fill="#65dcb9">    body</tspan><tspan fill="#e9d8a6">: JSON.</tspan><tspan fill="#0ad6ff">stringify</tspan><tspan fill="#e9d8a6">({ </tspan><tspan fill="#65dcb9">ok</tspan><tspan fill="#e9d8a6">: </tspan><tspan fill="#f26e3f">true</tspan><tspan fill="#e9d8a6">, plan }),</tspan></text>
+                <text x="268" y="418"><tspan fill="#e9d8a6">  };</tspan></text>
+              </g>
+              <path d="M 1 446 L 879 446 L 879 458 Q 879 469 868 469 L 12 469 Q 1 469 1 458 Z" fill="#008388"/>
+              <g font-family="Inter, sans-serif" font-size="11.5" fill="#001219" font-weight="600">
+                <text x="16" y="461">⎇ main</text>
+                <text x="86" y="461">✓ 0 errors · 0 warnings</text>
+                <text x="720" y="461">TypeScript · EmberTide</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <blockquote class="takeaway" data-i18n="etTakeaway">
+          "Define the truth once, verify contrast perceptually, and generate every target automatically."
+        </blockquote>
+
+        <details class="hood-details">
+          <summary class="hood-summary">
+            <span class="hood-chevron">▸</span>
+            <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
+          </summary>
+          <ul class="hood-list">
+            <li data-i18n-html="etH1"><strong>Perceptual colour math:</strong> Built in OKLCH colour space so syntax roles and UI surfaces keep consistent perceived lightness and contrast across every terminal and IDE.</li>
+            <li data-i18n-html="etH2"><strong>Multi-repo codegen discipline:</strong> Python generators compile one canonical palette definition into native config formats for terminals, VS Code workbench + syntax themes, JetBrains schemes, and Claude Desktop.</li>
+          </ul>
+        </details>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">OKLCH Colour Systems</span>
+            <span class="tag">Python Codegen</span>
+            <span class="tag">VS Code · JetBrains · Terminals</span>
+            <span class="tag">Claude Desktop</span>
+          </div>
+          <div class="card-links">
+            <a class="repo-link" href="https://github.com/dannyc87/embertide" target="_blank" rel="noopener noreferrer">
+              <span>embertide</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="repo-link" href="https://github.com/dannyc87/embertide-vscode" target="_blank" rel="noopener noreferrer">
+              <span>vscode</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="repo-link" href="https://github.com/dannyc87/embertide-claude" target="_blank" rel="noopener noreferrer">
+              <span>claude</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 / CLAUDE OUTPUT STYLES (Interactive 5-Character Carousel) -->
+      <article class="project-card spotlight" data-lenses="technique philosophy">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="csBadge">Technique + Philosophy</span>
+            <span class="vis-badge public" data-i18n="visPublic">Public · Open Source</span>
+          </div>
+          <span class="vis-badge">2026 · Claude Code</span>
+        </div>
+
+        <h2 class="project-title">Claude Output Styles</h2>
+        <div class="project-angle" data-i18n="csAngle">Behavioral &amp; Communication Presets · Severity Scaling · 5 Character Personas</div>
+
+        <p class="project-summary" data-i18n-html="csSummary">
+          Open-source collection of custom output styles for <strong>Claude Code</strong>—structured system prompts that tune agent tone, signal-to-noise ratio, and severity-scaled behavior while keeping technical guidance razor-sharp. Try the same debugging prompt across all five presets below:
+        </p>
+
+        <!-- Interactive 5-Character Carousel -->
+        <div class="style-carousel" id="styleCarousel">
+          <div class="carousel-top">
+            <span class="carousel-prompt" data-i18n-html="carouselPrompt"><strong>$ prompt:</strong> "Auth middleware is timing out in production — found an unawaited DB call."</span>
+            <div class="carousel-controls">
+              <button class="carousel-arrow" id="prevStyleBtn" type="button" aria-label="Previous style">←</button>
+              <button class="carousel-arrow" id="nextStyleBtn" type="button" aria-label="Next style">→</button>
+            </div>
+          </div>
+
+          <div class="character-tabs" role="tablist" aria-label="Character output styles">
+            <button class="char-tab active" type="button" role="tab" data-style="gordon">Gordon Ramsay</button>
+            <button class="char-tab" type="button" role="tab" data-style="attenborough">David Attenborough</button>
+            <button class="char-tab" type="button" role="tab" data-style="jcvd">Jean Claude</button>
+            <button class="char-tab" type="button" role="tab" data-style="snoop">Snoop Dogg</button>
+            <button class="char-tab" type="button" role="tab" data-style="wake">Alan Wake</button>
+          </div>
+
+          <div class="carousel-stage" aria-live="polite">
+            <div class="carousel-char-meta" id="carouselMeta"></div>
+            <p class="carousel-sample" id="carouselSample"></p>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Context Engineering</span>
+            <span class="tag">System Prompt Architecture</span>
+            <span class="tag">Claude Code</span>
+          </div>
+          <div class="card-links">
+            <a class="repo-link" href="https://github.com/dannyc87/claude-output-styles" target="_blank" rel="noopener noreferrer">
+              <span>github.com/dannyc87/claude-output-styles</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 / FAENA -->
+      <article class="project-card spotlight" data-lenses="philosophy tech">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="fnBadge">Philosophy</span>
+            <span class="vis-badge" data-i18n="visPrivateCase">Private Repo · Case Study</span>
+          </div>
+          <span class="vis-badge">2026 · macOS / SwiftUI</span>
+        </div>
+
+        <h2 class="project-title">Faena</h2>
+        <div class="project-angle" data-i18n="fnAngle">Calm Native macOS Time Tracking · Local-First SQLite · Non-Intrusive UX</div>
+
+        <p class="project-summary" data-i18n-html="fnSummary">
+          Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, local SQLite, XcodeGen, and fast <code>swift test</code> checks.
+        </p>
+
+        <div class="asset-frame">
+          <div class="character-tabs" role="tablist" aria-label="Faena macOS previews" style="margin-bottom: 12px;">
+            <button class="char-tab active" type="button" role="tab" data-fn-view="timeline">Daily Timeline</button>
+            <button class="char-tab" type="button" role="tab" data-fn-view="menubar">Menu Bar Popover</button>
+            <button class="char-tab" type="button" role="tab" data-fn-view="reports">Weekly Reports</button>
+          </div>
+
+          <!-- Faena 1: Daily Timeline + Activity Suggestions -->
+          <div class="et-svg-panel visible" id="fnTimelinePanel">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-label="Faena macOS daily timeline with activity suggestions">
+              <rect x="0" y="0" width="880" height="460" rx="12" fill="#0A1F27" stroke="#24404A" stroke-width="1.5"/>
+              <!-- macOS Toolbar -->
+              <path d="M 1 12 Q 1 1 12 1 L 868 1 Q 879 1 879 12 L 879 44 L 1 44 Z" fill="#142931"/>
+              <line x1="1" y1="44" x2="879" y2="44" stroke="#24404A" stroke-width="1"/>
+              <circle cx="20" cy="22" r="5.5" fill="#C23626"/>
+              <circle cx="38" cy="22" r="5.5" fill="#FEBD5C"/>
+              <circle cx="56" cy="22" r="5.5" fill="#199647"/>
+              <!-- Segmented Window Tabs -->
+              <rect x="295" y="10" width="290" height="24" rx="6" fill="#0A1F27" stroke="#24404A" stroke-width="1"/>
+              <rect x="297" y="12" width="94" height="20" rx="5" fill="#1C3139"/>
+              <g font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">
+                <text x="344" y="26" fill="#F6EBCA" font-weight="600">Today</text>
+                <text x="440" y="26" fill="#8D9BA0">Reports</text>
+                <text x="536" y="26" fill="#8D9BA0">Projects</text>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="end">
+                <circle cx="776" cy="22" r="4" fill="#199647"/>
+                <text x="860" y="26" fill="#F6EBCA">Total 6:45</text>
+              </g>
+
+              <!-- Column Headers -->
+              <g font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#8D9BA0">
+                <text x="72" y="68">TRACKED ENTRIES</text>
+                <text x="414" y="68">PRIVATE ACTIVITY EVIDENCE</text>
+                <text x="668" y="68">INSPECTOR</text>
+              </g>
+              <line x1="396" y1="50" x2="396" y2="448" stroke="#1C3139" stroke-width="1"/>
+              <line x1="650" y1="50" x2="650" y2="448" stroke="#1C3139" stroke-width="1"/>
+
+              <!-- Hour Grid (09:00 - 15:00) -->
+              <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#566165">
+                <text x="20" y="98">09:00</text><line x1="68" y1="94" x2="638" y2="94" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="156">10:00</text><line x1="68" y1="152" x2="638" y2="152" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="214">11:00</text><line x1="68" y1="210" x2="638" y2="210" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="272">12:00</text><line x1="68" y1="268" x2="638" y2="268" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="330">13:00</text><line x1="68" y1="326" x2="638" y2="326" stroke="#142931" stroke-width="1"/>
+                <text x="20" y="388">14:00</text><line x1="68" y1="384" x2="638" y2="384" stroke="#142931" stroke-width="1"/>
+              </g>
+
+              <!-- Entry 1: Hellspire (09:00 - 11:00) -->
+              <rect x="72" y="94" width="308" height="110" rx="8" fill="#1C3139" stroke="#C23626" stroke-width="1.2"/>
+              <rect x="72" y="94" width="5" height="110" rx="2.5" fill="#C23626"/>
+              <text x="90" y="118" fill="#F6EBCA" font-family="Inter, sans-serif" font-size="13" font-weight="600">Hellspire · Combat Loop</text>
+              <text x="90" y="138" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="11">09:00 – 11:00 · 2:00</text>
+              <text x="90" y="160" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11.5">Godot 4.8 · Headless test verification</text>
+
+              <!-- Suggested Untimed Gap (11:15 - 12:15) -->
+              <rect x="72" y="218" width="308" height="74" rx="8" fill="#142931" stroke="#00B4D8" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="88" y="240" fill="#00B4D8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">SUGGESTED BLOCK · RULE MATCH</text>
+              <text x="88" y="259" fill="#F6EBCA" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Bocado · SwiftUI Wireframes (1:00)</text>
+              <rect x="256" y="268" width="56" height="18" rx="4" fill="#199647"/>
+              <text x="284" y="280.5" text-anchor="middle" fill="#001219" font-family="Inter, sans-serif" font-size="10" font-weight="700">Accept</text>
+              <rect x="318" y="268" width="52" height="18" rx="4" fill="#1C3139" stroke="#566165" stroke-width="1"/>
+              <text x="344" y="280.5" text-anchor="middle" fill="#E9D8A6" font-family="Inter, sans-serif" font-size="10">Ignore</text>
+
+              <!-- Entry 2: Running Entry (12:30 - Now) -->
+              <rect x="72" y="302" width="308" height="118" rx="8" fill="#1C3139" stroke="#199647" stroke-width="1.5"/>
+              <rect x="72" y="302" width="5" height="118" rx="2.5" fill="#199647"/>
+              <circle cx="94" cy="322" r="4" fill="#8FE259"/>
+              <text x="106" y="326" fill="#F6EBCA" font-family="Inter, sans-serif" font-size="13" font-weight="600">Faena · Timeline Polish</text>
+              <text x="90" y="346" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="11">12:30 – Running · 1:42</text>
+              <text x="90" y="368" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11.5">Xcode · FaenaKit / TimelineScreen.swift</text>
+
+              <!-- Activity Evidence Column (Private, Local-Only) -->
+              <g font-family="JetBrains Mono, monospace" font-size="10.5">
+                <rect x="412" y="96" width="222" height="52" rx="6" fill="#142931" stroke="#1C3139"/>
+                <text x="424" y="116" fill="#F26E3F">Godot.app</text>
+                <text x="424" y="134" fill="#8D9BA0">hellspire — 1h 12m</text>
+
+                <rect x="412" y="156" width="222" height="48" rx="6" fill="#142931" stroke="#1C3139"/>
+                <text x="424" y="176" fill="#65DCB9">Ghostty</text>
+                <text x="424" y="194" fill="#8D9BA0">tools/game.sh check — 46m</text>
+
+                <rect x="412" y="218" width="222" height="74" rx="6" fill="#142931" stroke="#00B4D8" stroke-width="1"/>
+                <text x="424" y="238" fill="#0AD6FF">Xcode · Bocado.xcodeproj</text>
+                <text x="424" y="256" fill="#E9D8A6">DiaryView.swift — 58m</text>
+                <text x="424" y="276" fill="#566165">Local only · never synced</text>
+
+                <rect x="412" y="304" width="222" height="114" rx="6" fill="#142931" stroke="#1C3139"/>
+                <text x="424" y="324" fill="#8FE259">Xcode · Faena.xcodeproj</text>
+                <text x="424" y="342" fill="#8D9BA0">TimelineScreen.swift — 1h 08m</text>
+                <text x="424" y="366" fill="#65DCB9">Ghostty · swift test</text>
+                <text x="424" y="384" fill="#8D9BA0">42 tests passed — 31m</text>
+              </g>
+
+              <!-- Inspector Column -->
+              <g font-family="Inter, sans-serif">
+                <rect x="666" y="88" width="196" height="332" rx="8" fill="#142931" stroke="#1C3139"/>
+                <text x="682" y="114" fill="#8D9BA0" font-size="10.5" font-weight="600" letter-spacing="0.06em">SELECTED ENTRY</text>
+                <text x="682" y="138" fill="#F6EBCA" font-size="14" font-weight="600">Faena</text>
+                <text x="682" y="156" fill="#E9D8A6" font-size="12">Timeline Polish</text>
+
+                <line x1="682" y1="174" x2="846" y2="174" stroke="#1C3139"/>
+                <text x="682" y="196" fill="#8D9BA0" font-size="10.5">START</text>
+                <text x="846" y="196" text-anchor="end" fill="#F6EBCA" font-family="JetBrains Mono, monospace" font-size="11.5">12:30</text>
+                <text x="682" y="220" fill="#8D9BA0" font-size="10.5">ELAPSED</text>
+                <text x="846" y="220" text-anchor="end" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="11.5">1:42</text>
+                <text x="682" y="244" fill="#8D9BA0" font-size="10.5">OVERLAPS</text>
+                <text x="846" y="244" text-anchor="end" fill="#65DCB9" font-family="JetBrains Mono, monospace" font-size="11.5">0 (verified)</text>
+
+                <rect x="682" y="274" width="164" height="30" rx="6" fill="#F26E3F"/>
+                <text x="764" y="293" text-anchor="middle" fill="#001219" font-size="12" font-weight="700">Stop Timer</text>
+
+                <text x="682" y="336" fill="#8D9BA0" font-size="10.5" font-weight="600">PRINCIPLES</text>
+                <text x="682" y="356" fill="#E9D8A6" font-size="11">• Honest non-overlapping totals</text>
+                <text x="682" y="376" fill="#E9D8A6" font-size="11">• Rules suggest, you decide</text>
+                <text x="682" y="396" fill="#E9D8A6" font-size="11">• Privacy-first local SQLite</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Faena 2: Menu Bar Popover -->
+          <div class="et-svg-panel" id="fnMenubarPanel">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-label="Faena macOS menu bar popover preview">
+              <!-- Subtle macOS Desktop Backdrop -->
+              <rect x="0" y="0" width="880" height="460" rx="12" fill="#001219" stroke="#24404A" stroke-width="1.5"/>
+              <!-- macOS Top Menu Bar -->
+              <path d="M 1 12 Q 1 1 12 1 L 868 1 Q 879 1 879 12 L 879 30 L 1 30 Z" fill="#142931"/>
+              <line x1="1" y1="30" x2="879" y2="30" stroke="#24404A"/>
+              <g font-family="Inter, sans-serif" font-size="11.5" fill="#E9D8A6">
+                <text x="18" y="19" font-weight="700"></text>
+                <text x="42" y="19" font-weight="600">Xcode</text>
+                <text x="92" y="19" fill="#8D9BA0">File  Edit  View  Product</text>
+              </g>
+              <!-- Active Menu Bar Extra Pill -->
+              <rect x="520" y="4" width="132" height="22" rx="5" fill="#1C3139" stroke="#199647" stroke-width="1"/>
+              <circle cx="534" cy="15" r="4" fill="#8FE259"/>
+              <text x="546" y="19" fill="#F6EBCA" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Faena · 1:42</text>
+              <text x="790" y="19" fill="#8D9BA0" font-family="JetBrains Mono, monospace" font-size="11">Wed 14:12</text>
+
+              <!-- Popover Caret + Card -->
+              <polygon points="586,34 578,44 594,44" fill="#142931"/>
+              <rect x="384" y="44" width="320" height="390" rx="12" fill="#0A1F27" stroke="#2A4A56" stroke-width="1.5"/>
+
+              <!-- Active Timer Header -->
+              <rect x="398" y="58" width="292" height="82" rx="9" fill="#142931" stroke="#199647" stroke-width="1.2"/>
+              <circle cx="416" cy="80" r="4.5" fill="#8FE259"/>
+              <text x="428" y="84" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">RUNNING · ⌘⇧T</text>
+              <text x="414" y="108" fill="#F6EBCA" font-family="Inter, sans-serif" font-size="14" font-weight="600">Faena · Timeline Polish</text>
+              <text x="414" y="128" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">1:42:18</text>
+              <rect x="616" y="96" width="60" height="28" rx="6" fill="#F26E3F"/>
+              <text x="646" y="114" text-anchor="middle" fill="#001219" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">Stop</text>
+
+              <!-- Review Notice Banner -->
+              <rect x="398" y="152" width="292" height="44" rx="8" fill="#142931" stroke="#00B4D8" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="412" y="171" fill="#0AD6FF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">1 untimed gap suggested (1:00)</text>
+              <text x="412" y="187" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="10.5">Bocado · SwiftUI Wireframes — Review →</text>
+
+              <!-- Quick Switch Projects -->
+              <text x="404" y="220" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.06em">SWITCH PROJECT</text>
+              <g font-family="Inter, sans-serif" font-size="12.5">
+                <rect x="398" y="230" width="292" height="36" rx="7" fill="#142931"/>
+                <circle cx="416" cy="248" r="5" fill="#C23626"/>
+                <text x="430" y="252" fill="#F6EBCA">Hellspire</text>
+                <text x="676" y="252" text-anchor="end" fill="#8D9BA0" font-family="JetBrains Mono, monospace" font-size="11">2:00 today</text>
+
+                <rect x="398" y="272" width="292" height="36" rx="7" fill="#142931"/>
+                <circle cx="416" cy="290" r="5" fill="#00B4D8"/>
+                <text x="430" y="294" fill="#F6EBCA">Bocado</text>
+                <text x="676" y="294" text-anchor="end" fill="#8D9BA0" font-family="JetBrains Mono, monospace" font-size="11">1:15 today</text>
+
+                <rect x="398" y="314" width="292" height="36" rx="7" fill="#142931"/>
+                <circle cx="416" cy="332" r="5" fill="#FEBD5C"/>
+                <text x="430" y="336" fill="#F6EBCA">EmberTide</text>
+                <text x="676" y="336" text-anchor="end" fill="#8D9BA0" font-family="JetBrains Mono, monospace" font-size="11">0:45 today</text>
+              </g>
+
+              <!-- Popover Footer -->
+              <line x1="398" y1="368" x2="690" y2="368" stroke="#1C3139"/>
+              <text x="404" y="392" fill="#E9D8A6" font-family="Inter, sans-serif" font-size="11.5">Today: 6:45</text>
+              <text x="684" y="392" text-anchor="end" fill="#65DCB9" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Open Timeline ⌘1</text>
+              <text x="404" y="416" fill="#566165" font-family="JetBrains Mono, monospace" font-size="10">Recorder: Active (local only) · Pause</text>
+
+              <!-- Left Callout Note -->
+              <g font-family="Inter, sans-serif">
+                <text x="48" y="130" fill="#65DCB9" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.06em">MENU BAR EXTRA</text>
+                <text x="48" y="160" fill="#F6EBCA" font-size="22" font-weight="700">Always one click away.</text>
+                <text x="48" y="186" fill="#F6EBCA" font-size="22" font-weight="700">Never in your face.</text>
+                <text x="48" y="220" fill="#8D9BA0" font-size="13">Start, switch, or stop from the</text>
+                <text x="48" y="240" fill="#8D9BA0" font-size="13">menu bar or global shortcut.</text>
+                <text x="48" y="274" fill="#8D9BA0" font-size="13">Untimed gaps surface gently for</text>
+                <text x="48" y="294" fill="#8D9BA0" font-size="13">review—nothing is logged silently.</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Faena 3: Weekly Reports -->
+          <div class="et-svg-panel" id="fnReportsPanel">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-label="Faena weekly reports chart preview">
+              <rect x="0" y="0" width="880" height="460" rx="12" fill="#0A1F27" stroke="#24404A" stroke-width="1.5"/>
+              <!-- Toolbar -->
+              <path d="M 1 12 Q 1 1 12 1 L 868 1 Q 879 1 879 12 L 879 44 L 1 44 Z" fill="#142931"/>
+              <line x1="1" y1="44" x2="879" y2="44" stroke="#24404A"/>
+              <circle cx="20" cy="22" r="5.5" fill="#C23626"/>
+              <circle cx="38" cy="22" r="5.5" fill="#FEBD5C"/>
+              <circle cx="56" cy="22" r="5.5" fill="#199647"/>
+              <rect x="295" y="10" width="290" height="24" rx="6" fill="#0A1F27" stroke="#24404A"/>
+              <rect x="393" y="12" width="94" height="20" rx="5" fill="#1C3139"/>
+              <g font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">
+                <text x="344" y="26" fill="#8D9BA0">Today</text>
+                <text x="440" y="26" fill="#F6EBCA" font-weight="600">Reports</text>
+                <text x="536" y="26" fill="#8D9BA0">Projects</text>
+              </g>
+              <text x="858" y="26" text-anchor="end" fill="#65DCB9" font-family="JetBrains Mono, monospace" font-size="11.5">Week 52 · 28:45</text>
+
+              <!-- Summary KPI Row -->
+              <g font-family="Inter, sans-serif">
+                <rect x="28" y="64" width="260" height="72" rx="9" fill="#142931" stroke="#1C3139"/>
+                <text x="46" y="88" fill="#8D9BA0" font-size="10.5" font-weight="600" letter-spacing="0.06em">WEEK TOTAL (VERIFIED SUM)</text>
+                <text x="46" y="120" fill="#F6EBCA" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">28:45</text>
+
+                <rect x="308" y="64" width="260" height="72" rx="9" fill="#142931" stroke="#1C3139"/>
+                <text x="326" y="88" fill="#8D9BA0" font-size="10.5" font-weight="600" letter-spacing="0.06em">DAILY AVERAGE</text>
+                <text x="326" y="120" fill="#65DCB9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">5:45</text>
+
+                <rect x="588" y="64" width="264" height="72" rx="9" fill="#142931" stroke="#1C3139"/>
+                <text x="606" y="88" fill="#8D9BA0" font-size="10.5" font-weight="600" letter-spacing="0.06em">OVERLAPPING ENTRIES</text>
+                <text x="606" y="120" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">0</text>
+              </g>
+
+              <!-- Stacked Weekly Bar Chart -->
+              <rect x="28" y="156" width="540" height="278" rx="9" fill="#142931" stroke="#1C3139"/>
+              <text x="48" y="182" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">HOURS BY DAY</text>
+              <!-- Horizontal gridlines -->
+              <g stroke="#1C3139" stroke-width="1">
+                <line x1="56" y1="220" x2="544" y2="220"/>
+                <line x1="56" y1="276" x2="544" y2="276"/>
+                <line x1="56" y1="332" x2="544" y2="332"/>
+                <line x1="56" y1="388" x2="544" y2="388"/>
+              </g>
+              <!-- Stacked Bars (Mon-Fri + Sat/Sun) -->
+              <!-- Mon (6:15) -->
+              <rect x="76" y="232" width="44" height="68" rx="4" fill="#C23626"/>
+              <rect x="76" y="302" width="44" height="44" rx="4" fill="#00B4D8"/>
+              <rect x="76" y="348" width="44" height="40" rx="4" fill="#199647"/>
+              <!-- Tue (5:45) -->
+              <rect x="144" y="248" width="44" height="58" rx="4" fill="#C23626"/>
+              <rect x="144" y="308" width="44" height="48" rx="4" fill="#00B4D8"/>
+              <rect x="144" y="358" width="44" height="30" rx="4" fill="#FEBD5C"/>
+              <!-- Wed (6:45) -->
+              <rect x="212" y="216" width="44" height="72" rx="4" fill="#C23626"/>
+              <rect x="212" y="290" width="44" height="42" rx="4" fill="#00B4D8"/>
+              <rect x="212" y="334" width="44" height="54" rx="4" fill="#199647"/>
+              <!-- Thu (5:30) -->
+              <rect x="280" y="256" width="44" height="54" rx="4" fill="#C23626"/>
+              <rect x="280" y="312" width="44" height="46" rx="4" fill="#199647"/>
+              <rect x="280" y="360" width="44" height="28" rx="4" fill="#FEBD5C"/>
+              <!-- Fri (4:30) -->
+              <rect x="348" y="284" width="44" height="44" rx="4" fill="#00B4D8"/>
+              <rect x="348" y="330" width="44" height="58" rx="4" fill="#199647"/>
+              <!-- Sat/Sun (empty) -->
+              <rect x="416" y="384" width="44" height="4" rx="2" fill="#1C3139"/>
+              <rect x="484" y="384" width="44" height="4" rx="2" fill="#1C3139"/>
+
+              <g font-family="JetBrains Mono, monospace" font-size="11" fill="#8D9BA0" text-anchor="middle">
+                <text x="98" y="412">Mon</text>
+                <text x="166" y="412">Tue</text>
+                <text x="234" y="412" fill="#F6EBCA">Wed</text>
+                <text x="302" y="412">Thu</text>
+                <text x="370" y="412">Fri</text>
+                <text x="438" y="412">Sat</text>
+                <text x="506" y="412">Sun</text>
+              </g>
+
+              <!-- Project Breakdown Card -->
+              <rect x="588" y="156" width="264" height="278" rx="9" fill="#142931" stroke="#1C3139"/>
+              <text x="608" y="182" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">BY PROJECT</text>
+              <g font-family="Inter, sans-serif" font-size="12.5">
+                <circle cx="614" cy="218" r="5" fill="#C23626"/>
+                <text x="628" y="222" fill="#F6EBCA">Hellspire</text>
+                <text x="832" y="222" text-anchor="end" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">11:30</text>
+                <rect x="608" y="232" width="224" height="5" rx="2.5" fill="#0A1F27"/>
+                <rect x="608" y="232" width="90" height="5" rx="2.5" fill="#C23626"/>
+
+                <circle cx="614" cy="268" r="5" fill="#199647"/>
+                <text x="628" y="272" fill="#F6EBCA">Faena</text>
+                <text x="832" y="272" text-anchor="end" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">8:15</text>
+                <rect x="608" y="282" width="224" height="5" rx="2.5" fill="#0A1F27"/>
+                <rect x="608" y="282" width="64" height="5" rx="2.5" fill="#199647"/>
+
+                <circle cx="614" cy="318" r="5" fill="#00B4D8"/>
+                <text x="628" y="322" fill="#F6EBCA">Bocado</text>
+                <text x="832" y="322" text-anchor="end" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">6:30</text>
+                <rect x="608" y="332" width="224" height="5" rx="2.5" fill="#0A1F27"/>
+                <rect x="608" y="332" width="51" height="5" rx="2.5" fill="#00B4D8"/>
+
+                <circle cx="614" cy="368" r="5" fill="#FEBD5C"/>
+                <text x="628" y="372" fill="#F6EBCA">EmberTide</text>
+                <text x="832" y="372" text-anchor="end" fill="#E9D8A6" font-family="JetBrains Mono, monospace" font-size="12">2:30</text>
+                <rect x="608" y="382" width="224" height="5" rx="2.5" fill="#0A1F27"/>
+                <rect x="608" y="382" width="20" height="5" rx="2.5" fill="#FEBD5C"/>
+              </g>
+              <line x1="608" y1="402" x2="832" y2="402" stroke="#1C3139"/>
+              <text x="608" y="420" fill="#8D9BA0" font-family="Inter, sans-serif" font-size="11.5">Exact sum</text>
+              <text x="832" y="420" text-anchor="end" fill="#8FE259" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">28:45 ✓</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Swift · SwiftUI · macOS</span>
+            <span class="tag">SQLite · FaenaKit</span>
+            <span class="tag">XcodeGen</span>
+            <span class="tag">Local-First UX</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      <span data-i18n="footerLeft">Daniel Clowes · Madrid, ES</span>
+      <span>
+        <a href="../cv/" data-i18n="footerCv">Interactive CV</a> ·
+        <a href="https://www.linkedin.com/in/danielclowes" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://github.com/dannyc87" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const TRANSLATIONS = {
+        en: {
+          pageTitle: 'Daniel Clowes — Sidequests & AI Engineering Showcases',
+          navPortfolio: 'Sidequests',
+          navCv: 'CV',
+          status: 'Madrid, ES & Remote',
+          viewCv: 'View CV',
+          eyebrow: 'Sidequests · 2026',
+          heroSub: 'Six projects built to test a single thesis: <strong>compose fast from the right building blocks and AI workflows, then reinvest the saved effort into architecture, craft, and quality</strong>. Each showcase below highlights a specific <strong>technique</strong>, <strong>philosophy</strong>, or <strong>tech stack</strong>.',
+          lensAll: 'All Work',
+          lensTechnique: 'Technique',
+          lensPhilosophy: 'Philosophy',
+          lensTech: 'Tech',
+          countLabel: (n) => `${n} project${n === 1 ? '' : 's'}`,
+          underHood: 'Under the hood — architecture & workflow',
+          visPrivateCase: 'Private Repo · Case Study',
+          visPrivateOrg: 'Private Org Platform · Case Study',
+          visPublic: 'Public · Open Source',
+          visPrivate: 'Private Repo',
+          hsBadge: 'Headline · Technique + Philosophy',
+          hsAngle: 'Multi-Agent AI Factory · Specialist Model Evaluation · Real 3D Pixel-Art Roguelite',
+          hsSummary: 'A top-down, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180 with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: splitting lanes by model strength—<strong>Claude</strong> for headless-tested gameplay logic, geometry, and PR coordination; <strong>Gemini</strong> for visual boards and art direction; and benchmarking specialist pixel-art models until <strong>PixelLab</strong> proved the clear winner.',
+          hsMediaTitle: 'Gameplay Showcase & Playable Web Slice (Coming Next)',
+          hsMediaDesc: 'Reserved for the 60s gameplay + multi-agent workflow video, PixelLab sprite boards, and an HTML5 playable demo export.',
+          hsPillVideo: 'Video Reel · Soon',
+          hsPillDemo: 'Web Demo · Planned',
+          hsTakeaway: '"AI doesn\'t replace engineering discipline—discipline, automated checks, and picking the right specialist model per task are what make multi-agent AI ship real software."',
+          hsH1: '<strong>Model specialization by lane:</strong> Claude handles statically typed GDScript, engine systems, and headless-verifiable PRs; Gemini owns boards, palettes, and visual assets; specialist pixel-art models were trialed head-to-head with <strong>PixelLab</strong> winning production sprite quality.',
+          hsH2: '<strong>One source of truth:</strong> Every weapon, demon, feel timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code> resources)—zero magic numbers in scripts.',
+          hsH3: '<strong>Verification sets the pace:</strong> Git worktrees per ticket, board-first visual approval before production builds, automated GUT logic tests, headless runs, and an auto-generated product wiki built directly from docs and data.',
+          mpBadge: 'Technique + Tech',
+          mpYearBadge: '2026 · Internal AI Platform',
+          mpTitle: 'Claude Code Plugin Marketplace',
+          mpAngle: 'AI-First DevEx Platform · 7 Plugins · 50+ Skills · 30+ Agents · MCP Server',
+          mpSummary: 'Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions across Mobile, Backend, QA, and Product squads) to turn ad-hoc prompting into a structured, repeatable engineering platform—complete with <strong>5-phase Spec-Driven Development (SDD)</strong>, cross-plugin agent auto-discovery, parallel multi-persona code audits, and an internal API <strong>MCP server</strong>.',
+          mpTakeaway: '"Build the reusable system once with zero per-repo friction, so every squad ships faster with higher quality."',
+          mpH1: '<strong>Cross-plugin auto-discovery:</strong> Installing <code>mobile</code> or <code>backend</code> automatically wires domain-specific accessibility, security, performance, and infrastructure auditors into <code>/core:audit</code> and <code>/core:plan</code> with zero manual config.',
+          mpH2: '<strong>Zero-config repo detection:</strong> Base branch, ticket prefix, and tech stack are detected live from git history and manifests, layered cleanly through a central <code>skills-config</code> resolver + <code>doctor --fix</code> CLI.',
+          mpH3: '<strong>Full-org coverage:</strong> Dedicated plugins for Core Engineering, React Native Mobile, Serverless TypeScript Backend, Playwright QA Squad, Product Management (Jira/Confluence sync), and an MCP server calling internal APIs.',
+          bcBadge: 'Philosophy + Tech',
+          bcAngle: 'Pragmatic Native iOS Craft · Claude Wireframing · Unified Nutrition Data Pipeline',
+          bcSummary: 'A fast, personal food diary for iPhone built in <strong>SwiftUI (iOS 26 Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and a custom local nutrition dataset unified from <strong>4 public food composition databases</strong> (USDA, CIQUAL, Fineli, CoFID). Also the proving ground where my structured AI factory workflow and <strong>Claude-driven wireframing</strong> process originated.',
+          bcMediaTitle: 'Claude Wireframes → Shipped iOS 26 Screens (Coming Next)',
+          bcMediaDesc: 'Reserved for side-by-side comparisons of approved Claude wireframe artifacts alongside the implemented SwiftUI Liquid Glass views.',
+          bcPillWireframes: 'Wireframes · Adding Soon',
+          bcTakeaway: '"Zero-friction UX backed by clean data pipelines, approved wireframes before code, and local-first simplicity."',
+          bcH1: '<strong>Wireframe-first UI delivery:</strong> Screens are designed and approved as interactive wireframes with Claude first, then implemented screen-by-screen to match exact layout, typography, and swipe ergonomics.',
+          bcH2: '<strong>Modular &amp; testable Swift architecture:</strong> Core domain logic lives in <code>Packages/BocadoKit</code> so unit tests run natively on macOS via <code>swift test</code> without booting an iOS Simulator; Xcode projects are generated reproducibly via XcodeGen.',
+          bcH3: '<strong>Multi-source nutrition ETL:</strong> Bundled offline food catalogue normalized across USDA FoodData Central, ANSES CIQUAL, Fineli, and UK CoFID under EU per-100g reference intakes.',
+          etBadge: 'Philosophy + Tech',
+          etAngle: 'Single Source of Truth & Codegen · Perceptually Checked OKLCH Dark Theme Across 11+ Tools',
+          etSummary: 'A dark developer theme family (teal → ember gradient) engineered from <strong>one OKLCH-verified colour palette</strong> and generated cleanly across <strong>11+ targets</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, JetBrains IDEs, and the Claude desktop app.',
+          etTakeaway: '"Define the truth once, verify contrast perceptually, and generate every target automatically."',
+          etH1: '<strong>Perceptual colour math:</strong> Built in OKLCH colour space so syntax roles and UI surfaces keep consistent perceived lightness and contrast across every terminal and IDE.',
+          etH2: '<strong>Multi-repo codegen discipline:</strong> Python generators compile one canonical palette definition into native config formats for terminals, VS Code workbench + syntax themes, JetBrains schemes, and Claude Desktop.',
+          fnBadge: 'Philosophy',
+          fnAngle: 'Calm Native macOS Time Tracking · Local-First SQLite · Non-Intrusive UX',
+          fnSummary: 'Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, local SQLite, XcodeGen, and fast <code>swift test</code> checks.',
+          fnMediaTitle: 'macOS Menu Bar, Daily Timeline & Weekly Reports (Captures Next)',
+          fnMediaDesc: 'Reserved for native macOS UI captures generated from Faena\'s snapshot & wireframe board suite.',
+          fnPillCaptures: 'macOS Captures · Soon',
+          csBadge: 'Technique + Philosophy',
+          csAngle: 'Behavioral & Communication Presets · Severity Scaling · 5 Character Personas',
+          csSummary: 'Open-source collection of custom output styles for <strong>Claude Code</strong>—structured system prompts that tune agent tone, signal-to-noise ratio, and severity-scaled behavior while keeping technical guidance razor-sharp. Try the same debugging prompt across all five presets below:',
+          carouselPrompt: '<strong>$ prompt:</strong> "Auth middleware is timing out in production — found an unawaited DB call."',
+          footerLeft: 'Daniel Clowes · Madrid, ES',
+          footerCv: 'Interactive CV'
+        },
+        es: {
+          pageTitle: 'Daniel Clowes — Sidequests e Ingeniería IA',
+          navPortfolio: 'Sidequests',
+          navCv: 'CV',
+          status: 'Madrid, ES y Remoto',
+          viewCv: 'Ver CV',
+          eyebrow: 'Sidequests · 2026',
+          heroSub: 'Seis proyectos construidos sobre una misma tesis: <strong>componer rápido a partir de los bloques y flujos de IA adecuados, y reinvertir el esfuerzo ahorrado en arquitectura, detalle y calidad</strong>. Cada caso destaca una <strong>técnica</strong>, <strong>filosofía</strong> o <strong>stack tecnológico</strong> concreto.',
+          lensAll: 'Todos',
+          lensTechnique: 'Técnica',
+          lensPhilosophy: 'Filosofía',
+          lensTech: 'Tecnología',
+          countLabel: (n) => `${n} ${n === 1 ? 'proyecto' : 'proyectos'}`,
+          underHood: 'Por dentro — arquitectura y flujo de trabajo',
+          visPrivateCase: 'Repo privado · Caso de estudio',
+          visPrivateOrg: 'Plataforma interna · Caso de estudio',
+          visPublic: 'Público · Open Source',
+          visPrivate: 'Repo privado',
+          hsBadge: 'Destacado · Técnica + Filosofía',
+          hsAngle: 'Factoría Multi-Agente · Evaluación de Modelos Especialistas · Roguelite 3D Pixel-Art',
+          hsSummary: 'Roguelite run-and-gun con alturas en <strong>Godot 4.8</strong> (3D real renderizado a 320×180 con iluminación escalonada, entorno destructible y fuego propagable). Construido como laboratorio real de <strong>ingeniería multi-agente</strong>: repartiendo carriles por fortaleza del modelo—<strong>Claude</strong> para lógica verificable headless, geometría y coordinación de PRs; <strong>Gemini</strong> para boards visuales y dirección de arte; y evaluando modelos especialistas de pixel art hasta elegir <strong>PixelLab</strong> como ganador.',
+          hsMediaTitle: 'Vídeo de Gameplay y Demo Web Jugable (Próximamente)',
+          hsMediaDesc: 'Espacio reservado para el vídeo de 60s de gameplay + flujo multi-agente, los boards de sprites con PixelLab y una demo jugable en HTML5.',
+          hsPillVideo: 'Vídeo · Pronto',
+          hsPillDemo: 'Demo Web · En plan',
+          hsTakeaway: '"La IA no sustituye la disciplina de ingeniería: la disciplina, las verificaciones automáticas y elegir el modelo especialista adecuado son lo que hace que la IA multi-agente entregue software real."',
+          hsH1: '<strong>Especialización por carril:</strong> Claude desarrolla GDScript tipado, sistemas de motor y PRs verificables headless; Gemini diseña boards, paletas y dirección visual; y se compararon modelos de pixel art mano a mano resultando <strong>PixelLab</strong> ganador en calidad de sprites.',
+          hsH2: '<strong>Una única fuente de verdad:</strong> Cada arma, demonio, timing, color y ratio vive en datos (<code>design/data/*.json</code> sincronizados a recursos <code>.tres</code> de Godot), sin números mágicos en scripts.',
+          hsH3: '<strong>La verificación marca el ritmo:</strong> Git worktrees por ticket, aprobación visual de boards antes de construir, tests automáticos GUT, ejecuciones headless y una wiki de producto autogenerada desde docs y datos.',
+          mpBadge: 'Técnica + Tecnología',
+          mpYearBadge: '2026 · Plataforma IA Interna',
+          mpTitle: 'Marketplace de Plugins para Claude Code',
+          mpAngle: 'Plataforma DevEx AI-First · 7 Plugins · 50+ Skills · 30+ Agentes · Servidor MCP',
+          mpSummary: 'Inicié y arquitecté un <strong>marketplace interno de plugins para Claude Code</strong> (ampliado junto al equipo en Mobile, Backend, QA y Producto) para pasar de prompts aislados a una plataforma estructurada—con <strong>Spec-Driven Development (SDD) en 5 fases</strong>, autodescubrimiento de agentes entre plugins, auditorías de código multi-persona en paralelo y un <strong>servidor MCP</strong> para APIs internas.',
+          mpTakeaway: '"Construir el sistema reutilizable una sola vez sin fricción por repositorio para que cada equipo entregue más rápido y con mayor calidad."',
+          mpH1: '<strong>Autodescubrimiento entre plugins:</strong> Instalar <code>mobile</code> o <code>backend</code> conecta automáticamente auditores de accesibilidad, seguridad, rendimiento e infraestructura en <code>/core:audit</code> y <code>/core:plan</code> sin configuración manual.',
+          mpH2: '<strong>Detección zero-config:</strong> La rama base, el prefijo de ticket y el stack se detectan en vivo desde git y manifiestos, resueltos mediante capas con <code>skills-config</code> y <code>doctor --fix</code>.',
+          mpH3: '<strong>Cobertura de toda la organización:</strong> Plugins dedicados para Core, Mobile React Native, Backend TypeScript Serverless, QA Squad con Playwright, Producto (Jira/Confluence) y un servidor MCP para APIs internas.',
+          bcBadge: 'Filosofía + Tecnología',
+          bcAngle: 'Producto Nativo iOS · Wireframing con Claude · Pipeline Unificado de Datos Nutricionales',
+          bcSummary: 'Diario nutricional rápido para iPhone en <strong>SwiftUI (iOS 26 Liquid Glass)</strong> con escaneo de códigos de barras vía <strong>VisionKit</strong>, consulta a Open Food Facts y un dataset local unificado desde <strong>4 bases públicas de composición de alimentos</strong> (USDA, CIQUAL, Fineli, CoFID). También es el proyecto donde nació mi flujo de factoría IA y el proceso de <strong>wireframing interactivo con Claude</strong>.',
+          bcMediaTitle: 'Wireframes con Claude → Pantallas iOS 26 (Próximamente)',
+          bcMediaDesc: 'Espacio reservado para mostrar los wireframes aprobados con Claude junto a las vistas finales implementadas en SwiftUI Liquid Glass.',
+          bcPillWireframes: 'Wireframes · Próximamente',
+          bcTakeaway: '"UX sin fricción respaldada por pipelines de datos limpios, wireframes aprobados antes de programar y simplicidad local-first."',
+          bcH1: '<strong>UI guiada por wireframes:</strong> Cada pantalla se diseña y aprueba primero como wireframe interactivo con Claude y después se implementa respetando layout, tipografía y ergonomía.',
+          bcH2: '<strong>Arquitectura Swift modular y testeable:</strong> La lógica de dominio vive en <code>Packages/BocadoKit</code> para ejecutar <code>swift test</code> de forma nativa en macOS sin simulador; proyectos generados con XcodeGen.',
+          bcH3: '<strong>ETL nutricional multifuente:</strong> Catálogo offline normalizado a partir de USDA FoodData Central, ANSES CIQUAL, Fineli y UK CoFID bajo ingestas de referencia de la UE.',
+          etBadge: 'Filosofía + Tecnología',
+          etAngle: 'Fuente Única de Verdad y Codegen · Tema Oscuro OKLCH Generado para 11+ Herramientas',
+          etSummary: 'Familia de temas oscuros para desarrolladores (gradiente teal → brasa) diseñada desde <strong>una única paleta verificada en OKLCH</strong> y generada automáticamente para <strong>11+ entornos</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, IDEs JetBrains y Claude Desktop.',
+          etTakeaway: '"Definir la verdad una vez, verificar el contraste perceptualmente y generar cada destino de forma automática."',
+          etH1: '<strong>Colorimetría perceptual:</strong> Construido en espacio de color OKLCH para mantener luminosidad y contraste consistentes en cada terminal e IDE.',
+          etH2: '<strong>Generación multirepo:</strong> Generadores en Python compilan una sola definición canónica en formatos nativos para terminales, VS Code, JetBrains y Claude Desktop.',
+          fnBadge: 'Filosofía',
+          fnAngle: 'Control de Tiempo Nativo para macOS · SQLite Local-First · UX Discreta',
+          fnSummary: 'App personal en la barra de menú de macOS con registro de actividad que <strong>sugiere sin interrumpir</strong>, línea temporal diaria e informes semanales que siempre cuadran—construida sobre <code>FaenaKit</code>, SQLite local, XcodeGen y tests rápidos en Swift.',
+          fnMediaTitle: 'Barra de Menú macOS, Línea Temporal e Informes (Capturas Próximamente)',
+          fnMediaDesc: 'Espacio reservado para capturas nativas de macOS generadas desde la suite de snapshots y boards de Faena.',
+          fnPillCaptures: 'Capturas macOS · Pronto',
+          csBadge: 'Técnica + Filosofía',
+          csAngle: 'Presets de Comportamiento y Tono · Escalado por Severidad · 5 Personajes',
+          csSummary: 'Colección open-source de estilos de salida personalizados para <strong>Claude Code</strong>—system prompts estructurados que ajustan tono, señal y severidad manteniendo la precisión técnica intacta. Prueba el mismo prompt de debugging en los cinco estilos:',
+          carouselPrompt: '<strong>$ prompt:</strong> "Auth middleware is timing out in production — found an unawaited DB call."',
+          footerLeft: 'Daniel Clowes · Madrid, ES',
+          footerCv: 'CV Interactivo'
+        }
+      };
+
+      let currentLang = 'en';
+      let currentLens = 'all';
+
+      // Spotlight
+      document.querySelectorAll('.spotlight').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // Scroll progress
+      const progressBar = document.getElementById('progressBar');
+      function updateProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Lens filter
+      const lensChips = document.querySelectorAll('.lens-chip');
+      const cards = document.querySelectorAll('.project-card');
+      const lensCount = document.getElementById('lensCount');
+
+      function applyLens(lens) {
+        currentLens = lens;
+        lensChips.forEach((c) => c.classList.toggle('active', c.dataset.lens === lens));
+        let visible = 0;
+        cards.forEach((card) => {
+          const lenses = (card.dataset.lenses || '').split(' ');
+          const show = lens === 'all' || lenses.includes(lens);
+          card.classList.toggle('hidden-card', !show);
+          if (show) visible++;
+        });
+        lensCount.textContent = TRANSLATIONS[currentLang].countLabel(visible);
+      }
+
+      lensChips.forEach((chip) => {
+        chip.addEventListener('click', () => applyLens(chip.dataset.lens));
+      });
+
+      // Language toggle
+      const langBtns = document.querySelectorAll('.lang-btn');
+      function setLanguage(lang, persist) {
+        if (!TRANSLATIONS[lang]) lang = 'en';
+        currentLang = lang;
+        const dict = TRANSLATIONS[lang];
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === lang));
+        applyLens(currentLens);
+
+        if (persist) {
+          try { localStorage.setItem('cv-lang', lang); } catch (_) {}
+          const url = new URL(window.location.href);
+          if (lang === 'en') url.searchParams.delete('lang');
+          else url.searchParams.set('lang', lang);
+          window.history.replaceState({}, '', url.toString());
+        }
+      }
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+      });
+
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      let savedLang = null;
+      try { savedLang = localStorage.getItem('cv-lang'); } catch (_) {}
+      const initialLang = (urlLang === 'es' || urlLang === 'en') ? urlLang : (savedLang === 'es' ? 'es' : 'en');
+      setLanguage(initialLang, false);
+
+      // Claude Output Styles Interactive Carousel
+      const STYLE_SAMPLES = [
+        {
+          id: 'gordon',
+          meta: '/output-style Gordon Ramsay · Level 4 Review (Production Timeout)',
+          sample: 'An <em>unawaited</em> database call in the auth middleware?! It\'s <em>RAW</em>! You\'re leaking connections until the pool chokes. Right—calm down, breathe. Add <code>await</code> on line 42, wrap it in a 3-second abort timeout, and write a regression test before it touches staging. Chef doesn\'t serve untested code.'
+        },
+        {
+          id: 'attenborough',
+          meta: '/output-style David Attenborough · Documentary Field Note',
+          sample: 'Here, deep in the auth middleware, we observe a rare but perilous phenomenon: an unawaited database query, drifting loose from the request lifecycle. Left unchecked, these orphaned promises exhaust the connection pool. A single <code>await</code>—paired with a bounded timeout—restores balance to the ecosystem.'
+        },
+        {
+          id: 'jcvd',
+          meta: '/output-style Jean Claude · Action-Hero Precision',
+          sample: '<em>Brick not hit back!</em> — but production, <em>mon ami</em>, production hits back. That unawaited query is wasted movement; the middleware moves on while the database is still fighting. Put <code>await</code> in place, add a clean timeout guard, and run the test suite. Never skip leg day, never skip tests. <em>Oss!</em>'
+        },
+        {
+          id: 'snoop',
+          meta: '/output-style Snoop Dogg · Real Talk Mode',
+          sample: '<em>Real talk</em> though — an unawaited DB call in auth is gonna jam up the whole show. Keep it smooth: drop an <code>await</code> on that lookup, cap it with a clean timeout so nothing hangs, and sound-check it with a test before we ship. Laid-back don\'t mean lazy.'
+        },
+        {
+          id: 'wake',
+          meta: '/output-style Alan Wake · Manuscript Investigation',
+          sample: 'I start with the timeout. Timeouts are the ones that come back. On line 42, a database call runs unawaited—a loose thread left in the dark while the middleware moves on. I add the <code>await</code>, bind it to an explicit timeout, and leave a test page for the next writer. <em>It\'s not a loop. It\'s a spiral.</em>'
+        }
+      ];
+
+      const charTabs = document.querySelectorAll('#styleCarousel .char-tab');
+      const carouselMeta = document.getElementById('carouselMeta');
+      const carouselSample = document.getElementById('carouselSample');
+      let styleIdx = 0;
+
+      function renderStyle(idx) {
+        styleIdx = (idx + STYLE_SAMPLES.length) % STYLE_SAMPLES.length;
+        const item = STYLE_SAMPLES[styleIdx];
+        carouselMeta.textContent = item.meta;
+        carouselSample.innerHTML = item.sample;
+        charTabs.forEach((t, i) => t.classList.toggle('active', i === styleIdx));
+      }
+
+      charTabs.forEach((tab, i) => tab.addEventListener('click', () => renderStyle(i)));
+      document.getElementById('prevStyleBtn').addEventListener('click', () => renderStyle(styleIdx - 1));
+      document.getElementById('nextStyleBtn').addEventListener('click', () => renderStyle(styleIdx + 1));
+      renderStyle(0);
+
+      // EmberTide Interactive OKLCH Palette & Preview Tabs
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      const ET_BG = '#001219';
+      const ET_TOKENS = [
+        { name: 'Vanilla Custard', hex: '#f6ebca' },
+        { name: 'Warm Ivory', hex: '#e9d8a6' },
+        { name: 'Pearl Aqua', hex: '#65dcb9' },
+        { name: 'Sky Flash', hex: '#0ad6ff' },
+        { name: 'Azure', hex: '#00b4d8' },
+        { name: 'Lagoon Teal', hex: '#008388' },
+        { name: 'Neon Lime', hex: '#8fe259' },
+        { name: 'Forest Kelly', hex: '#199647' },
+        { name: 'Marigold', hex: '#febd5c' },
+        { name: 'Golden Orange', hex: '#ee9b00' },
+        { name: 'Molten Rust', hex: '#f26e3f' },
+        { name: 'Crimson Ember', hex: '#c23626' },
+        { name: 'Lilac Flash', hex: '#cf76ff' },
+        { name: 'Electric Violet', hex: '#ab51e3' }
+      ];
+
+      function relLuminance(hex) {
+        const rgb = [1, 3, 5].map((i) => {
+          const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+          return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+      }
+
+      function contrastRatio(hexA, hexB) {
+        const l1 = relLuminance(hexA);
+        const l2 = relLuminance(hexB);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+
+      const swatchGrid = document.getElementById('etSwatchGrid');
+      if (swatchGrid) {
+        ET_TOKENS.forEach((tok) => {
+          const ratio = contrastRatio(tok.hex, ET_BG);
+          const grade = ratio >= 7 ? 'AAA' : (ratio >= 4.5 ? 'AA' : 'UI');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'et-swatch';
+          btn.style.setProperty('--sw-color', tok.hex);
+          btn.innerHTML = `
+            <div class="et-swatch-bar">
+              <span class="et-contrast-pill">${ratio.toFixed(1)}:1</span>
+            </div>
+            <div class="et-swatch-name">${tok.name}</div>
+            <div class="et-swatch-hex">
+              <span>${tok.hex}</span>
+              <span class="et-wcag-badge ${grade === 'AAA' ? '' : 'aa'}">${grade}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(tok.hex).then(() => showToast(`Copied ${tok.name} (${tok.hex})`));
+            } else {
+              showToast(`${tok.name} ${tok.hex}`);
+            }
+          });
+          swatchGrid.appendChild(btn);
+        });
+      }
+
+      const etTabs = document.querySelectorAll('[data-et-view]');
+      const etPanels = {
+        palette: document.getElementById('etPalettePanel'),
+        terminal: document.getElementById('etTerminalPanel'),
+        vscode: document.getElementById('etVscodePanel')
+      };
+
+      etTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.etView;
+          etTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          Object.entries(etPanels).forEach(([name, panel]) => {
+            if (panel) panel.classList.toggle('visible', name === key);
+          });
+        });
+      });
+
+      // Faena macOS Preview Tabs (Timeline / Menu Bar / Reports)
+      const fnTabs = document.querySelectorAll('[data-fn-view]');
+      const fnPanels = {
+        timeline: document.getElementById('fnTimelinePanel'),
+        menubar: document.getElementById('fnMenubarPanel'),
+        reports: document.getElementById('fnReportsPanel')
+      };
+
+      fnTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.fnView;
+          fnTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          Object.entries(fnPanels).forEach(([name, panel]) => {
+            if (panel) panel.classList.toggle('visible', name === key);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
