@@ -1329,8 +1329,8 @@
         <div class="asset-frame">
           <div class="character-tabs" role="tablist" aria-label="Hellspire media showcase" style="margin-bottom: 12px;">
             <button class="char-tab active" type="button" role="tab" data-hs-view="cast">Animated Cast</button>
-            <button class="char-tab" type="button" role="tab" data-hs-view="brute">Brute Sprite Sheet</button>
-            <button class="char-tab" type="button" role="tab" data-hs-view="boss">Boss Contact Sheet</button>
+            <button class="char-tab" type="button" role="tab" data-hs-view="title">Title &amp; Boot Screen</button>
+            <button class="char-tab" type="button" role="tab" data-hs-view="demo">Gameplay Demo</button>
           </div>
           <div class="media-panel visible" id="hsCastPanel">
             <div class="hs-stage">
@@ -1372,13 +1372,38 @@
             </div>
             <p class="media-caption" data-i18n="hsCapCast">Live integer-scaled sprites straight from Godot's production sheets (PixelLab image-to-animation + Python/Pillow cleanup), themed in Hellspire's Ashen Halls palette.</p>
           </div>
-          <div class="media-panel" id="hsBrutePanel">
-            <img class="pixel-art" src="../assets/hellspire/brute_all_frames.png" alt="Hellspire Brute full animation sprite sheet" loading="lazy" />
-            <p class="media-caption" data-i18n="hsCapBrute">Brute full animation sheet — including chest beat, charge wind-up, and Python-generated charge skid (no rig in production).</p>
+          <div class="media-panel" id="hsTitlePanel">
+            <div class="media-slot" style="margin-bottom: 0;">
+              <div class="media-slot-info">
+                <div class="media-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div>
+                  <div class="media-slot-title" data-i18n="hsTitleSlot">Animated Boot Screen &amp; Title Sequence (Coming Next)</div>
+                  <div class="media-slot-desc" data-i18n="hsTitleDesc">Reserved for the phosphor-green terminal boot into the Ashen Halls title screen once the new HUD/UI pass lands.</div>
+                </div>
+              </div>
+              <div class="media-slot-pills">
+                <span class="slot-pill">UI Pass · In Progress</span>
+              </div>
+            </div>
           </div>
-          <div class="media-panel" id="hsBossPanel">
-            <img src="../assets/hellspire/bell_fight_in_game.png" alt="Hellspire Imp King boss fight 16-frame contact sheet" loading="lazy" />
-            <p class="media-caption" data-i18n="hsCapBoss">Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls. Gameplay video &amp; WebGL 2 slice coming once the new HUD/UI lands.</p>
+          <div class="media-panel" id="hsDemoPanel">
+            <div class="media-slot" style="margin-bottom: 0;">
+              <div class="media-slot-info">
+                <div class="media-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <div>
+                  <div class="media-slot-title" data-i18n="hsDemoSlot">Gameplay Video &amp; Playable WebGL 2 Slice (Coming Next)</div>
+                  <div class="media-slot-desc" data-i18n="hsDemoDesc">Reserved for the crisp 60 fps integer-upscaled gameplay reel and HTML5/WebGL 2 playable build once the new HUD/UI is in place.</div>
+                </div>
+              </div>
+              <div class="media-slot-pills">
+                <span class="slot-pill">Video · Next</span>
+                <span class="slot-pill">WebGL 2 · Ready to Export</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -2164,8 +2189,10 @@
           hsSummary: 'A head-on, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180, HUD at 640×360, integer-upscaled, with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: <strong>Claude</strong> handles statically typed GDScript, engine systems, and PR coordination; <strong>Gemini</strong> supplies wall/prop art and design boards; and after testing 3D renders, puppets, and code-drawn sprites by eye, <strong>PixelLab</strong> won character animation—cleaned, palette-snapped, and augmented in Python (Pillow).',
           hsCapClip: 'Cyclops in-game capture (720p, 28 Dec build — earlier HUD layout). HTML5/WebGL 2 export already builds cleanly via tools/game.sh build web.',
           hsCapCast: 'Live integer-scaled sprites straight from Godot\'s production sheets (PixelLab image-to-animation + Python/Pillow cleanup), themed in Hellspire\'s Ashen Halls palette.',
-          hsCapBrute: 'Brute full animation sheet — including chest beat, charge wind-up, and Python-generated charge skid (no rig in production).',
-          hsCapBoss: 'Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls. Gameplay video & WebGL 2 slice coming once the new HUD/UI lands.',
+          hsTitleSlot: 'Animated Boot Screen & Title Sequence (Coming Next)',
+          hsTitleDesc: 'Reserved for the phosphor-green terminal boot into the Ashen Halls title screen once the new HUD/UI pass lands.',
+          hsDemoSlot: 'Gameplay Video & Playable WebGL 2 Slice (Coming Next)',
+          hsDemoDesc: 'Reserved for the crisp 60 fps integer-upscaled gameplay reel and HTML5/WebGL 2 playable build once the new HUD/UI is in place.',
           hsTakeaway: 'AI doesn\'t replace engineering discipline—automated checks, data-driven rules, and pairing each model with programmatic Python cleanup are what make multi-agent workflows ship real software.',
           hsH1: '<strong>Pragmatic tool selection:</strong> Tried PixelLab, Gemini image generation, code-written sprites, three.js/Blender 3D-to-sprite renders, and a jointed 3D puppet. Judged by eye, 3D/puppet motion looked unnatural and Gemini character sheets didn\'t hold up—so <strong>PixelLab</strong> (<code>animate_image_pixminimax</code> + style/rotate tools) handles character animation while <strong>Gemini</strong> supplies walls and props.',
           hsH2: '<strong>Code over generation where it fits:</strong> Python (Pillow) scripts remove stray specks, snap colours to each character\'s own palette, restore eye-glow alpha, and generate idle bob, stun wobble/stars, melee swipe, and charge skid directly in code. Walls and props pass through a separate GDScript quantiser (<code>tools/art/quantize.gd</code>).',
@@ -2230,8 +2257,10 @@
           hsSummary: 'Roguelite run-and-gun con alturas en <strong>Godot 4.8</strong> (3D real renderizado a 320×180, HUD a 640×360, escalado por píxeles enteros, iluminación escalonada, props destructibles y fuego propagable). Construido como laboratorio de <strong>ingeniería multi-agente</strong>: <strong>Claude</strong> lleva el GDScript tipado, sistemas de motor y coordinación de PRs; <strong>Gemini</strong> aporta muros, props y boards; y tras probar renders 3D, marionetas y sprites en código a ojo, <strong>PixelLab</strong> ganó en animación de personajes—limpiados, ajustados a paleta y completados en Python (Pillow).',
           hsCapClip: 'Captura in-game de Cyclops (720p, build del 28 dic — HUD anterior). La exportación HTML5/WebGL 2 ya compila con tools/game.sh build web.',
           hsCapCast: 'Sprites reales a escala entera desde las hojas de producción de Godot (PixelLab image-to-animation + limpieza en Python/Pillow), con la paleta visual de Ashen Halls.',
-          hsCapBrute: 'Hoja completa del Brute — golpe de pecho, carga y derrape generado en Python (sin rig en producción).',
-          hsCapBoss: 'Combate contra el Imp King — 16 instantes con marcas de tiempo en Ashen Halls. Vídeo de gameplay y slice WebGL 2 próximamente con el nuevo HUD/UI.',
+          hsTitleSlot: 'Pantalla de Arranque Animada y Título (Próximamente)',
+          hsTitleDesc: 'Espacio reservado para el arranque estilo terminal fósforo verde hacia el título de Ashen Halls cuando entre el nuevo HUD/UI.',
+          hsDemoSlot: 'Vídeo de Gameplay y Slice WebGL 2 Jugable (Próximamente)',
+          hsDemoDesc: 'Espacio reservado para el vídeo a 60 fps con escalado entero y el build jugable HTML5/WebGL 2 con el nuevo HUD/UI.',
           hsTakeaway: 'La IA no sustituye la disciplina de ingeniería: las verificaciones automáticas, los datos como fuente única y combinar cada modelo con limpieza en Python son lo que hace que el trabajo multi-agente entregue software real.',
           hsH1: '<strong>Selección pragmática de herramientas:</strong> Se probaron PixelLab, generación con Gemini, sprites en código, renders 3D (three.js y Blender) y una marioneta 3D articulada. Evaluado a ojo, el movimiento 3D/marioneta no resultaba natural y las hojas de personaje de Gemini no aguantaban—así que <strong>PixelLab</strong> (<code>animate_image_pixminimax</code>) anima personajes y <strong>Gemini</strong> genera muros y props.',
           hsH2: '<strong>Código antes que generación cuando encaja:</strong> Scripts en Python (Pillow) limpian píxeles sueltos, ajustan la paleta de cada personaje, restauran el alpha de ojos y generan el balanceo idle, aturdimiento, golpe cuerpo a cuerpo y derrape directamente en código. Muros y props pasan por <code>tools/art/quantize.gd</code>.',
@@ -2517,8 +2546,8 @@
       const hsTabs = document.querySelectorAll('[data-hs-view]');
       const hsPanels = {
         cast: document.getElementById('hsCastPanel'),
-        brute: document.getElementById('hsBrutePanel'),
-        boss: document.getElementById('hsBossPanel')
+        title: document.getElementById('hsTitlePanel'),
+        demo: document.getElementById('hsDemoPanel')
       };
       hsTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -2574,25 +2603,22 @@
         return x - Math.floor(x);
       };
 
-      function drawFloor(ctx, midTone) {
-        // Subtle Ashen Halls tiled stone floor (mid-tone for Brute readability)
-        const base = midTone ? '#392e46' : '#261e30';
-        const alt = midTone ? '#413550' : '#2c2238';
-        const grout = midTone ? '#281f33' : '#191321';
-        ctx.fillStyle = base;
+      function drawFloor(ctx) {
+        // Unified mid-tone Ashen Halls tiled stone floor across all 3 pedestals
+        ctx.fillStyle = '#392e46';
         ctx.fillRect(0, 0, 100, 100);
         for (let y = 0; y < 100; y += 16) {
           for (let x = 0; x < 100; x += 16) {
             if (((x / 16) + (y / 16)) % 2 === 0) {
-              ctx.fillStyle = alt;
+              ctx.fillStyle = '#413550';
               ctx.fillRect(x, y, 16, 16);
             }
           }
-          ctx.fillStyle = grout;
+          ctx.fillStyle = '#281f33';
           ctx.fillRect(0, y, 100, 1);
         }
         for (let x = 0; x < 100; x += 16) {
-          ctx.fillStyle = grout;
+          ctx.fillStyle = '#281f33';
           ctx.fillRect(x, 0, 1, 100);
         }
       }
@@ -2750,23 +2776,23 @@
         const cyc = hsState.cyclops;
         if (cyc.canvas && HS_IMGS.cyclops.complete && HS_IMGS.cyclops.naturalWidth) {
           const ctx = cyc.canvas.getContext('2d');
-          drawFloor(ctx, false);
+          drawFloor(ctx);
 
           if (cyc.pose === 'walk') {
             const p = (now * 0.45) % 4;
             const frame = Math.floor((now / 0.88) * 8) % 8;
-            let fx = 50, fy = 72, ax = 1, ay = 0.2;
+            let fx = 50, fy = 76, ax = 1, ay = 0.2;
             if (p < 1) {
-              fx = 32 + p * 36; fy = 76; ax = 0.96; ay = 0.26;
+              fx = 32 + p * 36; fy = 78; ax = 0.96; ay = 0.26;
             } else if (p < 2) {
               const u = p - 1;
-              fx = 68; fy = 76 - u * 24; ax = 0.2; ay = -0.98;
+              fx = 68; fy = 78 - u * 22; ax = 0.2; ay = -0.98;
             } else if (p < 3) {
               const u = p - 2;
-              fx = 68 - u * 36; fy = 52; ax = -0.96; ay = 0.22;
+              fx = 68 - u * 36; fy = 56; ax = -0.96; ay = 0.22;
             } else {
               const u = p - 3;
-              fx = 32; fy = 52 + u * 24; ax = 0.25; ay = 0.97;
+              fx = 32; fy = 56 + u * 22; ax = 0.25; ay = 0.97;
             }
             const back = ay < -0.45;
             const flip = ax < -0.01;
@@ -2778,7 +2804,7 @@
             const cycle = (now - cyc.poseStart) % 1.15;
             const dir = Math.floor((now - cyc.poseStart) / 1.15) % 2 === 0 ? 1 : -1;
             const startX = dir > 0 ? 32 : 68;
-            let fx = startX, fy = 72;
+            let fx = startX, fy = 76;
             if (cycle < 0.48) {
               const moveFrac = Math.min(1, cycle / 0.17);
               fx = startX + dir * 36 * moveFrac;
@@ -2802,7 +2828,7 @@
                 shakeY = Math.round((hash(Math.floor(now * 60) * 3.1) - 0.5) * s);
               }
             }
-            const fx = 28 + shakeX, fy = 72 + shakeY;
+            const fx = 28 + shakeX, fy = 76 + shakeY;
             const ax = 0.96, ay = -0.1;
             const frame = Math.floor((now / 1.0) * 8) % 8;
             drawShadow(ctx, fx, fy, 7.2);
@@ -2818,7 +2844,7 @@
         const br = hsState.brute;
         if (br.canvas && HS_IMGS.brute.complete && HS_IMGS.brute.naturalWidth) {
           const ctx = br.canvas.getContext('2d');
-          drawFloor(ctx, true); // mid-tone floor for Brute readability
+          drawFloor(ctx);
 
           if (br.pose === 'charge') {
             // 0.9s chestBeat + 0.52s charge + 1.99s brakeEaseSlump + 0.4s idle = 3.81s
@@ -2859,13 +2885,13 @@
         const bat = hsState.bat;
         if (bat.canvas && HS_IMGS.bat.complete && HS_IMGS.bat.naturalWidth) {
           const ctx = bat.canvas.getContext('2d');
-          drawFloor(ctx, false);
+          drawFloor(ctx);
           const bob = 1.92 * (0.6 * Math.sin(Math.PI * 2 * 0.7 * now + 3 * 17) + 0.4 * Math.sin(Math.PI * 2 * 1.659 * now + 3 * 41));
 
           if (bat.pose === 'flight') {
             const a = now * 1.9;
             const fx = 50 + Math.cos(a) * 22;
-            const fy = 72 + Math.sin(a) * 14;
+            const fy = 76 + Math.sin(a) * 10;
             const vx = -Math.sin(a), vy = Math.cos(a);
             const row = vy < -0.45 ? 5 : 4;
             const flip = vx < -0.01;
