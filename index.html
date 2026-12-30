@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Clowes — Selected Work &amp; AI Engineering Portfolio</title>
+  <meta name="description" content="Selected projects by Daniel Clowes — Forward Deployed Engineer &amp; AI Systems Builder. Multi-agent workflows, Claude Code platforms, native iOS/macOS craft, and open-source tooling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dannyc87.github.io/" />
+  <meta property="og:title" content="Daniel Clowes — Selected Work &amp; AI Engineering Portfolio" />
+  <meta property="og:description" content="Multi-agent AI factories, Claude Code plugin marketplaces, native SwiftUI apps, and single-source-of-truth developer tooling." />
+  <meta property="og:image" content="https://dannyc87.github.io/cv/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --bg-card: #131317;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #e11d48;
+      --accent-bright: #f43f5e;
+      --accent-soft: rgba(225, 29, 72, 0.12);
+      --accent-border: rgba(225, 29, 72, 0.38);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(920px 520px at 16% -10%, rgba(225, 29, 72, 0.095), transparent 60%),
+        radial-gradient(720px 440px at 88% 4%, rgba(225, 29, 72, 0.055), transparent 65%),
+        var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      z-index: 100;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.6);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 44px 24px 96px;
+    }
+
+    /* Top Bar & Unified Site Nav */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .nav-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 5px 13px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover { color: var(--text-primary); }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: #ffe4e6;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-bright);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover { color: var(--text-primary); }
+
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: #ffe4e6;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #ffe4e6;
+    }
+
+    .btn-accent:hover {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: var(--accent-bright);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 44px; }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-bright);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-name {
+      font-size: clamp(34px, 5vw, 50px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .hero-name span { color: var(--accent-bright); }
+
+    .hero-sub {
+      max-width: 720px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      margin-bottom: 26px;
+    }
+
+    .hero-sub strong { color: var(--text-primary); font-weight: 500; }
+
+    /* Lens Filter Bar */
+    .lens-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .lens-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lens-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lens-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .lens-chip.active {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(225, 29, 72, 0.35);
+    }
+
+    .lens-count {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Spotlight Base */
+    .spotlight {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(225, 29, 72, 0.11),
+        transparent 62%
+      );
+    }
+
+    .spotlight:hover::after { opacity: 1; }
+    .spotlight:hover { border-color: rgba(255, 255, 255, 0.14); }
+
+    /* Showcase Cards */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+    }
+
+    .project-card.featured {
+      border-color: rgba(225, 29, 72, 0.28);
+      background:
+        radial-gradient(600px 260px at 96% 0%, rgba(225, 29, 72, 0.08), transparent 65%),
+        var(--bg-card);
+    }
+
+    .project-card.hidden-card {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lens-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #ffe4e6;
+    }
+
+    .vis-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .vis-badge.public {
+      color: #d4d4d8;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .project-title {
+      font-size: clamp(21px, 2.8vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .project-angle {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--accent-bright);
+      margin-bottom: 14px;
+    }
+
+    .project-summary {
+      font-size: 14.5px;
+      color: #d4d4d8;
+      line-height: 1.66;
+      margin-bottom: 18px;
+    }
+
+    .project-summary strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Media Showcase Slot (Ready for Video / Wireframes / Demo) */
+    .media-slot {
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px dashed rgba(225, 29, 72, 0.28);
+      background:
+        linear-gradient(135deg, rgba(225, 29, 72, 0.05), rgba(255, 255, 255, 0.015)),
+        #0c0c0f;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .media-slot-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .media-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .media-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .media-slot-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .media-slot-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .media-slot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slot-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.1);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* Takeaway Quote */
+    .takeaway {
+      border-left: 2px solid var(--accent);
+      padding: 6px 0 6px 14px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    /* Expandable "Under the Hood" Drawer */
+    .hood-details {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hood-summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.18s ease;
+    }
+
+    .hood-summary::-webkit-details-marker { display: none; }
+    .hood-summary:hover { color: var(--text-primary); }
+
+    .hood-chevron {
+      display: inline-block;
+      color: var(--accent-bright);
+      transition: transform 0.2s ease;
+    }
+
+    .hood-details[open] .hood-chevron { transform: rotate(90deg); }
+
+    .hood-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      padding-left: 2px;
+    }
+
+    .hood-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: #d4d4d8;
+      line-height: 1.58;
+    }
+
+    .hood-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .hood-list strong { color: var(--text-primary); font-weight: 500; }
+
+    /* Tags & Links Footer inside Card */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #ffe4e6;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .repo-link:hover {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: var(--accent-bright);
+    }
+
+    .repo-link svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Two-column Compact Grid for Smaller Utilities */
+    .compact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--accent-bright); }
+
+    @media (max-width: 768px) {
+      .container { padding: 32px 18px 72px; }
+      .project-card { padding: 20px; }
+      .compact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot { animation: none; }
+      .spotlight::after { display: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link active" href="./" data-i18n="navPortfolio">Portfolio</a>
+          <a class="nav-link" href="./cv/" data-i18n="navCv">CV</a>
+        </nav>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span data-i18n="status">Madrid, ES &amp; Remote</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="es">ES</button>
+        </div>
+        <a class="btn" href="https://github.com/dannyc87" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn-accent" href="./cv/">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span data-i18n="viewCv">View CV</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-eyebrow" data-i18n="eyebrow">Selected Work · 2026</div>
+      <h1 class="hero-name">Daniel Clowes<span>.</span></h1>
+      <p class="hero-sub" data-i18n-html="heroSub">
+        Six projects built to test a single thesis: <strong>compose fast from the right building blocks and AI workflows, then reinvest the saved effort into architecture, craft, and quality</strong>. Each showcase below highlights a specific <strong>technique</strong>, <strong>philosophy</strong>, or <strong>tech stack</strong>.
+      </p>
+    </header>
+
+    <!-- Lens Filter Bar -->
+    <div class="lens-bar">
+      <div class="lens-chips" role="group" aria-label="Filter projects by angle">
+        <button class="lens-chip active" type="button" data-lens="all" data-i18n="lensAll">All Work</button>
+        <button class="lens-chip" type="button" data-lens="technique" data-i18n="lensTechnique">Technique</button>
+        <button class="lens-chip" type="button" data-lens="philosophy" data-i18n="lensPhilosophy">Philosophy</button>
+        <button class="lens-chip" type="button" data-lens="tech" data-i18n="lensTech">Tech</button>
+      </div>
+      <span class="lens-count" id="lensCount">6 projects</span>
+    </div>
+
+    <!-- Projects Stack -->
+    <div class="projects-stack">
+      <!-- 01 / HELLSPIRE (Headline Showcase) -->
+      <article class="project-card featured spotlight" data-lenses="technique philosophy tech">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="hsBadge">Headline · Technique + Philosophy</span>
+            <span class="vis-badge" data-i18n="visPrivateCase">Private Repo · Case Study</span>
+          </div>
+          <span class="vis-badge">2026 · Godot 4.8</span>
+        </div>
+
+        <h2 class="project-title">Hellspire</h2>
+        <div class="project-angle" data-i18n="hsAngle">Multi-Agent AI Factory · Specialist Model Evaluation · Real 3D Pixel-Art Roguelite</div>
+
+        <p class="project-summary" data-i18n-html="hsSummary">
+          A top-down, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180 with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: splitting lanes by model strength—<strong>Claude</strong> for headless-tested gameplay logic, geometry, and PR coordination; <strong>Gemini</strong> for visual boards and art direction; and benchmarking specialist pixel-art models until <strong>PixelLab</strong> proved the clear winner.
+        </p>
+
+        <!-- Media Showcase Slot -->
+        <div class="media-slot">
+          <div class="media-slot-info">
+            <div class="media-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div>
+              <div class="media-slot-title" data-i18n="hsMediaTitle">Gameplay Showcase &amp; Playable Web Slice (Coming Next)</div>
+              <div class="media-slot-desc" data-i18n="hsMediaDesc">Reserved for the 60s gameplay + multi-agent workflow video, PixelLab sprite boards, and an HTML5 playable demo export.</div>
+            </div>
+          </div>
+          <div class="media-slot-pills">
+            <span class="slot-pill" data-i18n="hsPillVideo">Video Reel · Soon</span>
+            <span class="slot-pill" data-i18n="hsPillDemo">Web Demo · Planned</span>
+          </div>
+        </div>
+
+        <blockquote class="takeaway" data-i18n="hsTakeaway">
+          "AI doesn't replace engineering discipline—discipline, automated checks, and picking the right specialist model per task are what make multi-agent AI ship real software."
+        </blockquote>
+
+        <details class="hood-details">
+          <summary class="hood-summary">
+            <span class="hood-chevron">▸</span>
+            <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
+          </summary>
+          <ul class="hood-list">
+            <li data-i18n-html="hsH1"><strong>Model specialization by lane:</strong> Claude handles statically typed GDScript, engine systems, and headless-verifiable PRs; Gemini owns boards, palettes, and visual assets; specialist pixel-art models were trialed head-to-head with <strong>PixelLab</strong> winning production sprite quality.</li>
+            <li data-i18n-html="hsH2"><strong>One source of truth:</strong> Every weapon, demon, feel timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code> resources)—zero magic numbers in scripts.</li>
+            <li data-i18n-html="hsH3"><strong>Verification sets the pace:</strong> Git worktrees per ticket, board-first visual approval before production builds, automated GUT logic tests, headless runs, and an auto-generated product wiki built directly from docs and data.</li>
+          </ul>
+        </details>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Multi-Agent Orchestration</span>
+            <span class="tag">Claude · Gemini · PixelLab</span>
+            <span class="tag">Godot 4.8 · GDScript</span>
+            <span class="tag">Data-Driven Architecture</span>
+            <span class="tag">Headless CI &amp; Worktrees</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 / CLAUDE CODE PLUGIN MARKETPLACE -->
+      <article class="project-card spotlight" data-lenses="technique tech">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="mpBadge">Technique + Tech</span>
+            <span class="vis-badge" data-i18n="visPrivateOrg">Private Org Platform · Case Study</span>
+          </div>
+          <span class="vis-badge">2026 · Bolster / Credit Saint</span>
+        </div>
+
+        <h2 class="project-title" data-i18n="mpTitle">Claude Code Plugin Marketplace</h2>
+        <div class="project-angle" data-i18n="mpAngle">AI-First DevEx Platform · 7 Plugins · 50+ Skills · 30+ Agents · MCP Server</div>
+
+        <p class="project-summary" data-i18n-html="mpSummary">
+          Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions across Mobile, Backend, QA, and Product squads) to turn ad-hoc prompting into a structured, repeatable engineering platform—complete with <strong>5-phase Spec-Driven Development (SDD)</strong>, cross-plugin agent auto-discovery, parallel multi-persona code audits, and an internal API <strong>MCP server</strong>.
+        </p>
+
+        <blockquote class="takeaway" data-i18n="mpTakeaway">
+          "Build the reusable system once with zero per-repo friction, so every squad ships faster with higher quality."
+        </blockquote>
+
+        <details class="hood-details">
+          <summary class="hood-summary">
+            <span class="hood-chevron">▸</span>
+            <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
+          </summary>
+          <ul class="hood-list">
+            <li data-i18n-html="mpH1"><strong>Cross-plugin auto-discovery:</strong> Installing <code>mobile</code> or <code>backend</code> automatically wires domain-specific accessibility, security, performance, and infrastructure auditors into <code>/core:audit</code> and <code>/core:plan</code> with zero manual config.</li>
+            <li data-i18n-html="mpH2"><strong>Zero-config repo detection:</strong> Base branch, ticket prefix, and tech stack are detected live from git history and manifests, layered cleanly through a central <code>skills-config</code> resolver + <code>doctor --fix</code> CLI.</li>
+            <li data-i18n-html="mpH3"><strong>Full-org coverage:</strong> Dedicated plugins for Core Engineering, React Native Mobile, Serverless TypeScript Backend, Playwright QA Squad, Product Management (Jira/Confluence sync), and an MCP server calling internal APIs.</li>
+          </ul>
+        </details>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Claude Code Plugins</span>
+            <span class="tag">Model Context Protocol (MCP)</span>
+            <span class="tag">Spec-Driven Dev (SDD)</span>
+            <span class="tag">Multi-Agent Audits</span>
+            <span class="tag">Semantic Release</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 / BOCADO -->
+      <article class="project-card spotlight" data-lenses="philosophy tech technique">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="bcBadge">Philosophy + Tech</span>
+            <span class="vis-badge" data-i18n="visPrivateCase">Private Repo · Case Study</span>
+          </div>
+          <span class="vis-badge">2026 · iOS 26 / SwiftUI</span>
+        </div>
+
+        <h2 class="project-title">Bocado</h2>
+        <div class="project-angle" data-i18n="bcAngle">Pragmatic Native iOS Craft · Claude Wireframing · Unified Nutrition Data Pipeline</div>
+
+        <p class="project-summary" data-i18n-html="bcSummary">
+          A fast, personal food diary for iPhone built in <strong>SwiftUI (iOS 26 Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and a custom local nutrition dataset unified from <strong>4 public food composition databases</strong> (USDA, CIQUAL, Fineli, CoFID). Also the proving ground where my structured AI factory workflow and <strong>Claude-driven wireframing</strong> process originated.
+        </p>
+
+        <!-- Wireframes Showcase Slot -->
+        <div class="media-slot">
+          <div class="media-slot-info">
+            <div class="media-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div>
+              <div class="media-slot-title" data-i18n="bcMediaTitle">Claude Wireframes → Shipped iOS 26 Screens (Coming Next)</div>
+              <div class="media-slot-desc" data-i18n="bcMediaDesc">Reserved for side-by-side comparisons of approved Claude wireframe artifacts alongside the implemented SwiftUI Liquid Glass views.</div>
+            </div>
+          </div>
+          <div class="media-slot-pills">
+            <span class="slot-pill" data-i18n="bcPillWireframes">Wireframes · Adding Soon</span>
+          </div>
+        </div>
+
+        <blockquote class="takeaway" data-i18n="bcTakeaway">
+          "Zero-friction UX backed by clean data pipelines, approved wireframes before code, and local-first simplicity."
+        </blockquote>
+
+        <details class="hood-details">
+          <summary class="hood-summary">
+            <span class="hood-chevron">▸</span>
+            <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
+          </summary>
+          <ul class="hood-list">
+            <li data-i18n-html="bcH1"><strong>Wireframe-first UI delivery:</strong> Screens are designed and approved as interactive wireframes with Claude first, then implemented screen-by-screen to match exact layout, typography, and swipe ergonomics.</li>
+            <li data-i18n-html="bcH2"><strong>Modular &amp; testable Swift architecture:</strong> Core domain logic lives in <code>Packages/BocadoKit</code> so unit tests run natively on macOS via <code>swift test</code> without booting an iOS Simulator; Xcode projects are generated reproducibly via XcodeGen.</li>
+            <li data-i18n-html="bcH3"><strong>Multi-source nutrition ETL:</strong> Bundled offline food catalogue normalized across USDA FoodData Central, ANSES CIQUAL, Fineli, and UK CoFID under EU per-100g reference intakes.</li>
+          </ul>
+        </details>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">Swift · SwiftUI · iOS 26</span>
+            <span class="tag">VisionKit</span>
+            <span class="tag">Claude Wireframing</span>
+            <span class="tag">Data Normalization</span>
+            <span class="tag">XcodeGen · SwiftPM</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 / EMBERTIDE SUITE (PUBLIC) -->
+      <article class="project-card spotlight" data-lenses="philosophy tech">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="lens-badge" data-i18n="etBadge">Philosophy + Tech</span>
+            <span class="vis-badge public" data-i18n="visPublic">Public · Open Source</span>
+          </div>
+          <span class="vis-badge">2026 · Python &amp; JS</span>
+        </div>
+
+        <h2 class="project-title">EmberTide Suite</h2>
+        <div class="project-angle" data-i18n="etAngle">Single Source of Truth &amp; Codegen · Perceptually Checked OKLCH Dark Theme Across 11+ Tools</div>
+
+        <p class="project-summary" data-i18n-html="etSummary">
+          A dark developer theme family (teal → ember gradient) engineered from <strong>one OKLCH-verified colour palette</strong> and generated cleanly across <strong>11+ targets</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, JetBrains IDEs, and the Claude desktop app.
+        </p>
+
+        <blockquote class="takeaway" data-i18n="etTakeaway">
+          "Define the truth once, verify contrast perceptually, and generate every target automatically."
+        </blockquote>
+
+        <details class="hood-details">
+          <summary class="hood-summary">
+            <span class="hood-chevron">▸</span>
+            <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
+          </summary>
+          <ul class="hood-list">
+            <li data-i18n-html="etH1"><strong>Perceptual colour math:</strong> Built in OKLCH colour space so syntax roles and UI surfaces keep consistent perceived lightness and contrast across every terminal and IDE.</li>
+            <li data-i18n-html="etH2"><strong>Multi-repo codegen discipline:</strong> Python generators compile one canonical palette definition into native config formats for terminals, VS Code workbench + syntax themes, JetBrains schemes, and Claude Desktop.</li>
+          </ul>
+        </details>
+
+        <div class="card-footer">
+          <div class="tag-row">
+            <span class="tag">OKLCH Colour Systems</span>
+            <span class="tag">Python Codegen</span>
+            <span class="tag">VS Code · JetBrains · Terminals</span>
+            <span class="tag">Claude Desktop</span>
+          </div>
+          <div class="card-links">
+            <a class="repo-link" href="https://github.com/dannyc87/embertide" target="_blank" rel="noopener noreferrer">
+              <span>embertide</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="repo-link" href="https://github.com/dannyc87/embertide-vscode" target="_blank" rel="noopener noreferrer">
+              <span>vscode</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="repo-link" href="https://github.com/dannyc87/embertide-claude" target="_blank" rel="noopener noreferrer">
+              <span>claude</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Compact Grid: Faena + Claude Output Styles -->
+      <div class="compact-grid">
+        <!-- 05 / FAENA -->
+        <article class="project-card spotlight" data-lenses="philosophy tech">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="lens-badge" data-i18n="fnBadge">Philosophy</span>
+              <span class="vis-badge" data-i18n="visPrivate">Private Repo</span>
+            </div>
+            <span class="vis-badge">macOS · Swift</span>
+          </div>
+
+          <h2 class="project-title">Faena</h2>
+          <div class="project-angle" data-i18n="fnAngle">Calm Native macOS Time Tracking</div>
+
+          <p class="project-summary" data-i18n-html="fnSummary">
+            Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, XcodeGen, and fast <code>swift test</code> checks.
+          </p>
+
+          <div class="card-footer">
+            <div class="tag-row">
+              <span class="tag">Swift · macOS</span>
+              <span class="tag">XcodeGen</span>
+              <span class="tag">Local-First UX</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 / CLAUDE OUTPUT STYLES -->
+        <article class="project-card spotlight" data-lenses="technique philosophy">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="lens-badge" data-i18n="csBadge">Technique</span>
+              <span class="vis-badge public" data-i18n="visPublic">Public · Open Source</span>
+            </div>
+            <span class="vis-badge">Claude Code</span>
+          </div>
+
+          <h2 class="project-title">Claude Output Styles</h2>
+          <div class="project-angle" data-i18n="csAngle">Behavioral &amp; Communication Presets for Coding Agents</div>
+
+          <p class="project-summary" data-i18n-html="csSummary">
+            Open-source collection of custom output styles for <strong>Claude Code</strong>—tuning agent personality, signal-to-noise ratio, and behavioral guardrails to match how senior engineers actually collaborate with AI.
+          </p>
+
+          <div class="card-footer">
+            <div class="tag-row">
+              <span class="tag">Context Engineering</span>
+              <span class="tag">Agent Ergonomics</span>
+            </div>
+            <div class="card-links">
+              <a class="repo-link" href="https://github.com/dannyc87/claude-output-styles" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <footer>
+      <span data-i18n="footerLeft">Daniel Clowes · Madrid, ES</span>
+      <span>
+        <a href="./cv/" data-i18n="footerCv">Interactive CV</a> ·
+        <a href="https://www.linkedin.com/in/danielclowes" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://github.com/dannyc87" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const TRANSLATIONS = {
+        en: {
+          pageTitle: 'Daniel Clowes — Selected Work & AI Engineering Portfolio',
+          navPortfolio: 'Portfolio',
+          navCv: 'CV',
+          status: 'Madrid, ES & Remote',
+          viewCv: 'View CV',
+          eyebrow: 'Selected Work · 2026',
+          heroSub: 'Six projects built to test a single thesis: <strong>compose fast from the right building blocks and AI workflows, then reinvest the saved effort into architecture, craft, and quality</strong>. Each showcase below highlights a specific <strong>technique</strong>, <strong>philosophy</strong>, or <strong>tech stack</strong>.',
+          lensAll: 'All Work',
+          lensTechnique: 'Technique',
+          lensPhilosophy: 'Philosophy',
+          lensTech: 'Tech',
+          countLabel: (n) => `${n} project${n === 1 ? '' : 's'}`,
+          underHood: 'Under the hood — architecture & workflow',
+          visPrivateCase: 'Private Repo · Case Study',
+          visPrivateOrg: 'Private Org Platform · Case Study',
+          visPublic: 'Public · Open Source',
+          visPrivate: 'Private Repo',
+          hsBadge: 'Headline · Technique + Philosophy',
+          hsAngle: 'Multi-Agent AI Factory · Specialist Model Evaluation · Real 3D Pixel-Art Roguelite',
+          hsSummary: 'A top-down, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180 with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: splitting lanes by model strength—<strong>Claude</strong> for headless-tested gameplay logic, geometry, and PR coordination; <strong>Gemini</strong> for visual boards and art direction; and benchmarking specialist pixel-art models until <strong>PixelLab</strong> proved the clear winner.',
+          hsMediaTitle: 'Gameplay Showcase & Playable Web Slice (Coming Next)',
+          hsMediaDesc: 'Reserved for the 60s gameplay + multi-agent workflow video, PixelLab sprite boards, and an HTML5 playable demo export.',
+          hsPillVideo: 'Video Reel · Soon',
+          hsPillDemo: 'Web Demo · Planned',
+          hsTakeaway: '"AI doesn\'t replace engineering discipline—discipline, automated checks, and picking the right specialist model per task are what make multi-agent AI ship real software."',
+          hsH1: '<strong>Model specialization by lane:</strong> Claude handles statically typed GDScript, engine systems, and headless-verifiable PRs; Gemini owns boards, palettes, and visual assets; specialist pixel-art models were trialed head-to-head with <strong>PixelLab</strong> winning production sprite quality.',
+          hsH2: '<strong>One source of truth:</strong> Every weapon, demon, feel timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code> resources)—zero magic numbers in scripts.',
+          hsH3: '<strong>Verification sets the pace:</strong> Git worktrees per ticket, board-first visual approval before production builds, automated GUT logic tests, headless runs, and an auto-generated product wiki built directly from docs and data.',
+          mpBadge: 'Technique + Tech',
+          mpTitle: 'Claude Code Plugin Marketplace',
+          mpAngle: 'AI-First DevEx Platform · 7 Plugins · 50+ Skills · 30+ Agents · MCP Server',
+          mpSummary: 'Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions across Mobile, Backend, QA, and Product squads) to turn ad-hoc prompting into a structured, repeatable engineering platform—complete with <strong>5-phase Spec-Driven Development (SDD)</strong>, cross-plugin agent auto-discovery, parallel multi-persona code audits, and an internal API <strong>MCP server</strong>.',
+          mpTakeaway: '"Build the reusable system once with zero per-repo friction, so every squad ships faster with higher quality."',
+          mpH1: '<strong>Cross-plugin auto-discovery:</strong> Installing <code>mobile</code> or <code>backend</code> automatically wires domain-specific accessibility, security, performance, and infrastructure auditors into <code>/core:audit</code> and <code>/core:plan</code> with zero manual config.',
+          mpH2: '<strong>Zero-config repo detection:</strong> Base branch, ticket prefix, and tech stack are detected live from git history and manifests, layered cleanly through a central <code>skills-config</code> resolver + <code>doctor --fix</code> CLI.',
+          mpH3: '<strong>Full-org coverage:</strong> Dedicated plugins for Core Engineering, React Native Mobile, Serverless TypeScript Backend, Playwright QA Squad, Product Management (Jira/Confluence sync), and an MCP server calling internal APIs.',
+          bcBadge: 'Philosophy + Tech',
+          bcAngle: 'Pragmatic Native iOS Craft · Claude Wireframing · Unified Nutrition Data Pipeline',
+          bcSummary: 'A fast, personal food diary for iPhone built in <strong>SwiftUI (iOS 26 Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and a custom local nutrition dataset unified from <strong>4 public food composition databases</strong> (USDA, CIQUAL, Fineli, CoFID). Also the proving ground where my structured AI factory workflow and <strong>Claude-driven wireframing</strong> process originated.',
+          bcMediaTitle: 'Claude Wireframes → Shipped iOS 26 Screens (Coming Next)',
+          bcMediaDesc: 'Reserved for side-by-side comparisons of approved Claude wireframe artifacts alongside the implemented SwiftUI Liquid Glass views.',
+          bcPillWireframes: 'Wireframes · Adding Soon',
+          bcTakeaway: '"Zero-friction UX backed by clean data pipelines, approved wireframes before code, and local-first simplicity."',
+          bcH1: '<strong>Wireframe-first UI delivery:</strong> Screens are designed and approved as interactive wireframes with Claude first, then implemented screen-by-screen to match exact layout, typography, and swipe ergonomics.',
+          bcH2: '<strong>Modular &amp; testable Swift architecture:</strong> Core domain logic lives in <code>Packages/BocadoKit</code> so unit tests run natively on macOS via <code>swift test</code> without booting an iOS Simulator; Xcode projects are generated reproducibly via XcodeGen.',
+          bcH3: '<strong>Multi-source nutrition ETL:</strong> Bundled offline food catalogue normalized across USDA FoodData Central, ANSES CIQUAL, Fineli, and UK CoFID under EU per-100g reference intakes.',
+          etBadge: 'Philosophy + Tech',
+          etAngle: 'Single Source of Truth & Codegen · Perceptually Checked OKLCH Dark Theme Across 11+ Tools',
+          etSummary: 'A dark developer theme family (teal → ember gradient) engineered from <strong>one OKLCH-verified colour palette</strong> and generated cleanly across <strong>11+ targets</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, JetBrains IDEs, and the Claude desktop app.',
+          etTakeaway: '"Define the truth once, verify contrast perceptually, and generate every target automatically."',
+          etH1: '<strong>Perceptual colour math:</strong> Built in OKLCH colour space so syntax roles and UI surfaces keep consistent perceived lightness and contrast across every terminal and IDE.',
+          etH2: '<strong>Multi-repo codegen discipline:</strong> Python generators compile one canonical palette definition into native config formats for terminals, VS Code workbench + syntax themes, JetBrains schemes, and Claude Desktop.',
+          fnBadge: 'Philosophy',
+          fnAngle: 'Calm Native macOS Time Tracking',
+          fnSummary: 'Personal macOS menu-bar time tracker with an activity recorder that <strong>suggests but never interrupts</strong>, a daily timeline, and weekly reports that always add up—architected cleanly around <code>FaenaKit</code>, XcodeGen, and fast <code>swift test</code> checks.',
+          csBadge: 'Technique',
+          csAngle: 'Behavioral & Communication Presets for Coding Agents',
+          csSummary: 'Open-source collection of custom output styles for <strong>Claude Code</strong>—tuning agent personality, signal-to-noise ratio, and behavioral guardrails to match how senior engineers actually collaborate with AI.',
+          footerLeft: 'Daniel Clowes · Madrid, ES',
+          footerCv: 'Interactive CV'
+        },
+        es: {
+          pageTitle: 'Daniel Clowes — Portfolio de Ingeniería e IA',
+          navPortfolio: 'Portfolio',
+          navCv: 'CV',
+          status: 'Madrid, ES y Remoto',
+          viewCv: 'Ver CV',
+          eyebrow: 'Proyectos seleccionados · 2026',
+          heroSub: 'Seis proyectos construidos sobre una misma tesis: <strong>componer rápido a partir de los bloques y flujos de IA adecuados, y reinvertir el esfuerzo ahorrado en arquitectura, detalle y calidad</strong>. Cada caso destaca una <strong>técnica</strong>, <strong>filosofía</strong> o <strong>stack tecnológico</strong> concreto.',
+          lensAll: 'Todos',
+          lensTechnique: 'Técnica',
+          lensPhilosophy: 'Filosofía',
+          lensTech: 'Tecnología',
+          countLabel: (n) => `${n} ${n === 1 ? 'proyecto' : 'proyectos'}`,
+          underHood: 'Por dentro — arquitectura y flujo de trabajo',
+          visPrivateCase: 'Repo privado · Caso de estudio',
+          visPrivateOrg: 'Plataforma interna · Caso de estudio',
+          visPublic: 'Público · Open Source',
+          visPrivate: 'Repo privado',
+          hsBadge: 'Destacado · Técnica + Filosofía',
+          hsAngle: 'Factoría Multi-Agente · Evaluación de Modelos Especialistas · Roguelite 3D Pixel-Art',
+          hsSummary: 'Roguelite run-and-gun con alturas en <strong>Godot 4.8</strong> (3D real renderizado a 320×180 con iluminación escalonada, entorno destructible y fuego propagable). Construido como laboratorio real de <strong>ingeniería multi-agente</strong>: repartiendo carriles por fortaleza del modelo—<strong>Claude</strong> para lógica verificable headless, geometría y coordinación de PRs; <strong>Gemini</strong> para boards visuales y dirección de arte; y evaluando modelos especialistas de pixel art hasta elegir <strong>PixelLab</strong> como ganador.',
+          hsMediaTitle: 'Vídeo de Gameplay y Demo Web Jugable (Próximamente)',
+          hsMediaDesc: 'Espacio reservado para el vídeo de 60s de gameplay + flujo multi-agente, los boards de sprites con PixelLab y una demo jugable en HTML5.',
+          hsPillVideo: 'Vídeo · Pronto',
+          hsPillDemo: 'Demo Web · En plan',
+          hsTakeaway: '"La IA no sustituye la disciplina de ingeniería: la disciplina, las verificaciones automáticas y elegir el modelo especialista adecuado son lo que hace que la IA multi-agente entregue software real."',
+          hsH1: '<strong>Especialización por carril:</strong> Claude desarrolla GDScript tipado, sistemas de motor y PRs verificables headless; Gemini diseña boards, paletas y dirección visual; y se compararon modelos de pixel art mano a mano resultando <strong>PixelLab</strong> ganador en calidad de sprites.',
+          hsH2: '<strong>Una única fuente de verdad:</strong> Cada arma, demonio, timing, color y ratio vive en datos (<code>design/data/*.json</code> sincronizados a recursos <code>.tres</code> de Godot), sin números mágicos en scripts.',
+          hsH3: '<strong>La verificación marca el ritmo:</strong> Git worktrees por ticket, aprobación visual de boards antes de construir, tests automáticos GUT, ejecuciones headless y una wiki de producto autogenerada desde docs y datos.',
+          mpBadge: 'Técnica + Tecnología',
+          mpTitle: 'Marketplace de Plugins para Claude Code',
+          mpAngle: 'Plataforma DevEx AI-First · 7 Plugins · 50+ Skills · 30+ Agentes · Servidor MCP',
+          mpSummary: 'Inicié y arquitecté un <strong>marketplace interno de plugins para Claude Code</strong> (ampliado junto al equipo en Mobile, Backend, QA y Producto) para pasar de prompts aislados a una plataforma estructurada—con <strong>Spec-Driven Development (SDD) en 5 fases</strong>, autodescubrimiento de agentes entre plugins, auditorías de código multi-persona en paralelo y un <strong>servidor MCP</strong> para APIs internas.',
+          mpTakeaway: '"Construir el sistema reutilizable una sola vez sin fricción por repositorio para que cada equipo entregue más rápido y con mayor calidad."',
+          mpH1: '<strong>Autodescubrimiento entre plugins:</strong> Instalar <code>mobile</code> o <code>backend</code> conecta automáticamente auditores de accesibilidad, seguridad, rendimiento e infraestructura en <code>/core:audit</code> y <code>/core:plan</code> sin configuración manual.',
+          mpH2: '<strong>Detección zero-config:</strong> La rama base, el prefijo de ticket y el stack se detectan en vivo desde git y manifiestos, resueltos mediante capas con <code>skills-config</code> y <code>doctor --fix</code>.',
+          mpH3: '<strong>Cobertura de toda la organización:</strong> Plugins dedicados para Core, Mobile React Native, Backend TypeScript Serverless, QA Squad con Playwright, Producto (Jira/Confluence) y un servidor MCP para APIs internas.',
+          bcBadge: 'Filosofía + Tecnología',
+          bcAngle: 'Producto Nativo iOS · Wireframing con Claude · Pipeline Unificado de Datos Nutricionales',
+          bcSummary: 'Diario nutricional rápido para iPhone en <strong>SwiftUI (iOS 26 Liquid Glass)</strong> con escaneo de códigos de barras vía <strong>VisionKit</strong>, consulta a Open Food Facts y un dataset local unificado desde <strong>4 bases públicas de composición de alimentos</strong> (USDA, CIQUAL, Fineli, CoFID). También es el proyecto donde nació mi flujo de factoría IA y el proceso de <strong>wireframing interactivo con Claude</strong>.',
+          bcMediaTitle: 'Wireframes con Claude → Pantallas iOS 26 (Próximamente)',
+          bcMediaDesc: 'Espacio reservado para mostrar los wireframes aprobados con Claude junto a las vistas finales implementadas en SwiftUI Liquid Glass.',
+          bcPillWireframes: 'Wireframes · Próximamente',
+          bcTakeaway: '"UX sin fricción respaldada por pipelines de datos limpios, wireframes aprobados antes de programar y simplicidad local-first."',
+          bcH1: '<strong>UI guiada por wireframes:</strong> Cada pantalla se diseña y aprueba primero como wireframe interactivo con Claude y después se implementa respetando layout, tipografía y ergonomía.',
+          bcH2: '<strong>Arquitectura Swift modular y testeable:</strong> La lógica de dominio vive en <code>Packages/BocadoKit</code> para ejecutar <code>swift test</code> de forma nativa en macOS sin simulador; proyectos generados con XcodeGen.',
+          bcH3: '<strong>ETL nutricional multifuente:</strong> Catálogo offline normalizado a partir de USDA FoodData Central, ANSES CIQUAL, Fineli y UK CoFID bajo ingestas de referencia de la UE.',
+          etBadge: 'Filosofía + Tecnología',
+          etAngle: 'Fuente Única de Verdad y Codegen · Tema Oscuro OKLCH Generado para 11+ Herramientas',
+          etSummary: 'Familia de temas oscuros para desarrolladores (gradiente teal → brasa) diseñada desde <strong>una única paleta verificada en OKLCH</strong> y generada automáticamente para <strong>11+ entornos</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, IDEs JetBrains y Claude Desktop.',
+          etTakeaway: '"Definir la verdad una vez, verificar el contraste perceptualmente y generar cada destino de forma automática."',
+          etH1: '<strong>Colorimetría perceptual:</strong> Construido en espacio de color OKLCH para mantener luminosidad y contraste consistentes en cada terminal e IDE.',
+          etH2: '<strong>Generación multirepo:</strong> Generadores en Python compilan una sola definición canónica en formatos nativos para terminales, VS Code, JetBrains y Claude Desktop.',
+          fnBadge: 'Filosofía',
+          fnAngle: 'Control de Tiempo Nativo y Discreto para macOS',
+          fnSummary: 'App personal en la barra de menú de macOS con registro de actividad que <strong>sugiere sin interrumpir</strong>, línea temporal diaria e informes semanales que siempre cuadran—construida sobre <code>FaenaKit</code>, XcodeGen y tests rápidos en Swift.',
+          csBadge: 'Técnica',
+          csAngle: 'Presets de Comportamiento y Tono para Agentes de Código',
+          csSummary: 'Colección open-source de estilos de salida personalizados para <strong>Claude Code</strong>—ajustando personalidad, densidad de señal y guardrails para colaborar con agentes de forma natural.',
+          footerLeft: 'Daniel Clowes · Madrid, ES',
+          footerCv: 'CV Interactivo'
+        }
+      };
+
+      let currentLang = 'en';
+      let currentLens = 'all';
+
+      // Spotlight
+      document.querySelectorAll('.spotlight').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // Scroll progress
+      const progressBar = document.getElementById('progressBar');
+      function updateProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Lens filter
+      const lensChips = document.querySelectorAll('.lens-chip');
+      const cards = document.querySelectorAll('.project-card');
+      const lensCount = document.getElementById('lensCount');
+
+      function applyLens(lens) {
+        currentLens = lens;
+        lensChips.forEach((c) => c.classList.toggle('active', c.dataset.lens === lens));
+        let visible = 0;
+        cards.forEach((card) => {
+          const lenses = (card.dataset.lenses || '').split(' ');
+          const show = lens === 'all' || lenses.includes(lens);
+          card.classList.toggle('hidden-card', !show);
+          if (show) visible++;
+        });
+        lensCount.textContent = TRANSLATIONS[currentLang].countLabel(visible);
+      }
+
+      lensChips.forEach((chip) => {
+        chip.addEventListener('click', () => applyLens(chip.dataset.lens));
+      });
+
+      // Language toggle
+      const langBtns = document.querySelectorAll('.lang-btn');
+      function setLanguage(lang, persist) {
+        if (!TRANSLATIONS[lang]) lang = 'en';
+        currentLang = lang;
+        const dict = TRANSLATIONS[lang];
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === lang));
+        applyLens(currentLens);
+
+        if (persist) {
+          try { localStorage.setItem('cv-lang', lang); } catch (_) {}
+          const url = new URL(window.location.href);
+          if (lang === 'en') url.searchParams.delete('lang');
+          else url.searchParams.set('lang', lang);
+          window.history.replaceState({}, '', url.toString());
+        }
+      }
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+      });
+
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      let savedLang = null;
+      try { savedLang = localStorage.getItem('cv-lang'); } catch (_) {}
+      const initialLang = (urlLang === 'es' || urlLang === 'en') ? urlLang : (savedLang === 'es' ? 'es' : 'en');
+      setLanguage(initialLang, false);
+    })();
+  </script>
+</body>
+</html>
