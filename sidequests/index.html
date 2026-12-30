@@ -772,9 +772,7 @@
     }
 
     .hs-actor-card {
-      background:
-        radial-gradient(120px 80px at 50% 62%, rgba(255, 138, 58, 0.14), transparent 72%),
-        #221a2b;
+      background: #1a141f;
       border: 1px solid #3a2f2b;
       border-radius: 8px;
       padding: 14px 12px 12px;
@@ -785,10 +783,12 @@
     }
 
     .hs-actor-canvas {
-      width: 144px;
-      height: 144px;
+      width: 200px;
+      height: 200px;
       image-rendering: pixelated;
-      margin-bottom: 8px;
+      border-radius: 6px;
+      border: 1px solid #3a2f2b;
+      margin-bottom: 10px;
     }
 
     .hs-actor-name {
@@ -1228,7 +1228,7 @@
               </div>
               <div class="hs-cast-grid">
                 <div class="hs-actor-card">
-                  <canvas class="hs-actor-canvas" id="hsCanvasCyclops" width="160" height="160"></canvas>
+                  <canvas class="hs-actor-canvas" id="hsCanvasCyclops" width="100" height="100"></canvas>
                   <div class="hs-actor-name">Cyclops</div>
                   <div class="hs-actor-role">Player · Revolver + Glare</div>
                   <div class="hs-pose-pills" data-actor="cyclops">
@@ -1238,7 +1238,7 @@
                   </div>
                 </div>
                 <div class="hs-actor-card">
-                  <canvas class="hs-actor-canvas" id="hsCanvasBrute" width="160" height="160"></canvas>
+                  <canvas class="hs-actor-canvas" id="hsCanvasBrute" width="100" height="100"></canvas>
                   <div class="hs-actor-name">Brute</div>
                   <div class="hs-actor-role">Charger · Chest Beat &amp; Slump</div>
                   <div class="hs-pose-pills" data-actor="brute">
@@ -1247,9 +1247,9 @@
                   </div>
                 </div>
                 <div class="hs-actor-card">
-                  <canvas class="hs-actor-canvas" id="hsCanvasBat" width="160" height="160"></canvas>
+                  <canvas class="hs-actor-canvas" id="hsCanvasBat" width="100" height="100"></canvas>
                   <div class="hs-actor-name">Gloom Bat</div>
-                  <div class="hs-actor-role">Flyer · Orbit &amp; Swipe</div>
+                  <div class="hs-actor-role">Flyer · Orbit &amp; Dive</div>
                   <div class="hs-pose-pills" data-actor="bat">
                     <button class="hs-pose-pill active" type="button" data-pose="flight">Flight</button>
                     <button class="hs-pose-pill" type="button" data-pose="attack">Attack</button>
@@ -2398,7 +2398,7 @@
         });
       });
 
-      // Hellspire Live Animated Cast (Cyclops, Brute, Gloom Bat)
+      // Hellspire Engine-Accurate Live Animated Cast (100x100 world-px -> 2x integer scale)
       function loadSprite(src) {
         const img = new Image();
         img.src = src;
@@ -2406,171 +2406,371 @@
       }
 
       const HS_IMGS = {
-        cyclops: loadSprite('../assets/hellspire/cyclops_wraps.png'),
+        cyclops: loadSprite('../assets/hellspire/cyclops.png'),
         revolver: loadSprite('../assets/hellspire/revolver.png'),
         brute: loadSprite('../assets/hellspire/brute.png'),
-        bat: loadSprite('../assets/hellspire/gloom_bat_red.png'),
-        swipe: loadSprite('../assets/hellspire/swipe_imp.png')
+        bruteStun: loadSprite('../assets/hellspire/brute_stunned.png'),
+        bat: loadSprite('../assets/hellspire/gloom_bat.png')
       };
 
       const hsState = {
-        cyclops: { canvas: document.getElementById('hsCanvasCyclops'), pose: 'walk' },
-        brute: { canvas: document.getElementById('hsCanvasBrute'), pose: 'charge' },
-        bat: { canvas: document.getElementById('hsCanvasBat'), pose: 'flight' }
+        cyclops: { canvas: document.getElementById('hsCanvasCyclops'), pose: 'walk', side: 1, poseStart: 0 },
+        brute: { canvas: document.getElementById('hsCanvasBrute'), pose: 'charge', poseStart: 0 },
+        bat: { canvas: document.getElementById('hsCanvasBat'), pose: 'flight', poseStart: 0 }
       };
+
+      // Offscreen 64x64 scratch for solid-white tell flashes
+      const flashBuf = document.createElement('canvas');
+      flashBuf.width = 64; flashBuf.height = 64;
+      const flashCtx = flashBuf.getContext('2d');
 
       Object.keys(hsState).forEach((key) => {
         const pills = document.querySelectorAll(`.hs-pose-pills[data-actor="${key}"] .hs-pose-pill`);
         pills.forEach((p) => {
           p.addEventListener('click', () => {
             hsState[key].pose = p.dataset.pose;
+            hsState[key].poseStart = performance.now() / 1000;
             pills.forEach((x) => x.classList.toggle('active', x === p));
           });
         });
       });
 
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const hash = (n) => {
+        const x = Math.sin(n * 91.3458) * 47453.5453;
+        return x - Math.floor(x);
+      };
 
-      function drawCell(ctx, img, col, row, fw, fh, cx, cy, scale, flipX) {
-        const dw = Math.round(fw * scale);
-        const dh = Math.round(fh * scale);
+      function drawFloor(ctx, midTone) {
+        // Subtle Ashen Halls tiled stone floor (mid-tone for Brute readability)
+        const base = midTone ? '#392e46' : '#261e30';
+        const alt = midTone ? '#413550' : '#2c2238';
+        const grout = midTone ? '#281f33' : '#191321';
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, 100, 100);
+        for (let y = 0; y < 100; y += 16) {
+          for (let x = 0; x < 100; x += 16) {
+            if (((x / 16) + (y / 16)) % 2 === 0) {
+              ctx.fillStyle = alt;
+              ctx.fillRect(x, y, 16, 16);
+            }
+          }
+          ctx.fillStyle = grout;
+          ctx.fillRect(0, y, 100, 1);
+        }
+        for (let x = 0; x < 100; x += 16) {
+          ctx.fillStyle = grout;
+          ctx.fillRect(x, 0, 1, 100);
+        }
+      }
+
+      function drawShadow(ctx, fx, fy, rx) {
         ctx.save();
-        ctx.translate(Math.round(cx), Math.round(cy));
-        if (flipX) ctx.scale(-1, 1);
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, col * fw, row * fh, fw, fh, Math.round(-dw / 2), Math.round(-dh / 2), dw, dh);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        ctx.beginPath();
+        ctx.ellipse(Math.round(fx), Math.round(fy), rx, rx * 0.6, 0, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
 
-      function drawStar(ctx, x, y, r, color) {
-        ctx.fillStyle = color;
-        ctx.fillRect(Math.round(x - r), Math.round(y - 1), Math.round(r * 2 + 1), 2);
-        ctx.fillRect(Math.round(x - 1), Math.round(y - r), 2, Math.round(r * 2 + 1));
+      function drawActorCell(ctx, img, col, row, fx, fy, flip, whiteFlash) {
+        let srcImg = img;
+        let sx = col * 64, sy = row * 64;
+        if (whiteFlash) {
+          flashCtx.clearRect(0, 0, 64, 64);
+          flashCtx.globalCompositeOperation = 'source-over';
+          flashCtx.imageSmoothingEnabled = false;
+          flashCtx.drawImage(img, sx, sy, 64, 64, 0, 0, 64, 64);
+          flashCtx.globalCompositeOperation = 'source-in';
+          flashCtx.fillStyle = '#ffffff';
+          flashCtx.fillRect(0, 0, 64, 64);
+          flashCtx.globalCompositeOperation = 'source-over';
+          srcImg = flashBuf;
+          sx = 0; sy = 0;
+        }
+        ctx.save();
+        ctx.translate(Math.round(fx), Math.round(fy));
+        if (flip) ctx.scale(-1, 1);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(srcImg, sx, sy, 64, 64, -32, -57, 64, 64);
+        ctx.restore();
       }
 
-      function animateHellspire(ts) {
-        const t = reduceMotion ? 0 : ts / 1000;
+      function drawRevolver(ctx, fx, fy, aimX, aimY, stateObj, kick) {
+        if (!HS_IMGS.revolver.complete || !HS_IMGS.revolver.naturalWidth) return;
+        const len = Math.hypot(aimX, aimY) || 1;
+        const ax = aimX / len, ay = aimY / len;
+        if (Math.abs(ax) > 0.08) stateObj.side = ax < 0 ? -1 : 1;
+        const side = stateObj.side;
+        const rx = 10;
+        const ry = ay < 0 ? 6.5 : 3.5;
+        const up = clamp((-ay - 0.25) / 0.65, 0, 1);
+        const bias = side * 9 * up * (1 - Math.abs(ax));
+        const kickY = kick * (ry / rx);
+        const sx = Math.round(ax * (rx - kick) + bias);
+        const sy = Math.round(13 - ay * (ry - kickY));
+        const ang = Math.round(Math.atan2(ay, ax) / (Math.PI / 16)) * (Math.PI / 16);
+        ctx.save();
+        ctx.translate(Math.round(fx) + sx, Math.round(fy) - sy);
+        ctx.rotate(ang);
+        ctx.scale(1, side);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(HS_IMGS.revolver, -3, -6);
+        ctx.restore();
+      }
 
-        // 1. CYCLOPS: Walk (4-dir patrol aiming revolver) | Somersault | Glare
+      function pickWeighted(frames, msArr, tSec) {
+        const totalMs = msArr.reduce((a, b) => a + b, 0);
+        let acc = 0;
+        const target = ((tSec * 1000) % totalMs + totalMs) % totalMs;
+        for (let i = 0; i < frames.length; i++) {
+          acc += msArr[i];
+          if (target < acc) return { frame: frames[i], idx: i };
+        }
+        return { frame: frames[frames.length - 1], idx: frames.length - 1 };
+      }
+
+      // Exact Glare screen-shader port over 100x100 world pixels
+      function applyGlareShader(ctx, eyeX, eyeY, aimX, aimY, age) {
+        if (age < 0 || age >= 0.48) return;
+        const W = 100, H = 100;
+        const srcData = ctx.getImageData(0, 0, W, H);
+        const outData = ctx.createImageData(W, H);
+        const src = srcData.data;
+        const out = outData.data;
+        const len = Math.hypot(aimX, aimY) || 1;
+        const ax = aimX / len, ay = aimY / len;
+        const ex = Math.floor(eyeX), ey = Math.floor(eyeY);
+        const n = Math.floor(age / 0.06);
+        const fade = 1 - age / 0.48;
+        const halfArc = (40 * Math.PI) / 180;
+        const colR = 0x4a, colG = 0xd4, colB = 0xdd;
+
+        for (let y = 0; y < H; y++) {
+          const row = Math.floor(y / 2);
+          const rawSh = (1 + Math.floor(hash(row + n * 57) * 4)) * (hash(row * 3.1 + n) < 0.5 ? -1 : 1);
+          const rowSh = Math.round(rawSh * fade);
+          for (let x = 0; x < W; x++) {
+            const dx = x - ex, dy = y - ey;
+            const r = Math.hypot(dx, dy);
+            const a = Math.atan2(ax * dy - ay * dx, ax * dx + ay * dy);
+            const inCone = Math.abs(a) <= halfArc;
+
+            let sx = x;
+            let sh = 0;
+            if (r > 18 && r < 80 && inCone) {
+              sh = rowSh;
+              sx = clamp(x - sh, 0, W - 1);
+            }
+            const si = (y * W + sx) * 4;
+            let cr = src[si], cg = src[si + 1], cb = src[si + 2];
+            if (sh !== 0 && Math.max(cr, cg, cb) / 255 < 0.55) {
+              const lr = (y * W + clamp(sx - 1, 0, W - 1)) * 4;
+              const rb = (y * W + clamp(sx + 1, 0, W - 1)) * 4;
+              cr = src[lr];
+              cb = src[rb + 2];
+            }
+
+            let lit = 0;
+            if (inCone) {
+              for (let i = 0; i < 4; i++) {
+                const v = (age - i * 0.06) / 0.3;
+                if (v < 0 || v >= 1) continue;
+                const rad = 9 + (80 - 9) * v;
+                for (let e = 0; e < 2; e++) {
+                  const back = 3 * e;
+                  const w = 1.6 * Math.sin(a * 33 + 2 * n + back);
+                  if (Math.abs(r - rad - back - w) < 0.7) {
+                    lit = Math.max(lit, (1 - v) * (e ? 0.45 : 1) * 0.85);
+                  }
+                }
+              }
+            }
+            if (age < 0.22) {
+              const qx = Math.abs(dx), qy = Math.abs(dy);
+              const arm = age < 0.11 ? 3 : 2;
+              if ((qy < 0.5 && qx > 1.5 && qx <= arm) || (qx < 0.5 && qy > 0.5 && qy <= arm - 1)) {
+                lit = 1;
+              }
+            }
+
+            const oi = (y * W + x) * 4;
+            out[oi] = Math.round(cr + (colR - cr) * lit);
+            out[oi + 1] = Math.round(cg + (colG - cg) * lit);
+            out[oi + 2] = Math.round(cb + (colB - cb) * lit);
+            out[oi + 3] = 255;
+          }
+        }
+        ctx.putImageData(outData, 0, 0);
+      }
+
+      const BRUTE_BEAT_F = [0,1,2,1,3,4,5,6,7,8,9,10];
+      const BRUTE_BEAT_MS = [60,100,100,100,70,60,60,60,60,50,50,130];
+      const BRUTE_SLUMP_F = [0,1,2,3,3,3,3,3,3,4,4,5,5,6,7,8,9,10,11,12,11,10,9,8];
+      const BRUTE_SLUMP_MS = [50,50,50,60,60,60,60,60,60,60,60,60,60,70,70,80,100,120,140,300,90,90,90,90];
+      const BRUTE_SLUMP_MOVE = [4,5,5,5,5,4,4,4,3,2,3,2,2,2,1,0,0,0,0,0,0,0,0,0];
+
+      function animateHellspire(ts) {
+        const now = reduceMotion ? 0 : ts / 1000;
+
+        // 1. CYCLOPS: Walk (4-dir + exact revolver math) | Somersault | Glare (exact screen shader)
         const cyc = hsState.cyclops;
         if (cyc.canvas && HS_IMGS.cyclops.complete && HS_IMGS.cyclops.naturalWidth) {
           const ctx = cyc.canvas.getContext('2d');
-          ctx.clearRect(0, 0, 160, 160);
-          ctx.imageSmoothingEnabled = false;
+          drawFloor(ctx, false);
 
           if (cyc.pose === 'walk') {
-            // Smooth figure-patrol moving in 4 directions while aiming revolver
-            const phase = (t * 0.45) % 4;
-            const frame = Math.floor(t * 10) % 8;
-            let px = 80, py = 84, row = 2, flipX = false, aim = 0;
-            if (phase < 1) { // right
-              px = 60 + phase * 40; py = 92; row = 2; flipX = false; aim = -0.12;
-            } else if (phase < 2) { // up-back
-              const u = phase - 1;
-              px = 100; py = 92 - u * 26; row = 3; flipX = false; aim = -1.25;
-            } else if (phase < 3) { // left
-              const u = phase - 2;
-              px = 100 - u * 40; py = 66; row = 2; flipX = true; aim = Math.PI + 0.12;
-            } else { // down-front
-              const u = phase - 3;
-              px = 60; py = 66 + u * 26; row = 2; flipX = false; aim = 0.7;
+            const p = (now * 0.45) % 4;
+            const frame = Math.floor((now / 0.88) * 8) % 8;
+            let fx = 50, fy = 72, ax = 1, ay = 0.2;
+            if (p < 1) {
+              fx = 32 + p * 36; fy = 76; ax = 0.96; ay = 0.26;
+            } else if (p < 2) {
+              const u = p - 1;
+              fx = 68; fy = 76 - u * 24; ax = 0.2; ay = -0.98;
+            } else if (p < 3) {
+              const u = p - 2;
+              fx = 68 - u * 36; fy = 52; ax = -0.96; ay = 0.22;
+            } else {
+              const u = p - 3;
+              fx = 32; fy = 52 + u * 24; ax = 0.25; ay = 0.97;
             }
-            drawCell(ctx, HS_IMGS.cyclops, frame, row, 64, 64, px, py, 2.0, flipX);
-            if (HS_IMGS.revolver.complete && HS_IMGS.revolver.naturalWidth) {
-              ctx.save();
-              ctx.translate(Math.round(px + (flipX ? -12 : 12)), Math.round(py + 6));
-              ctx.rotate(aim);
-              if (Math.cos(aim) < 0) ctx.scale(1, -1);
-              ctx.imageSmoothingEnabled = false;
-              ctx.drawImage(HS_IMGS.revolver, -4, -9, 32, 18);
-              ctx.restore();
-            }
+            const back = ay < -0.45;
+            const flip = ax < -0.01;
+            drawShadow(ctx, fx, fy, 7.2);
+            if (back) drawRevolver(ctx, fx, fy, ax, ay, cyc, 0);
+            drawActorCell(ctx, HS_IMGS.cyclops, frame, back ? 3 : 2, fx, fy, flip, false);
+            if (!back) drawRevolver(ctx, fx, fy, ax, ay, cyc, 0);
           } else if (cyc.pose === 'somersault') {
-            const frame = Math.floor(t * 11) % 8;
-            const ox = Math.sin(t * 2.2) * 18;
-            drawCell(ctx, HS_IMGS.cyclops, frame, 4, 64, 64, 80 + ox, 82, 2.15, ox < 0);
+            const cycle = (now - cyc.poseStart) % 1.15;
+            const dir = Math.floor((now - cyc.poseStart) / 1.15) % 2 === 0 ? 1 : -1;
+            const startX = dir > 0 ? 32 : 68;
+            let fx = startX, fy = 72;
+            if (cycle < 0.48) {
+              const moveFrac = Math.min(1, cycle / 0.17);
+              fx = startX + dir * 36 * moveFrac;
+              const frame = Math.min(7, Math.floor((cycle / 0.48) * 8));
+              drawShadow(ctx, fx, fy, 7.2);
+              drawActorCell(ctx, HS_IMGS.cyclops, frame, 4, fx, fy, dir < 0, false);
+            } else {
+              fx = startX + dir * 36;
+              const frame = Math.floor((now / 1.0) * 8) % 8;
+              drawShadow(ctx, fx, fy, 7.2);
+              drawActorCell(ctx, HS_IMGS.cyclops, frame, 0, fx, fy, dir < 0, false);
+            }
           } else { // glare
-            const frame = Math.floor(t * 9) % 8;
-            const pulse = 0.22 + 0.18 * Math.sin(t * 7);
-            const grad = ctx.createRadialGradient(80, 62, 4, 80, 74, 58);
-            grad.addColorStop(0, `rgba(70, 217, 255, ${pulse + 0.18})`);
-            grad.addColorStop(1, 'rgba(70, 217, 255, 0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.moveTo(80, 60);
-            ctx.lineTo(148, 120);
-            ctx.lineTo(12, 120);
-            ctx.closePath();
-            ctx.fill();
-            drawCell(ctx, HS_IMGS.cyclops, frame, 6, 64, 64, 80, 82, 2.15, false);
+            const cycle = (now - cyc.poseStart) % 2.1;
+            const age = cycle < 0.48 ? cycle : -1;
+            let shakeX = 0, shakeY = 0;
+            if (age >= 0) {
+              const s = 6 * Math.pow(0.0015, age);
+              if (s >= 0.5) {
+                shakeX = Math.round((hash(Math.floor(now * 60) * 1.7) - 0.5) * s);
+                shakeY = Math.round((hash(Math.floor(now * 60) * 3.1) - 0.5) * s);
+              }
+            }
+            const fx = 28 + shakeX, fy = 72 + shakeY;
+            const ax = 0.96, ay = -0.1;
+            const frame = Math.floor((now / 1.0) * 8) % 8;
+            drawShadow(ctx, fx, fy, 7.2);
+            drawActorCell(ctx, HS_IMGS.cyclops, frame, 0, fx, fy, false, false);
+            drawRevolver(ctx, fx, fy, ax, ay, cyc, 0);
+            if (age >= 0) {
+              applyGlareShader(ctx, fx + 5.5, fy - 25.5, ax, ay, age);
+            }
           }
         }
 
-        // 2. BRUTE: Charge (Chest Beat -> Charge -> Skid & Slump) | Stun (wobble + orbiting stars)
+        // 2. BRUTE: Charge (Chest Beat -> Charge -> Brake/Ease/Slump) | Stun (baked brute_stunned.png)
         const br = hsState.brute;
         if (br.canvas && HS_IMGS.brute.complete && HS_IMGS.brute.naturalWidth) {
           const ctx = br.canvas.getContext('2d');
-          ctx.clearRect(0, 0, 160, 160);
-          ctx.imageSmoothingEnabled = false;
+          drawFloor(ctx, true); // mid-tone floor for Brute readability
 
           if (br.pose === 'charge') {
-            // Full 20-step cycle: Chest beat (6) -> Charge (8) -> Skid (3) -> Slump (3)
-            const seq = [
-              { r: 2, c: 0, dx: 0 }, { r: 2, c: 1, dx: 0 }, { r: 2, c: 2, dx: 0 },
-              { r: 2, c: 0, dx: 0 }, { r: 2, c: 1, dx: 0 }, { r: 2, c: 2, dx: 0 },
-              { r: 1, c: 0, dx: -14 }, { r: 1, c: 1, dx: -8 }, { r: 1, c: 2, dx: -2 },
-              { r: 1, c: 3, dx: 4 }, { r: 1, c: 4, dx: 10 }, { r: 1, c: 5, dx: 16 },
-              { r: 1, c: 2, dx: 20 }, { r: 1, c: 3, dx: 22 },
-              { r: 2, c: 3, dx: 18 }, { r: 2, c: 4, dx: 14 }, { r: 2, c: 4, dx: 10 },
-              { r: 4, c: 0, dx: 6 }, { r: 4, c: 0, dx: 4 }, { r: 4, c: 0, dx: 2 }
-            ];
-            const step = seq[Math.floor(t * 7.5) % seq.length];
-            drawCell(ctx, HS_IMGS.brute, step.c, step.r, 64, 52, 80 + step.dx, 86, 2.1, false);
-          } else { // stun (StunLook-style sway + 3 orbiting golden stars)
-            const sway = Math.cos(t * 5) * 4;
-            const lift = Math.sin(t * 5) < -0.3 ? -2 : 0;
-            // Far stars behind horns
-            for (let i = 0; i < 3; i++) {
-              const a = t * 4 + (i * Math.PI * 2) / 3;
-              if (Math.sin(a) < 0) {
-                drawStar(ctx, 80 + Math.cos(a) * 28, 42 + Math.sin(a) * 7, 2.5, '#ffb040');
-              }
+            // 0.9s chestBeat + 0.52s charge + 1.99s brakeEaseSlump + 0.4s idle = 3.81s
+            const c = (now - br.poseStart) % 3.81;
+            let fx = 24, fy = 76, row = 0, col = 0, flash = false;
+            if (c < 0.9) {
+              const pick = pickWeighted(BRUTE_BEAT_F, BRUTE_BEAT_MS, c);
+              row = 2; col = pick.frame;
+              flash = Math.floor(c * 20) % 2 === 0;
+            } else if (c < 1.42) {
+              const dt = c - 0.9;
+              fx = 24 + (dt / 0.52) * 34;
+              row = 3; col = Math.floor((dt * 1000) / 70) % 8;
+            } else if (c < 3.41) {
+              const dt = c - 1.42;
+              const pick = pickWeighted(BRUTE_SLUMP_F, BRUTE_SLUMP_MS, dt);
+              let moved = 0;
+              for (let i = 0; i <= pick.idx; i++) moved += BRUTE_SLUMP_MOVE[i] * 0.42;
+              fx = 58 + moved;
+              row = 4; col = pick.frame;
+            } else {
+              const dt = c - 3.41;
+              fx = 24; row = 0; col = Math.floor((dt / 0.6) * 2) % 2;
             }
-            drawCell(ctx, HS_IMGS.brute, 0, 0, 64, 52, 80 + sway, 86 + lift, 2.1, false);
-            // Near stars in front of horns
-            for (let i = 0; i < 3; i++) {
-              const a = t * 4 + (i * Math.PI * 2) / 3;
-              if (Math.sin(a) >= 0) {
-                drawStar(ctx, 80 + Math.cos(a) * 28, 42 + Math.sin(a) * 7, 3.5, '#ffe27a');
-              }
-            }
+            drawShadow(ctx, fx, fy, 11.5);
+            drawActorCell(ctx, HS_IMGS.brute, col, row, fx, fy, false, flash);
+          } else if (HS_IMGS.bruteStun.complete && HS_IMGS.bruteStun.naturalWidth) {
+            const c = (now - br.poseStart) % 2.2;
+            const remaining = 2.2 - c;
+            const row = (remaining < 0.5 && Math.floor(remaining * 16) % 2 !== 0) ? 1 : 0;
+            const col = Math.floor((c * 1000) / 70) % 16;
+            drawShadow(ctx, 50, 76, 11.5);
+            drawActorCell(ctx, HS_IMGS.bruteStun, col, row, 50, 76, false, false);
           }
         }
 
-        // 3. GLOOM BAT: Flight (circular orbit) | Attack (swoop + swipe_imp VFX)
+        // 3. GLOOM BAT: Flight (circular orbit + altitude bob) | Attack (tell -> dive -> land -> takeoff)
         const bat = hsState.bat;
         if (bat.canvas && HS_IMGS.bat.complete && HS_IMGS.bat.naturalWidth) {
           const ctx = bat.canvas.getContext('2d');
-          ctx.clearRect(0, 0, 160, 160);
-          ctx.imageSmoothingEnabled = false;
+          drawFloor(ctx, false);
+          const bob = 1.92 * (0.6 * Math.sin(Math.PI * 2 * 0.7 * now + 3 * 17) + 0.4 * Math.sin(Math.PI * 2 * 1.659 * now + 3 * 41));
 
           if (bat.pose === 'flight') {
-            const a = t * 2.1;
-            const px = 80 + Math.cos(a) * 28;
-            const py = 80 + Math.sin(a) * 18;
-            const frame = Math.floor(t * 10) % 8;
-            const goingUp = Math.cos(a) < 0; // back view on top arc
-            const row = Math.sin(a) < 0 ? 5 : 4;
-            drawCell(ctx, HS_IMGS.bat, frame, row, 64, 64, px, py, 1.9, goingUp);
-          } else { // attack with swipe VFX
-            const step = Math.floor(t * 9) % 8;
-            const batFrame = step < 4 ? step : 3;
-            const lunge = step >= 2 && step <= 5 ? 10 : 0;
-            drawCell(ctx, HS_IMGS.bat, batFrame, 6, 64, 64, 72 + lunge, 82, 2.05, false);
-            if (step >= 2 && step <= 6 && HS_IMGS.swipe.complete && HS_IMGS.swipe.naturalWidth) {
-              const swipeFrame = step - 2; // 0..4 (5 frames of 64x64)
-              drawCell(ctx, HS_IMGS.swipe, swipeFrame, 0, 64, 64, 100, 84, 1.75, false);
+            const a = now * 1.9;
+            const fx = 50 + Math.cos(a) * 22;
+            const fy = 72 + Math.sin(a) * 14;
+            const vx = -Math.sin(a), vy = Math.cos(a);
+            const row = vy < -0.45 ? 5 : 4;
+            const flip = vx < -0.01;
+            const col = Math.floor((now * 1000) / 70) % 8;
+            drawShadow(ctx, fx, fy, 6.7);
+            drawActorCell(ctx, HS_IMGS.bat, col, row, fx, fy - 19.2 + bob, flip, false);
+          } else {
+            // 0.55s tell + 0.36s dive + 0.65s land + 0.34s takeoff + 0.35s reset = 2.25s
+            const c = (now - bat.poseStart) % 2.25;
+            let fx = 30, fy = 66, lift = 19.2, row = 4, col = 0, flash = false;
+            if (c < 0.55) {
+              row = 4; col = Math.floor((c * 1000) / 70) % 8;
+              lift = 19.2 + bob;
+              flash = Math.floor(c * 20) % 2 === 0;
+            } else if (c < 0.91) {
+              const u = (c - 0.55) / 0.36;
+              fx = 30 + u * 42;
+              fy = 66 + u * 12;
+              lift = 19.2 * (1 - u);
+              row = 3; col = (c - 0.55) < 0.105 ? 0 : 1;
+            } else if (c < 1.56) {
+              const dt = c - 0.91;
+              fx = 72; fy = 78; lift = 0;
+              row = 2; col = dt < 0.07 ? 0 : 1;
+            } else if (c < 1.90) {
+              const dt = c - 1.56;
+              const u = dt / 0.34;
+              fx = 72 - u * 42;
+              fy = 78 - u * 12;
+              lift = 19.2 * u;
+              row = 6; col = pickWeighted([0,1,2,3], [80,80,80,100], dt).frame;
+            } else {
+              row = 4; col = Math.floor((now * 1000) / 70) % 8;
+              lift = 19.2 + bob;
             }
+            drawShadow(ctx, fx, fy, 6.7);
+            drawActorCell(ctx, HS_IMGS.bat, col, row, fx, fy - lift, false, flash);
           }
         }
 
