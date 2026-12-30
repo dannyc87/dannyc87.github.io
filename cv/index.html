@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Clowes — Forward Deployed Engineer &amp; Senior Full-Stack Builder</title>
+  <meta name="description" content="Daniel Clowes — Forward Deployed Engineer, Senior Full-Stack &amp; AI Systems Builder. Madrid, ES &amp; Remote." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dannyc87.github.io/cv/" />
+  <meta property="og:title" content="Daniel Clowes — Forward Deployed Engineer" />
+  <meta property="og:description" content="Interactive dark-mode CV · Senior Full-Stack, Cloud &amp; Agentic AI Systems Builder · Madrid, ES &amp; Remote." />
+  <meta property="og:image" content="https://dannyc87.github.io/cv/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Daniel Clowes — Forward Deployed Engineer" />
+  <meta name="twitter:description" content="Interactive dark-mode CV · Senior Full-Stack, Cloud &amp; Agentic AI Systems Builder · Madrid, ES &amp; Remote." />
+  <meta name="twitter:image" content="https://dannyc87.github.io/cv/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --bg-card: #131317;
+      --bg-card-hover: #17171c;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #e11d48;
+      --accent-bright: #f43f5e;
+      --accent-soft: rgba(225, 29, 72, 0.12);
+      --accent-border: rgba(225, 29, 72, 0.38);
+      --accent-glow: rgba(225, 29, 72, 0.16);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 18% -10%, rgba(225, 29, 72, 0.09), transparent 60%),
+        radial-gradient(700px 420px at 88% 4%, rgba(225, 29, 72, 0.05), transparent 65%),
+        var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle top reading progress hairline */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      z-index: 100;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.6);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .nav-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover { color: var(--text-primary); }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: #ffe4e6;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-bright);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Language Segmented Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: #ffe4e6;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #ffe4e6;
+    }
+
+    .btn-accent:hover {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: var(--accent-bright);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 44px;
+    }
+
+    .hero-name {
+      font-size: clamp(36px, 5.5vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .hero-name span {
+      color: var(--accent-bright);
+    }
+
+    .hero-role {
+      font-size: clamp(16px, 2.2vw, 20px);
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-role strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 0.18s ease;
+    }
+
+    .contact-item:hover {
+      color: var(--text-primary);
+    }
+
+    .contact-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-bright);
+      flex-shrink: 0;
+    }
+
+    .divider-dot {
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .summary-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      overflow: hidden;
+    }
+
+    .summary-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent-bright), rgba(225, 29, 72, 0.2));
+    }
+
+    .summary-card p {
+      color: #d4d4d8;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .summary-card p + p {
+      margin-top: 12px;
+    }
+
+    .summary-card strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Interactive Spotlight Card Base */
+    .spotlight {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(225, 29, 72, 0.11),
+        transparent 62%
+      );
+    }
+
+    .spotlight:hover::after {
+      opacity: 1;
+    }
+
+    .spotlight:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .section-index {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .section-hint {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .pillar-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    /* Skills Matrix (Interactive) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .skill-group-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-group-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #d4d4d8;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(225, 29, 72, 0.35);
+    }
+
+    .filter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 13px;
+      color: #ffe4e6;
+    }
+
+    .filter-banner.visible {
+      display: flex;
+    }
+
+    .clear-filter {
+      background: none;
+      border: 1px solid rgba(255, 228, 230, 0.3);
+      color: #ffe4e6;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .clear-filter:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .role-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+    }
+
+    .role-card.matched {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px rgba(225, 29, 72, 0.18), 0 10px 30px -15px rgba(225, 29, 72, 0.25);
+    }
+
+    .role-card.dimmed {
+      opacity: 0.36;
+    }
+
+    .role-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .role-company {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .role-company span {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-left: 6px;
+    }
+
+    .role-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .role-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--accent-bright);
+      margin-bottom: 10px;
+    }
+
+    .role-context {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .role-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .role-bullets li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      color: #d4d4d8;
+      line-height: 1.62;
+    }
+
+    .role-bullets li::before {
+      content: "›";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .role-bullets strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .role-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .role-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 3px 8px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .role-tag.highlight {
+      color: #ffe4e6;
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    /* Earlier Career Bridge */
+    .bridge-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+
+    .bridge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .bridge-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .bridge-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Education Grid */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .edu-degree {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .edu-school {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .edu-years {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-bright);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #18181b;
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: var(--mono);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container { padding: 32px 18px 72px; }
+      .pillars-grid,
+      .skills-grid,
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-header {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot { animation: none; }
+      .spotlight::after { display: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Clean ATS-Friendly 2-Page Print / PDF Stylesheet */
+    @media print {
+      @page {
+        margin: 10mm 12mm;
+        size: A4;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 8.6pt;
+        line-height: 1.38;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .progress-bar,
+      .topbar,
+      .section-hint,
+      .filter-banner,
+      .toast,
+      footer {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero { margin-bottom: 10px; }
+      .hero-name { font-size: 20pt; color: #111827; margin-bottom: 2px; line-height: 1.05; }
+      .hero-name span { color: #be123c; }
+      .hero-role { font-size: 10pt; color: #374151; margin-bottom: 6px; }
+      .hero-role strong { color: #111827; }
+
+      .contact-row {
+        color: #374151;
+        font-size: 8.2pt;
+        gap: 4px 10px;
+        margin-bottom: 10px;
+      }
+      .contact-item { color: #111827; padding: 0; gap: 4px; }
+      .contact-item svg { width: 11px; height: 11px; color: #be123c; }
+
+      section { margin-bottom: 10px; }
+      .section-header {
+        margin-bottom: 7px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #d1d5db;
+        break-after: avoid;
+      }
+      .section-index { color: #be123c; font-size: 8.5pt; }
+      .section-title { color: #111827; font-size: 8.8pt; letter-spacing: 0.08em; }
+
+      .summary-card,
+      .pillar-card,
+      .skill-group,
+      .role-card,
+      .bridge-card,
+      .edu-card {
+        background: #ffffff !important;
+        border: 1px solid #e5e7eb !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        break-inside: avoid;
+      }
+
+      .summary-card { padding: 9px 12px; }
+      .summary-card::before { background: #be123c; width: 2.5px; }
+      .summary-card p { color: #1f2937 !important; font-size: 8.4pt; line-height: 1.4; }
+      .summary-card p + p { margin-top: 5px; }
+
+      .pillars-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .pillar-card { padding: 8px 10px; }
+      .pillar-label { color: #be123c !important; font-size: 7.2pt; margin-bottom: 2px; }
+      .pillar-card h3 { color: #111827 !important; font-size: 8.8pt; margin-bottom: 3px; }
+      .pillar-card p { color: #374151 !important; font-size: 7.9pt; line-height: 1.35; }
+
+      .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .skill-group { padding: 8px 10px; }
+      .skill-group-title { color: #111827 !important; font-size: 8.2pt; margin-bottom: 5px; }
+      .skill-group-title::before { background: #be123c; width: 5px; height: 5px; }
+      .chip-list { gap: 4px; }
+      .chip {
+        background: #f9fafb !important;
+        border: 1px solid #d1d5db !important;
+        color: #1f2937 !important;
+        font-size: 7.3pt;
+        padding: 1.5px 5px;
+        border-radius: 4px;
+      }
+
+      .timeline { gap: 8px; }
+      .role-card { padding: 10px 12px; }
+      .role-top { margin-bottom: 2px; }
+      .role-company { color: #111827 !important; font-size: 10.5pt; }
+      .role-company span { color: #4b5563 !important; font-size: 8.8pt; }
+      .role-meta { color: #4b5563 !important; font-size: 7.8pt; }
+      .role-title { color: #be123c !important; font-size: 8.6pt; margin-bottom: 4px; }
+      .role-context { color: #4b5563 !important; font-size: 8pt; margin-bottom: 6px; line-height: 1.35; }
+
+      .role-bullets { gap: 3.5px; margin-bottom: 7px; }
+      .role-bullets li {
+        color: #1f2937 !important;
+        font-size: 8.2pt;
+        line-height: 1.38;
+        padding-left: 12px;
+      }
+      .role-bullets li::before { color: #be123c; left: 1px; }
+      .role-bullets strong,
+      .summary-card strong { color: #111827 !important; }
+
+      .role-tags {
+        padding-top: 5px;
+        gap: 4px;
+        border-top: 1px solid #f3f4f6;
+      }
+      .role-tag {
+        background: #f9fafb !important;
+        border: 1px solid #e5e7eb !important;
+        color: #4b5563 !important;
+        font-size: 7pt;
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+
+      .bridge-card { padding: 8px 12px; border-style: solid !important; }
+      .bridge-header { margin-bottom: 3px; }
+      .bridge-title { color: #111827 !important; font-size: 8.8pt; }
+      .bridge-card p { color: #374151 !important; font-size: 8pt; line-height: 1.36; }
+
+      .edu-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .edu-card { padding: 8px 10px; }
+      .edu-degree { color: #111827 !important; font-size: 8.6pt; margin-bottom: 2px; }
+      .edu-school { color: #4b5563 !important; font-size: 7.8pt; margin-bottom: 2px; }
+      .edu-years { color: #be123c !important; font-size: 7.6pt; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link active" href="./" data-i18n="navCv">CV</a>
+          <a class="nav-link" href="../sidequests/" data-i18n="navPortfolio">Sidequests</a>
+        </nav>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span data-i18n="status">Madrid, ES &amp; Remote · Open to Forward Deployed Engineer Roles</span>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="es">ES</button>
+        </div>
+        <button class="btn" id="copyEmailBtn" type="button" title="Copy email address">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="copyEmail">Copy Email</span>
+        </button>
+        <button class="btn btn-accent" id="printBtn" type="button" title="Export clean ATS-friendly PDF">
+          <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-i18n="savePdf">Save PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <h1 class="hero-name">Daniel Clowes<span>.</span></h1>
+      <p class="hero-role">
+        <strong>Forward Deployed Engineer</strong> · Senior Full-Stack, Cloud &amp; AI Systems Builder
+      </p>
+
+      <div class="contact-row">
+        <button class="contact-item" id="inlineEmailBtn" type="button" title="Click to copy email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span id="emailText"></span>
+        </button>
+        <span class="divider-dot">·</span>
+        <a class="contact-item" href="https://www.linkedin.com/in/danielclowes" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>linkedin.com/in/danielclowes</span>
+        </a>
+        <span class="divider-dot">·</span>
+        <a class="contact-item" href="https://github.com/dannyc87" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>github.com/dannyc87</span>
+        </a>
+        <span class="divider-dot">·</span>
+        <span class="contact-item" style="cursor: default;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-i18n="languages">English &amp; Spanish (Native)</span>
+        </span>
+      </div>
+
+      <div class="summary-card spotlight">
+        <p data-i18n-html="summaryP1">
+          Pragmatic builder with <strong>8+ years</strong> shipping full-stack, cloud, and AI systems across startups, consultancies, and global enterprise. My approach is simple: break down ambiguous problems, compose lean, effective solutions from proven building blocks as quickly as possible, and <strong>reinvest the effort saved into architecture, security, and production quality</strong>.
+        </p>
+        <p data-i18n-html="summaryP2">
+          Today I work across <strong>Generative &amp; Agentic AI</strong> (LLMs, Claude Code plugin architectures, custom skills, Model Context Protocol / MCP, Gemini), <strong>serverless cloud &amp; solutions architecture</strong>, and <strong>Forward Deployed Engineering (FDE)</strong>. My path into engineering wasn't linear—and that range makes it easy to bridge technical depth with business context, run clear discovery, and ship what actually solves the problem.
+        </p>
+      </div>
+    </header>
+
+    <!-- 01 / Operating Principles -->
+    <section>
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01</span>
+          <h2 class="section-title" data-i18n="sec01Title">How I Build</h2>
+        </div>
+        <span class="section-hint" data-i18n="sec01Hint">FDE operating mindset</span>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-card spotlight">
+          <div class="pillar-label" data-i18n="p1Label">Pragmatic Speed</div>
+          <h3 data-i18n="p1Title">Compose Fast, Polish Hard</h3>
+          <p data-i18n="p1Body">Avoid unnecessary frameworks and reinvention. Assemble lean solutions from managed cloud primitives and reusable IaC, then spend the saved margin on reliability and craft.</p>
+        </article>
+        <article class="pillar-card spotlight">
+          <div class="pillar-label" data-i18n="p2Label">AI Multiplier</div>
+          <h3 data-i18n="p2Title">Agentic Platforms at Scale</h3>
+          <p data-i18n="p2Body">Ship production AI chatbots and architect multi-agent developer platforms (Claude Code plugins, custom skills, MCP servers, parallel code audits) adopted across entire engineering orgs.</p>
+        </article>
+        <article class="pillar-card spotlight">
+          <div class="pillar-label" data-i18n="p3Label">Human + Systems</div>
+          <h3 data-i18n="p3Title">Bridge Ambiguity to Production</h3>
+          <p data-i18n="p3Body">Drop into unfamiliar codebases, teams, or cross-brand orgs, surface the real constraint behind stakeholder requests, and own delivery end-to-end.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / Interactive Capabilities -->
+    <section>
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">02</span>
+          <h2 class="section-title" data-i18n="sec02Title">Core Capabilities</h2>
+        </div>
+        <span class="section-hint" data-i18n="sec02Hint">Click any skill to highlight matching roles below</span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group spotlight">
+          <div class="skill-group-title" data-i18n="sgAi">AI &amp; Agentic Engineering</div>
+          <div class="chip-list">
+            <button class="chip" data-skill="ai-workflows" type="button">Agentic AI &amp; LLMs</button>
+            <button class="chip" data-skill="ai-workflows" type="button">Claude Code &amp; Plugin Architecture</button>
+            <button class="chip" data-skill="ai-workflows" type="button">Model Context Protocol (MCP)</button>
+            <button class="chip" data-skill="ai-workflows" type="button">Context &amp; Prompt Engineering</button>
+            <button class="chip" data-skill="ai-chatbots" type="button" data-i18n="chipChatbots">Conversational AI &amp; Chatbots</button>
+            <button class="chip" data-skill="ai-workflows" type="button">Google Gemini</button>
+            <button class="chip" data-skill="legacy" type="button" data-i18n="chipLegacy">AI-Assisted Legacy Modernization</button>
+          </div>
+        </div>
+
+        <div class="skill-group spotlight">
+          <div class="skill-group-title" data-i18n="sgCloud">Cloud, DevOps &amp; IaC</div>
+          <div class="chip-list">
+            <button class="chip" data-skill="aws" type="button">AWS (Lambda, DynamoDB, Cognito, ECS)</button>
+            <button class="chip" data-skill="aws" type="button" data-i18n="chipServerless">Serverless Architecture</button>
+            <button class="chip" data-skill="iac" type="button">Infrastructure as Code (AWS CDK, Terraform)</button>
+            <button class="chip" data-skill="gcp" type="button">GCP</button>
+            <button class="chip" data-skill="cicd" type="button">CI/CD &amp; DevOps (GitHub Actions)</button>
+            <button class="chip" data-skill="docker" type="button">Docker</button>
+          </div>
+        </div>
+
+        <div class="skill-group spotlight">
+          <div class="skill-group-title" data-i18n="sgFullstack">Full-Stack &amp; Architecture</div>
+          <div class="chip-list">
+            <button class="chip" data-skill="typescript" type="button">TypeScript</button>
+            <button class="chip" data-skill="python" type="button">Python (asyncio)</button>
+            <button class="chip" data-skill="react" type="button">React &amp; React Native</button>
+            <button class="chip" data-skill="node" type="button">Node.js</button>
+            <button class="chip" data-skill="architecture" type="button" data-i18n="chipApis">REST APIs &amp; Event-Driven Systems</button>
+            <button class="chip" data-skill="data" type="button">PostgreSQL · MongoDB · DynamoDB</button>
+            <button class="chip" data-skill="testing" type="button" data-i18n="chipTesting">Automated Testing (Jest, Cypress, Pytest)</button>
+          </div>
+        </div>
+
+        <div class="skill-group spotlight">
+          <div class="skill-group-title" data-i18n="sgFde">Forward Deployed &amp; Soft Skills</div>
+          <div class="chip-list">
+            <button class="chip" data-skill="fde" type="button">Forward Deployed Engineering (FDE)</button>
+            <button class="chip" data-skill="stakeholders" type="button" data-i18n="chipDiscovery">Customer-Facing Technical Discovery</button>
+            <button class="chip" data-skill="architecture" type="button" data-i18n="chipSolutions">Solutions Architecture</button>
+            <button class="chip" data-skill="zero-to-one" type="button" data-i18n="chipProto">0→1 Rapid Prototyping</button>
+            <button class="chip" data-skill="stakeholders" type="button" data-i18n="chipStakeholders">Stakeholder Alignment</button>
+            <button class="chip" data-skill="cross-brand" type="button" data-i18n="chipCrossBrand">Cross-Functional &amp; Cross-Brand Delivery</button>
+            <button class="chip" data-skill="stakeholders" type="button" data-i18n="chipBilingual">Bilingual EN / ES</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-banner" id="filterBanner" role="status" aria-live="polite">
+        <span id="filterLabel">Highlighting roles matching selection</span>
+        <button class="clear-filter" id="clearFilterBtn" type="button" data-i18n="clearFilter">Clear filter</button>
+      </div>
+    </section>
+
+    <!-- 03 / Experience -->
+    <section>
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">03</span>
+          <h2 class="section-title" data-i18n="sec03Title">Experience</h2>
+        </div>
+        <span class="section-hint" data-i18n="sec03Hint">8+ years engineering · fintech, enterprise &amp; startups</span>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <!-- Bolster -->
+        <article class="role-card spotlight" data-skills="ai-workflows ai-chatbots legacy aws cdk iac cicd typescript react node fde stakeholders zero-to-one cross-brand architecture">
+          <div class="role-top">
+            <h3 class="role-company">Bolster <span>/ Credit Saint</span></h3>
+            <span class="role-meta" data-i18n="bolsterDates">Nov 2022 – Present · 4+ yrs</span>
+          </div>
+          <div class="role-title" data-i18n="bolsterTitle">Senior Full Stack Engineer · Cross-Company AI &amp; Systems</div>
+          <p class="role-context" data-i18n="bolsterContext">
+            Self-serve credit repair &amp; personal finance platform launched as a startup inside Credit Saint, expanding into cross-company AI and multi-brand engineering.
+          </p>
+          <ul class="role-bullets">
+            <li data-i18n-html="bolsterB1"><strong>Lean serverless fintech core:</strong> Built and evolved a production mobile and cloud platform (<strong>React Native</strong> + framework-less <strong>TypeScript</strong> on <strong>AWS Lambda, DynamoDB, Cognito &amp; ECS</strong>), intentionally favoring managed cloud primitives over heavy frameworks to ship rapidly without sacrificing reliability.</li>
+            <li data-i18n-html="bolsterB2"><strong>Production conversational AI:</strong> Architected and delivered customer-facing <strong>LLM-powered AI chatbots</strong>—starting with personalized credit guidance and analysis, then expanding into interactive customer onboarding and continuous new capabilities.</li>
+            <li data-i18n-html="bolsterB3"><strong>AI-first DevEx platform (initiator):</strong> Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions to <strong>7 plugins, 50+ skills, 30+ specialized agents, and an internal API MCP server</strong>)—featuring 5-phase spec-driven development (SDD), cross-plugin auto-discovery, multi-persona parallel code audits, and zero-config repo detection adopted across Mobile, Backend, QA, and Product squads.</li>
+            <li data-i18n-html="bolsterB4"><strong>Cross-company FDE scope:</strong> Expanded beyond Bolster to lead <strong>cross-brand integrations</strong> and <strong>legacy codebase migrations</strong> across parent company Credit Saint, aligning disparate teams and systems under live production constraints.</li>
+            <li data-i18n-html="bolsterB5"><strong>Infrastructure &amp; delivery automation:</strong> Authored extensive Infrastructure as Code with <strong>AWS CDK</strong> and automated <strong>GitHub Actions</strong> CI/CD pipelines across multi-environment releases.</li>
+          </ul>
+          <div class="role-tags">
+            <span class="role-tag" data-tag="ai-chatbots">AI Chatbots</span>
+            <span class="role-tag" data-tag="ai-workflows">Claude Code Plugins · MCP · Multi-Agent SDD</span>
+            <span class="role-tag" data-tag="typescript">TypeScript</span>
+            <span class="role-tag" data-tag="react">React Native</span>
+            <span class="role-tag" data-tag="aws">AWS Lambda · DynamoDB · ECS · Cognito</span>
+            <span class="role-tag" data-tag="iac">AWS CDK</span>
+            <span class="role-tag" data-tag="cicd">GitHub Actions</span>
+            <span class="role-tag" data-tag="cross-brand" data-i18n="tagCrossBrand">Cross-Brand Integrations</span>
+            <span class="role-tag" data-tag="legacy" data-i18n="tagLegacy">Legacy Migration</span>
+          </div>
+        </article>
+
+        <!-- IKEA -->
+        <article class="role-card spotlight" data-skills="gcp terraform iac cicd typescript python data architecture">
+          <div class="role-top">
+            <h3 class="role-company">IKEA <span>/ Madrid, ES</span></h3>
+            <span class="role-meta" data-i18n="ikeaDates">Jun 2021 – Nov 2022 · 1 yr 6 mos</span>
+          </div>
+          <div class="role-title" data-i18n="ikeaTitle">Software Engineer · Cloud Architecture, Data &amp; IaC</div>
+          <p class="role-context" data-i18n="ikeaContext">
+            Enterprise-scale cloud architecture, data engineering, and reusable platform automation on Google Cloud.
+          </p>
+          <ul class="role-bullets">
+            <li data-i18n-html="ikeaB1"><strong>GCP architecture &amp; data pipelines:</strong> Designed cloud-native architectures and data engineering workflows with <strong>BigQuery</strong> and <strong>DataFlow</strong>, writing maintainable <strong>Python</strong> and <strong>TypeScript</strong> following Clean Code principles.</li>
+            <li data-i18n-html="ikeaB2"><strong>Reusable IaC at enterprise scale:</strong> Built modular <strong>Terraform</strong> infrastructure with config-driven multi-environment deployments hardened to enterprise cybersecurity standards.</li>
+            <li data-i18n-html="ikeaB3"><strong>Platform CI/CD standardization:</strong> Engineered reusable <strong>GitHub Actions</strong> workflows and custom actions supporting both mono-repo and multi-repo engineering teams.</li>
+          </ul>
+          <div class="role-tags">
+            <span class="role-tag" data-tag="gcp">GCP · BigQuery · DataFlow</span>
+            <span class="role-tag" data-tag="iac">Terraform Modules</span>
+            <span class="role-tag" data-tag="cicd">GitHub Actions</span>
+            <span class="role-tag" data-tag="python">Python</span>
+            <span class="role-tag" data-tag="typescript">TypeScript</span>
+            <span class="role-tag" data-tag="architecture" data-i18n="tagCloudArch">Cloud Architecture</span>
+          </div>
+        </article>
+
+        <!-- intelygenz -->
+        <article class="role-card spotlight" data-skills="aws docker cicd typescript python react node data testing fde stakeholders zero-to-one architecture">
+          <div class="role-top">
+            <h3 class="role-company">intelygenz <span>/ Madrid, ES</span></h3>
+            <span class="role-meta" data-i18n="intelyDates">Feb 2019 – Jun 2021 · 2 yrs 5 mos</span>
+          </div>
+          <div class="role-title" data-i18n="intelyTitle">Software Engineer · Startup Product &amp; Cloud Delivery</div>
+          <p class="role-context" data-i18n="intelyContext">
+            High-velocity startup engagements—building solid, production-ready foundations rapidly across backend, frontend, cloud, and automation.
+          </p>
+          <ul class="role-bullets">
+            <li data-i18n-html="intelyB1"><strong>0→1 startup execution:</strong> Embedded with startup clients to establish durable technical foundations fast—owning architecture, backend, frontend, and process automation across diverse domains and stacks.</li>
+            <li data-i18n-html="intelyB2"><strong>Cloud-native &amp; data automation:</strong> Delivered <strong>AWS</strong> applications (<strong>Lambda, Glue, Kinesis</strong>) and containerized services (<strong>Docker</strong>) powering ETL pipelines, automated analytics, notifications, and reporting.</li>
+            <li data-i18n-html="intelyB3"><strong>Polyglot full-stack &amp; quality rigor:</strong> Shipped production systems in <strong>TypeScript/JS (Node, React, Vue)</strong>, <strong>Python (asyncio, FastAPI, Django, Flask)</strong>, and <strong>Go</strong> backed by <strong>PostgreSQL, MongoDB &amp; NATS</strong>, with Clean Architecture, CI/CD (<strong>GitLab CI, Bitbucket Pipelines</strong>), and automated test suites (<strong>Jest, Cypress, Testing Library, Pytest</strong>).</li>
+          </ul>
+          <div class="role-tags">
+            <span class="role-tag" data-tag="zero-to-one">0→1 Startups</span>
+            <span class="role-tag" data-tag="aws">AWS Lambda · Glue · Kinesis</span>
+            <span class="role-tag" data-tag="docker">Docker</span>
+            <span class="role-tag" data-tag="typescript">TypeScript · Node · React · Vue</span>
+            <span class="role-tag" data-tag="python">Python · FastAPI · Django</span>
+            <span class="role-tag" data-tag="testing">Jest · Cypress · Pytest</span>
+            <span class="role-tag" data-tag="data" data-i18n="tagEtl">ETL &amp; Automation</span>
+          </div>
+        </article>
+
+        <!-- Opinno -->
+        <article class="role-card spotlight" data-skills="python typescript">
+          <div class="role-top">
+            <h3 class="role-company">Opinno <span>/ Madrid, ES</span></h3>
+            <span class="role-meta" data-i18n="opinnoDates">Jul 2018 – Feb 2019 · 8 mos</span>
+          </div>
+          <div class="role-title">Python Developer</div>
+          <ul class="role-bullets">
+            <li data-i18n-html="opinnoB1">Delivered Agile web applications built on <strong>Python / Django</strong> (MVC architecture) with responsive frontends in Sass and vanilla JavaScript.</li>
+          </ul>
+          <div class="role-tags">
+            <span class="role-tag" data-tag="python">Python · Django</span>
+            <span class="role-tag" data-tag="typescript">JavaScript · Sass</span>
+          </div>
+        </article>
+
+        <!-- Earlier Career Bridge -->
+        <article class="bridge-card" data-skills="stakeholders fde">
+          <div class="bridge-header">
+            <span class="bridge-title" data-i18n="bridgeTitle">Earlier Career · Human Resources &amp; Teaching</span>
+            <span class="role-meta" data-i18n="bridgeDates">2014 – 2018 · Inspiralia &amp; KidsBrain Group</span>
+          </div>
+          <p data-i18n-html="bridgeBody">
+            Four years as an <strong>HR Specialist</strong> and <strong>Teacher</strong> prior to transitioning into software engineering—honing stakeholder discovery, empathy, clear communication, and coaching skills that directly underpin my customer-facing Forward Deployed Engineering work.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / Education -->
+    <section>
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">04</span>
+          <h2 class="section-title" data-i18n="sec04Title">Education &amp; Foundations</h2>
+        </div>
+        <span class="section-hint" data-i18n="sec04Hint">Analytical + human-centered training</span>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card spotlight">
+          <div class="edu-degree" data-i18n="edu1">B.Sc. in Psychology (Clinical Psychology)</div>
+          <div class="edu-school">Universidad Nacional de Educación a Distancia (U.N.E.D.)</div>
+          <div class="edu-years">2010 – 2015</div>
+        </div>
+        <div class="edu-card spotlight">
+          <div class="edu-degree" data-i18n="edu2">Physics (3 Years Completed)</div>
+          <div class="edu-school">Universidad Complutense de Madrid</div>
+          <div class="edu-years">2006 – 2010</div>
+        </div>
+        <div class="edu-card spotlight">
+          <div class="edu-degree" data-i18n="edu3">Full-Stack MEAN &amp; JavaScript Professional Courses</div>
+          <div class="edu-school">Asociación AEPI</div>
+          <div class="edu-years">2018 – 2019</div>
+        </div>
+        <div class="edu-card spotlight">
+          <div class="edu-degree" data-i18n="edu4">Web Development &amp; Publishing Professional Certificate</div>
+          <div class="edu-school">Comunidad de Madrid</div>
+          <div class="edu-years">2018</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span data-i18n="footerLeft">Daniel Clowes · Madrid, Spain</span>
+      <span data-i18n="footerRight">Built with clean HTML/CSS/JS · Press ⌘P / Ctrl+P for ATS PDF</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const EMAIL = ['danielclowes87', 'gmail.com'].join('@');
+      const emailTextEl = document.getElementById('emailText');
+      if (emailTextEl) emailTextEl.textContent = EMAIL;
+
+      const TRANSLATIONS = {
+        en: {
+          pageTitle: 'Daniel Clowes — Forward Deployed Engineer & Senior Full-Stack Builder',
+          navPortfolio: 'Sidequests',
+          navCv: 'CV',
+          status: 'Madrid, ES & Remote · Open to Forward Deployed Engineer Roles',
+          copyEmail: 'Copy Email',
+          savePdf: 'Save PDF',
+          copiedToast: 'Copied ' + EMAIL,
+          languages: 'English & Spanish (Native)',
+          summaryP1: 'Pragmatic builder with <strong>8+ years</strong> shipping full-stack, cloud, and AI systems across startups, consultancies, and global enterprise. My approach is simple: break down ambiguous problems, compose lean, effective solutions from proven building blocks as quickly as possible, and <strong>reinvest the effort saved into architecture, security, and production quality</strong>.',
+          summaryP2: "Today I work across <strong>Generative &amp; Agentic AI</strong> (LLMs, Claude Code plugin architectures, custom skills, Model Context Protocol / MCP, Gemini), <strong>serverless cloud &amp; solutions architecture</strong>, and <strong>Forward Deployed Engineering (FDE)</strong>. My path into engineering wasn't linear—and that range makes it easy to bridge technical depth with business context, run clear discovery, and ship what actually solves the problem.",
+          sec01Title: 'How I Build',
+          sec01Hint: 'FDE operating mindset',
+          p1Label: 'Pragmatic Speed',
+          p1Title: 'Compose Fast, Polish Hard',
+          p1Body: 'Avoid unnecessary frameworks and reinvention. Assemble lean solutions from managed cloud primitives and reusable IaC, then spend the saved margin on reliability and craft.',
+          p2Label: 'AI Multiplier',
+          p2Title: 'Agentic Platforms at Scale',
+          p2Body: 'Ship production AI chatbots and architect multi-agent developer platforms (Claude Code plugins, custom skills, MCP servers, parallel code audits) adopted across entire engineering orgs.',
+          p3Label: 'Human + Systems',
+          p3Title: 'Bridge Ambiguity to Production',
+          p3Body: 'Drop into unfamiliar codebases, teams, or cross-brand orgs, surface the real constraint behind stakeholder requests, and own delivery end-to-end.',
+          sec02Title: 'Core Capabilities',
+          sec02Hint: 'Click any skill to highlight matching roles below',
+          sgAi: 'AI & Agentic Engineering',
+          sgCloud: 'Cloud, DevOps & IaC',
+          sgFullstack: 'Full-Stack & Architecture',
+          sgFde: 'Forward Deployed & Soft Skills',
+          chipChatbots: 'Conversational AI & Chatbots',
+          chipLegacy: 'AI-Assisted Legacy Modernization',
+          chipServerless: 'Serverless Architecture',
+          chipApis: 'REST APIs & Event-Driven Systems',
+          chipTesting: 'Automated Testing (Jest, Cypress, Pytest)',
+          chipDiscovery: 'Customer-Facing Technical Discovery',
+          chipSolutions: 'Solutions Architecture',
+          chipProto: '0→1 Rapid Prototyping',
+          chipStakeholders: 'Stakeholder Alignment',
+          chipCrossBrand: 'Cross-Functional & Cross-Brand Delivery',
+          chipBilingual: 'Bilingual EN / ES',
+          clearFilter: 'Clear filter',
+          filterMatch: (n, label) => `Showing ${n} matching role${n === 1 ? '' : 's'} for "${label}"`,
+          sec03Title: 'Experience',
+          sec03Hint: '8+ years engineering · fintech, enterprise & startups',
+          bolsterDates: 'Nov 2022 – Present · 4+ yrs',
+          bolsterTitle: 'Senior Full Stack Engineer · Cross-Company AI & Systems',
+          bolsterContext: 'Self-serve credit repair & personal finance platform launched as a startup inside Credit Saint, expanding into cross-company AI and multi-brand engineering.',
+          bolsterB1: '<strong>Lean serverless fintech core:</strong> Built and evolved a production mobile and cloud platform (<strong>React Native</strong> + framework-less <strong>TypeScript</strong> on <strong>AWS Lambda, DynamoDB, Cognito &amp; ECS</strong>), intentionally favoring managed cloud primitives over heavy frameworks to ship rapidly without sacrificing reliability.',
+          bolsterB2: '<strong>Production conversational AI:</strong> Architected and delivered customer-facing <strong>LLM-powered AI chatbots</strong>—starting with personalized credit guidance and analysis, then expanding into interactive customer onboarding and continuous new capabilities.',
+          bolsterB3: '<strong>AI-first DevEx platform (initiator):</strong> Initiated and architected an internal <strong>Claude Code plugin marketplace</strong> (expanded with team contributions to <strong>7 plugins, 50+ skills, 30+ specialized agents, and an internal API MCP server</strong>)—featuring 5-phase spec-driven development (SDD), cross-plugin auto-discovery, multi-persona parallel code audits, and zero-config repo detection adopted across Mobile, Backend, QA, and Product squads.',
+          bolsterB4: '<strong>Cross-company FDE scope:</strong> Expanded beyond Bolster to lead <strong>cross-brand integrations</strong> and <strong>legacy codebase migrations</strong> across parent company Credit Saint, aligning disparate teams and systems under live production constraints.',
+          bolsterB5: '<strong>Infrastructure &amp; delivery automation:</strong> Authored extensive Infrastructure as Code with <strong>AWS CDK</strong> and automated <strong>GitHub Actions</strong> CI/CD pipelines across multi-environment releases.',
+          tagCrossBrand: 'Cross-Brand Integrations',
+          tagLegacy: 'Legacy Migration',
+          ikeaDates: 'Jun 2021 – Nov 2022 · 1 yr 6 mos',
+          ikeaTitle: 'Software Engineer · Cloud Architecture, Data & IaC',
+          ikeaContext: 'Enterprise-scale cloud architecture, data engineering, and reusable platform automation on Google Cloud.',
+          ikeaB1: '<strong>GCP architecture &amp; data pipelines:</strong> Designed cloud-native architectures and data engineering workflows with <strong>BigQuery</strong> and <strong>DataFlow</strong>, writing maintainable <strong>Python</strong> and <strong>TypeScript</strong> following Clean Code principles.',
+          ikeaB2: '<strong>Reusable IaC at enterprise scale:</strong> Built modular <strong>Terraform</strong> infrastructure with config-driven multi-environment deployments hardened to enterprise cybersecurity standards.',
+          ikeaB3: '<strong>Platform CI/CD standardization:</strong> Engineered reusable <strong>GitHub Actions</strong> workflows and custom actions supporting both mono-repo and multi-repo engineering teams.',
+          tagCloudArch: 'Cloud Architecture',
+          intelyDates: 'Feb 2019 – Jun 2021 · 2 yrs 5 mos',
+          intelyTitle: 'Software Engineer · Startup Product & Cloud Delivery',
+          intelyContext: 'High-velocity startup engagements—building solid, production-ready foundations rapidly across backend, frontend, cloud, and automation.',
+          intelyB1: '<strong>0→1 startup execution:</strong> Embedded with startup clients to establish durable technical foundations fast—owning architecture, backend, frontend, and process automation across diverse domains and stacks.',
+          intelyB2: '<strong>Cloud-native &amp; data automation:</strong> Delivered <strong>AWS</strong> applications (<strong>Lambda, Glue, Kinesis</strong>) and containerized services (<strong>Docker</strong>) powering ETL pipelines, automated analytics, notifications, and reporting.',
+          intelyB3: '<strong>Polyglot full-stack &amp; quality rigor:</strong> Shipped production systems in <strong>TypeScript/JS (Node, React, Vue)</strong>, <strong>Python (asyncio, FastAPI, Django, Flask)</strong>, and <strong>Go</strong> backed by <strong>PostgreSQL, MongoDB &amp; NATS</strong>, with Clean Architecture, CI/CD (<strong>GitLab CI, Bitbucket Pipelines</strong>), and automated test suites (<strong>Jest, Cypress, Testing Library, Pytest</strong>).',
+          tagEtl: 'ETL & Automation',
+          opinnoDates: 'Jul 2018 – Feb 2019 · 8 mos',
+          opinnoB1: 'Delivered Agile web applications built on <strong>Python / Django</strong> (MVC architecture) with responsive frontends in Sass and vanilla JavaScript.',
+          bridgeTitle: 'Earlier Career · Human Resources & Teaching',
+          bridgeDates: '2014 – 2018 · Inspiralia & KidsBrain Group',
+          bridgeBody: 'Four years as an <strong>HR Specialist</strong> and <strong>Teacher</strong> prior to transitioning into software engineering—honing stakeholder discovery, empathy, clear communication, and coaching skills that directly underpin my customer-facing Forward Deployed Engineering work.',
+          sec04Title: 'Education & Foundations',
+          sec04Hint: 'Analytical + human-centered training',
+          edu1: 'B.Sc. in Psychology (Clinical Psychology)',
+          edu2: 'Physics (3 Years Completed)',
+          edu3: 'Full-Stack MEAN & JavaScript Professional Courses',
+          edu4: 'Web Development & Publishing Professional Certificate',
+          footerLeft: 'Daniel Clowes · Madrid, Spain',
+          footerRight: 'Built with clean HTML/CSS/JS · Press ⌘P / Ctrl+P for ATS PDF'
+        },
+        es: {
+          pageTitle: 'Daniel Clowes — Forward Deployed Engineer & Senior Full-Stack Builder',
+          navPortfolio: 'Sidequests',
+          navCv: 'CV',
+          status: 'Madrid, ES y Remoto · Abierto a roles de Forward Deployed Engineer',
+          copyEmail: 'Copiar email',
+          savePdf: 'Guardar PDF',
+          copiedToast: 'Copiado ' + EMAIL,
+          languages: 'Inglés y Español (Nativos)',
+          summaryP1: 'Builder pragmático con <strong>más de 8 años</strong> desarrollando sistemas full-stack, cloud e IA en startups, consultoras y gran empresa. Mi enfoque es sencillo: descomponer problemas ambiguos, construir soluciones simples y eficaces a partir de bloques probados lo más rápido posible, y <strong>reinvertir el esfuerzo ahorrado en arquitectura, seguridad y calidad en producción</strong>.',
+          summaryP2: 'Hoy trabajo en <strong>IA generativa y agéntica</strong> (LLMs, arquitectura de plugins en Claude Code, custom skills, Model Context Protocol / MCP, Gemini), <strong>arquitectura cloud serverless y de soluciones</strong>, y <strong>Forward Deployed Engineering (FDE)</strong>. Mi camino hacia la ingeniería no fue lineal, y esa trayectoria me permite conectar la profundidad técnica con el contexto de negocio, liderar un discovery claro y entregar lo que realmente resuelve el problema.',
+          sec01Title: 'Cómo construyo',
+          sec01Hint: 'Mentalidad operativa FDE',
+          p1Label: 'Velocidad pragmática',
+          p1Title: 'Construir rápido, pulir a fondo',
+          p1Body: 'Evitar frameworks innecesarios y reinventar la rueda. Componer soluciones ligeras sobre primitivos cloud gestionados e IaC reutilizable, dedicando el margen ahorrado a fiabilidad y calidad.',
+          p2Label: 'Multiplicador IA',
+          p2Title: 'Plataformas agénticas a escala',
+          p2Body: 'Desplegar chatbots de IA en producción y diseñar plataformas multi-agente (plugins de Claude Code, custom skills, servidores MCP, auditorías de código en paralelo) adoptadas por toda la organización.',
+          p3Label: 'Personas + Sistemas',
+          p3Title: 'De la ambigüedad a producción',
+          p3Body: 'Integrarme en codebases, equipos u organizaciones multimarca desconocidas, detectar el cuello de botella real detrás de cada requisito y asumir la entrega de principio a fin.',
+          sec02Title: 'Capacidades clave',
+          sec02Hint: 'Haz clic en cualquier skill para resaltar los roles relacionados',
+          sgAi: 'IA e Ingeniería Agéntica',
+          sgCloud: 'Cloud, DevOps e IaC',
+          sgFullstack: 'Full-Stack y Arquitectura',
+          sgFde: 'Forward Deployed y Soft Skills',
+          chipChatbots: 'IA Conversacional y Chatbots',
+          chipLegacy: 'Modernización Legacy con IA',
+          chipServerless: 'Arquitectura Serverless',
+          chipApis: 'APIs REST y Sistemas Event-Driven',
+          chipTesting: 'Testing Automatizado (Jest, Cypress, Pytest)',
+          chipDiscovery: 'Discovery Técnico con Clientes',
+          chipSolutions: 'Arquitectura de Soluciones',
+          chipProto: 'Prototipado Rápido 0→1',
+          chipStakeholders: 'Alineación de Stakeholders',
+          chipCrossBrand: 'Entrega Transversal y Multimarca',
+          chipBilingual: 'Bilingüe EN / ES',
+          clearFilter: 'Quitar filtro',
+          filterMatch: (n, label) => `Mostrando ${n} ${n === 1 ? 'rol coincidente' : 'roles coincidentes'} para "${label}"`,
+          sec03Title: 'Experiencia',
+          sec03Hint: '8+ años en ingeniería · fintech, gran empresa y startups',
+          bolsterDates: 'Nov 2022 – Actualidad · 4+ años',
+          bolsterTitle: 'Senior Full Stack Engineer · IA Transversal y Sistemas',
+          bolsterContext: 'Plataforma fintech de mejora de crédito y finanzas personales lanzada como startup dentro de Credit Saint, evolucionando hacia ingeniería transversal de IA e integraciones multimarca.',
+          bolsterB1: '<strong>Core fintech serverless y ligero:</strong> Diseño y evolución de plataforma móvil y cloud en producción (<strong>React Native</strong> + <strong>TypeScript</strong> sin frameworks sobre <strong>AWS Lambda, DynamoDB, Cognito y ECS</strong>), priorizando primitivos cloud gestionados frente a frameworks pesados para entregar rápido sin comprometer la fiabilidad.',
+          bolsterB2: '<strong>IA conversacional en producción:</strong> Arquitectura y despliegue de <strong>chatbots de IA basados en LLMs</strong> orientados a clientes—empezando por asesoramiento y análisis personalizado de crédito, y ampliándose a onboarding interactivo y nuevas capacidades continuas.',
+          bolsterB3: '<strong>Plataforma DevEx AI-first (iniciador):</strong> Impulsor y arquitecto de un <strong>marketplace interno de plugins para Claude Code</strong> (ampliado junto al equipo hasta <strong>7 plugins, 50+ skills, 30+ agentes especializados y un servidor MCP para APIs internas</strong>), con flujos spec-driven (SDD) en 5 fases, autodescubrimiento entre plugins, auditorías multi-persona en paralelo y detección zero-config adoptado por equipos de Mobile, Backend, QA y Producto.',
+          bolsterB4: '<strong>Alcance FDE transversal:</strong> Expansión más allá de Bolster para liderar <strong>integraciones multimarca</strong> y <strong>migraciones de código legacy</strong> en la matriz Credit Saint, alineando equipos y sistemas heterogéneos bajo restricciones reales de producción.',
+          bolsterB5: '<strong>Infraestructura y automatización CI/CD:</strong> Infraestructura como Código con <strong>AWS CDK</strong> y pipelines automatizados en <strong>GitHub Actions</strong> para despliegues multientorno.',
+          tagCrossBrand: 'Integraciones Multimarca',
+          tagLegacy: 'Migración Legacy',
+          ikeaDates: 'Jun 2021 – Nov 2022 · 1 año 6 meses',
+          ikeaTitle: 'Software Engineer · Arquitectura Cloud, Datos e IaC',
+          ikeaContext: 'Arquitectura cloud a escala enterprise, ingeniería de datos y automatización de plataforma reutilizable en Google Cloud.',
+          ikeaB1: '<strong>Arquitectura GCP y pipelines de datos:</strong> Diseño de arquitecturas cloud-native y flujos de datos con <strong>BigQuery</strong> y <strong>DataFlow</strong>, desarrollando código mantenible en <strong>Python</strong> y <strong>TypeScript</strong> bajo principios de Clean Code.',
+          ikeaB2: '<strong>IaC reutilizable a escala enterprise:</strong> Construcción de infraestructura modular en <strong>Terraform</strong> con despliegues multientorno guiados por configuración y endurecidos según estándares de ciberseguridad.',
+          ikeaB3: '<strong>Estandarización CI/CD de plataforma:</strong> Desarrollo de workflows y custom actions reutilizables en <strong>GitHub Actions</strong> para equipos en arquitecturas mono-repo y multi-repo.',
+          tagCloudArch: 'Arquitectura Cloud',
+          intelyDates: 'Feb 2019 – Jun 2021 · 2 años 5 meses',
+          intelyTitle: 'Software Engineer · Producto Startup y Entrega Cloud',
+          intelyContext: 'Proyectos de alta velocidad para startups—construyendo bases técnicas sólidas rápidamente en backend, frontend, cloud y automatización.',
+          intelyB1: '<strong>Ejecución 0→1 para startups:</strong> Integración directa con startups cliente para levantar cimientos técnicos duraderos con rapidez—asumiendo arquitectura, backend, frontend y automatización de procesos en stacks y dominios diversos.',
+          intelyB2: '<strong>Cloud-native y automatización de datos:</strong> Entrega de aplicaciones en <strong>AWS</strong> (<strong>Lambda, Glue, Kinesis</strong>) y servicios contenedorizados (<strong>Docker</strong>) para pipelines ETL, analítica automatizada, notificaciones y reporting.',
+          intelyB3: '<strong>Full-stack políglota y rigor de calidad:</strong> Sistemas en producción en <strong>TypeScript/JS (Node, React, Vue)</strong>, <strong>Python (asyncio, FastAPI, Django, Flask)</strong> y <strong>Go</strong> sobre <strong>PostgreSQL, MongoDB y NATS</strong>, con Clean Architecture, CI/CD (<strong>GitLab CI, Bitbucket Pipelines</strong>) y suites de testing automatizado (<strong>Jest, Cypress, Testing Library, Pytest</strong>).',
+          tagEtl: 'ETL y Automatización',
+          opinnoDates: 'Jul 2018 – Feb 2019 · 8 meses',
+          opinnoB1: 'Desarrollo Agile de aplicaciones web en <strong>Python / Django</strong> (arquitectura MVC) con frontends responsive en Sass y JavaScript vanilla.',
+          bridgeTitle: 'Etapa anterior · Recursos Humanos y Docencia',
+          bridgeDates: '2014 – 2018 · Inspiralia y KidsBrain Group',
+          bridgeBody: 'Cuatro años como <strong>Especialista de RRHH</strong> y <strong>Docente</strong> antes de dar el salto a la ingeniería de software—forjando habilidades de discovery con stakeholders, empatía, comunicación clara y formación que hoy sostienen mi trabajo como Forward Deployed Engineer.',
+          sec04Title: 'Formación',
+          sec04Hint: 'Base analítica y orientada a personas',
+          edu1: 'Grado en Psicología (Mención en Psicología Clínica)',
+          edu2: 'Ciencias Físicas (3 años completados)',
+          edu3: 'Cursos Profesionales Full-Stack MEAN y JavaScript',
+          edu4: 'Certificado de Profesionalidad en Confección y Publicación de Páginas Web',
+          footerLeft: 'Daniel Clowes · Madrid, España',
+          footerRight: 'Hecho con HTML/CSS/JS limpio · Pulsa ⌘P / Ctrl+P para PDF ATS'
+        }
+      };
+
+      let currentLang = 'en';
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      // Copy email buttons
+      function copyEmail() {
+        const msg = TRANSLATIONS[currentLang].copiedToast;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(() => showToast(msg));
+        } else {
+          showToast(EMAIL);
+        }
+      }
+      document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+      document.getElementById('inlineEmailBtn').addEventListener('click', copyEmail);
+
+      // Print / Save PDF
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      // Subtle cursor-following spotlight on cards
+      const spotlightCards = document.querySelectorAll('.spotlight');
+      spotlightCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // Scroll progress hairline
+      const progressBar = document.getElementById('progressBar');
+      function updateProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Interactive Skill Highlighting
+      const chips = document.querySelectorAll('.chip');
+      const roleCards = document.querySelectorAll('.role-card, .bridge-card');
+      const filterBanner = document.getElementById('filterBanner');
+      const filterLabel = document.getElementById('filterLabel');
+      const clearFilterBtn = document.getElementById('clearFilterBtn');
+      let activeChipEl = null;
+
+      function applyFilter(chipEl) {
+        activeChipEl = chipEl;
+        const skill = chipEl ? chipEl.dataset.skill : null;
+        const label = chipEl ? chipEl.textContent : null;
+
+        chips.forEach((c) => c.classList.toggle('active', c === chipEl));
+
+        let matchCount = 0;
+        roleCards.forEach((card) => {
+          const skills = (card.dataset.skills || '').split(' ');
+          const tags = card.querySelectorAll('.role-tag');
+
+          if (!skill) {
+            card.classList.remove('matched', 'dimmed');
+            tags.forEach((t) => t.classList.remove('highlight'));
+            return;
+          }
+
+          const isMatch = skills.includes(skill);
+          if (isMatch) matchCount++;
+          card.classList.toggle('matched', isMatch);
+          card.classList.toggle('dimmed', !isMatch);
+          tags.forEach((t) => {
+            t.classList.toggle('highlight', t.dataset.tag === skill);
+          });
+        });
+
+        if (skill) {
+          filterLabel.textContent = TRANSLATIONS[currentLang].filterMatch(matchCount, label);
+          filterBanner.classList.add('visible');
+        } else {
+          filterBanner.classList.remove('visible');
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (activeChipEl === chip) {
+            applyFilter(null);
+          } else {
+            applyFilter(chip);
+          }
+        });
+      });
+
+      clearFilterBtn.addEventListener('click', () => applyFilter(null));
+
+      // Language Switcher (EN / ES)
+      const langBtns = document.querySelectorAll('.lang-btn');
+
+      function setLanguage(lang, persist) {
+        if (!TRANSLATIONS[lang]) lang = 'en';
+        currentLang = lang;
+        const dict = TRANSLATIONS[lang];
+
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === lang));
+
+        if (activeChipEl) {
+          applyFilter(activeChipEl);
+        }
+
+        if (persist) {
+          try { localStorage.setItem('cv-lang', lang); } catch (_) {}
+          const url = new URL(window.location.href);
+          if (lang === 'en') {
+            url.searchParams.delete('lang');
+          } else {
+            url.searchParams.set('lang', lang);
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      }
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+      });
+
+      // Initialize language from URL (?lang=es) or localStorage
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      let savedLang = null;
+      try { savedLang = localStorage.getItem('cv-lang'); } catch (_) {}
+      const initialLang = (urlLang === 'es' || urlLang === 'en') ? urlLang : (savedLang === 'es' ? 'es' : 'en');
+      if (initialLang !== 'en') {
+        setLanguage(initialLang, false);
+      }
+    })();
+  </script>
+</body>
+</html>
