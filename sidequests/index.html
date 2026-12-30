@@ -1069,16 +1069,11 @@
         <!-- Hellspire Real Media Showcase -->
         <div class="asset-frame">
           <div class="character-tabs" role="tablist" aria-label="Hellspire media showcase" style="margin-bottom: 12px;">
-            <button class="char-tab active" type="button" role="tab" data-hs-view="clip">In-Game Clip (19s)</button>
-            <button class="char-tab" type="button" role="tab" data-hs-view="imp">Imp Sprite Sheet</button>
+            <button class="char-tab active" type="button" role="tab" data-hs-view="imp">Imp Sprite Sheet</button>
             <button class="char-tab" type="button" role="tab" data-hs-view="brute">Brute Sprite Sheet</button>
             <button class="char-tab" type="button" role="tab" data-hs-view="boss">Boss Contact Sheet</button>
           </div>
-          <div class="media-panel visible" id="hsClipPanel">
-            <video controls muted loop playsinline preload="metadata" src="../assets/hellspire/cyclops-clip.mp4"></video>
-            <p class="media-caption" data-i18n="hsCapClip">Cyclops in-game capture (720p, 28 Dec build — earlier HUD layout). HTML5/WebGL 2 export already builds cleanly via tools/game.sh build web.</p>
-          </div>
-          <div class="media-panel" id="hsImpPanel">
+          <div class="media-panel visible" id="hsImpPanel">
             <img class="pixel-art" src="../assets/hellspire/imp_all_frames.png" alt="Hellspire Imp full animation sprite sheet" loading="lazy" />
             <p class="media-caption" data-i18n="hsCapImp">Imp full animation sheet — PixelLab image-to-animation from base drawings, followed by Python (Pillow) speck cleanup, palette snapping, eye-glow alpha restore, and second-wing pixel compositing.</p>
           </div>
@@ -1088,7 +1083,7 @@
           </div>
           <div class="media-panel" id="hsBossPanel">
             <img src="../assets/hellspire/bell_fight_in_game.png" alt="Hellspire Imp King boss fight 16-frame contact sheet" loading="lazy" />
-            <p class="media-caption" data-i18n="hsCapBoss">Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls.</p>
+            <p class="media-caption" data-i18n="hsCapBoss">Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls. Gameplay video &amp; WebGL 2 slice coming once the new HUD/UI lands.</p>
           </div>
         </div>
 
@@ -1851,7 +1846,7 @@
           hsCapClip: 'Cyclops in-game capture (720p, 28 Dec build — earlier HUD layout). HTML5/WebGL 2 export already builds cleanly via tools/game.sh build web.',
           hsCapImp: 'Imp full animation sheet — PixelLab image-to-animation from base drawings, followed by Python (Pillow) speck cleanup, palette snapping, eye-glow alpha restore, and second-wing pixel compositing.',
           hsCapBrute: 'Brute full animation sheet — including chest beat, charge wind-up, and Python-generated charge skid (no rig in production).',
-          hsCapBoss: 'Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls.',
+          hsCapBoss: 'Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls. Gameplay video & WebGL 2 slice coming once the new HUD/UI lands.',
           hsTakeaway: '"AI doesn\'t replace engineering discipline—discipline, automated checks, and pairing each model with programmatic Python cleanup are what make multi-agent AI ship real software."',
           hsH1: '<strong>Pragmatic tool selection:</strong> Tried PixelLab, Gemini image generation, code-written sprites, three.js/Blender 3D-to-sprite renders, and a jointed 3D puppet. Judged by eye, 3D/puppet motion looked unnatural and Gemini character sheets didn\'t hold up—so <strong>PixelLab</strong> (<code>animate_image_pixminimax</code> + style/rotate tools) handles character animation while <strong>Gemini</strong> supplies walls and props.',
           hsH2: '<strong>Code over generation where it fits:</strong> Python (Pillow) scripts remove stray specks, snap colours to each character\'s own palette, restore eye-glow alpha, and generate idle bob, stun wobble/stars, melee swipe, and charge skid directly in code. Walls and props pass through a separate GDScript quantiser (<code>tools/art/quantize.gd</code>).',
@@ -1916,7 +1911,7 @@
           hsCapClip: 'Captura in-game de Cyclops (720p, build del 28 dic — HUD anterior). La exportación HTML5/WebGL 2 ya compila con tools/game.sh build web.',
           hsCapImp: 'Hoja completa del Imp — animación de PixelLab desde los diseños base, más limpieza de motas, ajuste de paleta, alpha de ojos y composición de la segunda ala en Python (Pillow).',
           hsCapBrute: 'Hoja completa del Brute — golpe de pecho, carga y derrape generado en Python (sin rig en producción).',
-          hsCapBoss: 'Combate contra el Imp King — 16 instantes con marcas de tiempo en Ashen Halls.',
+          hsCapBoss: 'Combate contra el Imp King — 16 instantes con marcas de tiempo en Ashen Halls. Vídeo de gameplay y slice WebGL 2 próximamente con el nuevo HUD/UI.',
           hsTakeaway: '"La IA no sustituye la disciplina de ingeniería: la disciplina, las verificaciones automáticas y combinar cada modelo con limpieza programática en Python son lo que hace que la IA multi-agente entregue software real."',
           hsH1: '<strong>Selección pragmática de herramientas:</strong> Se probaron PixelLab, generación con Gemini, sprites en código, renders 3D (three.js y Blender) y una marioneta 3D articulada. Evaluado a ojo, el movimiento 3D/marioneta no resultaba natural y las hojas de personaje de Gemini no aguantaban—así que <strong>PixelLab</strong> (<code>animate_image_pixminimax</code>) anima personajes y <strong>Gemini</strong> genera muros y props.',
           hsH2: '<strong>Código antes que generación cuando encaja:</strong> Scripts en Python (Pillow) limpian píxeles sueltos, ajustan la paleta de cada personaje, restauran el alpha de ojos y generan el balanceo idle, aturdimiento, golpe cuerpo a cuerpo y derrape directamente en código. Muros y props pasan por <code>tools/art/quantize.gd</code>.',
@@ -2201,7 +2196,6 @@
       // Hellspire Media Tabs
       const hsTabs = document.querySelectorAll('[data-hs-view]');
       const hsPanels = {
-        clip: document.getElementById('hsClipPanel'),
         imp: document.getElementById('hsImpPanel'),
         brute: document.getElementById('hsBrutePanel'),
         boss: document.getElementById('hsBossPanel')
