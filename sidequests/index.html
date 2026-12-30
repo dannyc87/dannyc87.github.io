@@ -667,6 +667,61 @@
     .et-svg-panel.visible { display: block; }
     .et-svg-panel svg { display: block; width: 100%; height: auto; border-radius: 6px; }
 
+    .media-panel { display: none; }
+    .media-panel.visible { display: block; }
+
+    .media-panel video,
+    .media-panel img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #060608;
+    }
+
+    .media-panel img.pixel-art {
+      image-rendering: pixelated;
+      background: #0b0b0f;
+      padding: 12px;
+    }
+
+    .media-panel img.bocado-pair {
+      max-height: 540px;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 10px;
+    }
+
+    .media-caption {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .stat-pill strong { color: var(--accent-bright); font-weight: 600; }
+
     .et-gradient-strip {
       height: 6px;
       border-radius: 999px;
@@ -1005,31 +1060,40 @@
         </div>
 
         <h2 class="project-title">Hellspire</h2>
-        <div class="project-angle" data-i18n="hsAngle">Multi-Agent AI Factory · Specialist Model Evaluation · Real 3D Pixel-Art Roguelite</div>
+        <div class="project-angle" data-i18n="hsAngle">Multi-Agent AI Factory · Hybrid Art Pipeline (PixelLab + Gemini + Python) · Godot 4.8 Roguelite</div>
 
         <p class="project-summary" data-i18n-html="hsSummary">
-          A top-down, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180 with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: splitting lanes by model strength—<strong>Claude</strong> for headless-tested gameplay logic, geometry, and PR coordination; <strong>Gemini</strong> for visual boards and art direction; and benchmarking specialist pixel-art models until <strong>PixelLab</strong> proved the clear winner.
+          A head-on, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180, HUD at 640×360, integer-upscaled, with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: <strong>Claude</strong> handles statically typed GDScript, engine systems, and PR coordination; <strong>Gemini</strong> supplies wall/prop art and design boards; and after testing 3D renders, puppets, and code-drawn sprites by eye, <strong>PixelLab</strong> won character animation—cleaned, palette-snapped, and augmented in Python (Pillow).
         </p>
 
-        <!-- Media Showcase Slot -->
-        <div class="media-slot">
-          <div class="media-slot-info">
-            <div class="media-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-            <div>
-              <div class="media-slot-title" data-i18n="hsMediaTitle">Gameplay Showcase &amp; Playable Web Slice (Coming Next)</div>
-              <div class="media-slot-desc" data-i18n="hsMediaDesc">Reserved for the 60s gameplay + multi-agent workflow video, PixelLab sprite boards, and an HTML5 playable demo export.</div>
-            </div>
+        <!-- Hellspire Real Media Showcase -->
+        <div class="asset-frame">
+          <div class="character-tabs" role="tablist" aria-label="Hellspire media showcase" style="margin-bottom: 12px;">
+            <button class="char-tab active" type="button" role="tab" data-hs-view="clip">In-Game Clip (19s)</button>
+            <button class="char-tab" type="button" role="tab" data-hs-view="imp">Imp Sprite Sheet</button>
+            <button class="char-tab" type="button" role="tab" data-hs-view="brute">Brute Sprite Sheet</button>
+            <button class="char-tab" type="button" role="tab" data-hs-view="boss">Boss Contact Sheet</button>
           </div>
-          <div class="media-slot-pills">
-            <span class="slot-pill" data-i18n="hsPillVideo">Video Reel · Soon</span>
-            <span class="slot-pill" data-i18n="hsPillDemo">Web Demo · Planned</span>
+          <div class="media-panel visible" id="hsClipPanel">
+            <video controls muted loop playsinline preload="metadata" src="../assets/hellspire/cyclops-clip.mp4"></video>
+            <p class="media-caption" data-i18n="hsCapClip">Cyclops in-game capture (720p, 28 Dec build — earlier HUD layout). HTML5/WebGL 2 export already builds cleanly via tools/game.sh build web.</p>
+          </div>
+          <div class="media-panel" id="hsImpPanel">
+            <img class="pixel-art" src="../assets/hellspire/imp_all_frames.png" alt="Hellspire Imp full animation sprite sheet" loading="lazy" />
+            <p class="media-caption" data-i18n="hsCapImp">Imp full animation sheet — PixelLab image-to-animation from base drawings, followed by Python (Pillow) speck cleanup, palette snapping, eye-glow alpha restore, and second-wing pixel compositing.</p>
+          </div>
+          <div class="media-panel" id="hsBrutePanel">
+            <img class="pixel-art" src="../assets/hellspire/brute_all_frames.png" alt="Hellspire Brute full animation sprite sheet" loading="lazy" />
+            <p class="media-caption" data-i18n="hsCapBrute">Brute full animation sheet — including chest beat, charge wind-up, and Python-generated charge skid (no rig in production).</p>
+          </div>
+          <div class="media-panel" id="hsBossPanel">
+            <img src="../assets/hellspire/bell_fight_in_game.png" alt="Hellspire Imp King boss fight 16-frame contact sheet" loading="lazy" />
+            <p class="media-caption" data-i18n="hsCapBoss">Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls.</p>
           </div>
         </div>
 
         <blockquote class="takeaway" data-i18n="hsTakeaway">
-          "AI doesn't replace engineering discipline—discipline, automated checks, and picking the right specialist model per task are what make multi-agent AI ship real software."
+          "AI doesn't replace engineering discipline—discipline, automated checks, and pairing each model with programmatic Python cleanup are what make multi-agent AI ship real software."
         </blockquote>
 
         <details class="hood-details">
@@ -1038,9 +1102,9 @@
             <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
           </summary>
           <ul class="hood-list">
-            <li data-i18n-html="hsH1"><strong>Model specialization by lane:</strong> Claude handles statically typed GDScript, engine systems, and headless-verifiable PRs; Gemini owns boards, palettes, and visual assets; specialist pixel-art models were trialed head-to-head with <strong>PixelLab</strong> winning production sprite quality.</li>
-            <li data-i18n-html="hsH2"><strong>One source of truth:</strong> Every weapon, demon, feel timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code> resources)—zero magic numbers in scripts.</li>
-            <li data-i18n-html="hsH3"><strong>Verification sets the pace:</strong> Git worktrees per ticket, board-first visual approval before production builds, automated GUT logic tests, headless runs, and an auto-generated product wiki built directly from docs and data.</li>
+            <li data-i18n-html="hsH1"><strong>Pragmatic tool selection:</strong> Tried PixelLab, Gemini image generation, code-written sprites, three.js/Blender 3D-to-sprite renders, and a jointed 3D puppet. Judged by eye, 3D/puppet motion looked unnatural and Gemini character sheets didn't hold up—so <strong>PixelLab</strong> (<code>animate_image_pixminimax</code> + style/rotate tools) handles character animation while <strong>Gemini</strong> supplies walls and props.</li>
+            <li data-i18n-html="hsH2"><strong>Code over generation where it fits:</strong> Python (Pillow) scripts remove stray specks, snap colours to each character's own palette, restore eye-glow alpha, and generate idle bob, stun wobble/stars, melee swipe, and charge skid directly in code. Walls and props pass through a separate GDScript quantiser (<code>tools/art/quantize.gd</code>).</li>
+            <li data-i18n-html="hsH3"><strong>One source of truth &amp; verification:</strong> Every weapon, demon, timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code>), paired with git worktrees per ticket, automated GUT tests, headless runs, and a working 36 MB HTML5/WebGL 2 export.</li>
           </ul>
         </details>
 
@@ -1110,30 +1174,42 @@
         </div>
 
         <h2 class="project-title">Bocado</h2>
-        <div class="project-angle" data-i18n="bcAngle">Pragmatic Native iOS Craft · Claude Wireframing · Unified Nutrition Data Pipeline</div>
+        <div class="project-angle" data-i18n="bcAngle">Board-First Native iOS 26 Craft · Swift 6 &amp; Liquid Glass · 6,347-Food Offline Pipeline</div>
 
         <p class="project-summary" data-i18n-html="bcSummary">
-          A fast, personal food diary for iPhone built in <strong>SwiftUI (iOS 26 Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and a custom local nutrition dataset unified from <strong>4 public food composition databases</strong> (USDA, CIQUAL, Fineli, CoFID). Also the proving ground where my structured AI factory workflow and <strong>Claude-driven wireframing</strong> process originated.
+          A personal iPhone food diary in <strong>SwiftUI &amp; Swift 6 (iOS 26+ Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and an offline dataset of <strong>6,347 foods in 8,390 forms</strong> consolidated from 4 public databases (USDA, CIQUAL, Fineli, CoFID). Designed and built with Claude using a strict <strong>board-first workflow</strong> where every screen is approved as a wireframe before code is written.
         </p>
 
-        <!-- Wireframes Showcase Slot -->
-        <div class="media-slot">
-          <div class="media-slot-info">
-            <div class="media-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </div>
-            <div>
-              <div class="media-slot-title" data-i18n="bcMediaTitle">Claude Wireframes → Shipped iOS 26 Screens (Coming Next)</div>
-              <div class="media-slot-desc" data-i18n="bcMediaDesc">Reserved for side-by-side comparisons of approved Claude wireframe artifacts alongside the implemented SwiftUI Liquid Glass views.</div>
-            </div>
+        <div class="stat-strip">
+          <span class="stat-pill"><strong>49</strong> screen boards</span>
+          <span class="stat-pill"><strong>6,347</strong> offline foods (8,390 forms)</span>
+          <span class="stat-pill"><strong>2,799</strong> unit tests + <strong>327</strong> UI tests</span>
+          <span class="stat-pill"><strong>440</strong> PRs in 11 weeks</span>
+        </div>
+
+        <!-- Bocado Board vs App Showcase -->
+        <div class="asset-frame">
+          <div class="character-tabs" role="tablist" aria-label="Bocado wireframe and app comparisons" style="margin-bottom: 12px;">
+            <button class="char-tab active" type="button" role="tab" data-bc-view="diary">Diary (DIA-01)</button>
+            <button class="char-tab" type="button" role="tab" data-bc-view="add">Add Food (ADD-01)</button>
+            <button class="char-tab" type="button" role="tab" data-bc-view="log">Log Food (ADD-02)</button>
           </div>
-          <div class="media-slot-pills">
-            <span class="slot-pill" data-i18n="bcPillWireframes">Wireframes · Adding Soon</span>
+          <div class="media-panel visible" id="bcDiaryPanel">
+            <img class="bocado-pair" src="../assets/bocado/diary.png" alt="Bocado Diary screen board side-by-side with iOS 26 simulator app" loading="lazy" />
+            <p class="media-caption" data-i18n="bcCap">Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.</p>
+          </div>
+          <div class="media-panel" id="bcAddPanel">
+            <img class="bocado-pair" src="../assets/bocado/add-food.png" alt="Bocado Add Food screen board side-by-side with iOS 26 simulator app" loading="lazy" />
+            <p class="media-caption" data-i18n="bcCap">Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.</p>
+          </div>
+          <div class="media-panel" id="bcLogPanel">
+            <img class="bocado-pair" src="../assets/bocado/log-food.png" alt="Bocado Log Food screen board side-by-side with iOS 26 simulator app" loading="lazy" />
+            <p class="media-caption" data-i18n="bcCap">Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.</p>
           </div>
         </div>
 
         <blockquote class="takeaway" data-i18n="bcTakeaway">
-          "Zero-friction UX backed by clean data pipelines, approved wireframes before code, and local-first simplicity."
+          "Wireframes settle structure before a line of Swift is written; a single theme.json supplies the look, and 2,800 unit tests keep every change honest."
         </blockquote>
 
         <details class="hood-details">
@@ -1142,9 +1218,9 @@
             <span data-i18n="underHood">Under the hood — architecture &amp; workflow</span>
           </summary>
           <ul class="hood-list">
-            <li data-i18n-html="bcH1"><strong>Wireframe-first UI delivery:</strong> Screens are designed and approved as interactive wireframes with Claude first, then implemented screen-by-screen to match exact layout, typography, and swipe ergonomics.</li>
-            <li data-i18n-html="bcH2"><strong>Modular &amp; testable Swift architecture:</strong> Core domain logic lives in <code>Packages/BocadoKit</code> so unit tests run natively on macOS via <code>swift test</code> without booting an iOS Simulator; Xcode projects are generated reproducibly via XcodeGen.</li>
-            <li data-i18n-html="bcH3"><strong>Multi-source nutrition ETL:</strong> Bundled offline food catalogue normalized across USDA FoodData Central, ANSES CIQUAL, Fineli, and UK CoFID under EU per-100g reference intakes.</li>
+            <li data-i18n-html="bcH1"><strong>49 permanent screen boards:</strong> Greyscale boards (<code>DIA-01</code>, <code>ADD-01</code>, etc.) cover empty, offline, error, long-name, and over-goal states before coding starts. Design decisions happen on the board—from Week report redesigns to one-tap logging merged the same day.</li>
+            <li data-i18n-html="bcH2"><strong>Modular Swift 6 package &amp; 3,100+ tests:</strong> Domain, analytics, food data, storage, Health, on-device intelligence, and UI live in separate modules (UI never imports storage), backed by <strong>2,799 unit tests</strong> in <code>BocadoKit</code> running natively on macOS plus <strong>327 UI tests</strong>.</li>
+            <li data-i18n-html="bcH3"><strong>Reproducible 4-database nutrition ETL:</strong> Consolidates 11,373 USDA FoodData Central and ANSES CIQUAL records—enriched by Fineli and UK CoFID—into <strong>6,347 foods (8,390 forms)</strong> from checksummed sources where missing nutrients stay unknown, never <code>0</code>.</li>
           </ul>
         </details>
 
@@ -1770,16 +1846,16 @@
           visPublic: 'Public · Open Source',
           visPrivate: 'Private Repo',
           hsBadge: 'Headline · Technique + Philosophy',
-          hsAngle: 'Multi-Agent AI Factory · Specialist Model Evaluation · Real 3D Pixel-Art Roguelite',
-          hsSummary: 'A top-down, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180 with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: splitting lanes by model strength—<strong>Claude</strong> for headless-tested gameplay logic, geometry, and PR coordination; <strong>Gemini</strong> for visual boards and art direction; and benchmarking specialist pixel-art models until <strong>PixelLab</strong> proved the clear winner.',
-          hsMediaTitle: 'Gameplay Showcase & Playable Web Slice (Coming Next)',
-          hsMediaDesc: 'Reserved for the 60s gameplay + multi-agent workflow video, PixelLab sprite boards, and an HTML5 playable demo export.',
-          hsPillVideo: 'Video Reel · Soon',
-          hsPillDemo: 'Web Demo · Planned',
-          hsTakeaway: '"AI doesn\'t replace engineering discipline—discipline, automated checks, and picking the right specialist model per task are what make multi-agent AI ship real software."',
-          hsH1: '<strong>Model specialization by lane:</strong> Claude handles statically typed GDScript, engine systems, and headless-verifiable PRs; Gemini owns boards, palettes, and visual assets; specialist pixel-art models were trialed head-to-head with <strong>PixelLab</strong> winning production sprite quality.',
-          hsH2: '<strong>One source of truth:</strong> Every weapon, demon, feel timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code> resources)—zero magic numbers in scripts.',
-          hsH3: '<strong>Verification sets the pace:</strong> Git worktrees per ticket, board-first visual approval before production builds, automated GUT logic tests, headless runs, and an auto-generated product wiki built directly from docs and data.',
+          hsAngle: 'Multi-Agent AI Factory · Hybrid Art Pipeline (PixelLab + Gemini + Python) · Godot 4.8 Roguelite',
+          hsSummary: 'A head-on, multi-tier run-and-gun roguelite in <strong>Godot 4.8</strong> (real 3D rendered at 320×180, HUD at 640×360, integer-upscaled, with stepped lighting, destructible props, and spreading fire). Built as a live laboratory for <strong>multi-agent software engineering</strong>: <strong>Claude</strong> handles statically typed GDScript, engine systems, and PR coordination; <strong>Gemini</strong> supplies wall/prop art and design boards; and after testing 3D renders, puppets, and code-drawn sprites by eye, <strong>PixelLab</strong> won character animation—cleaned, palette-snapped, and augmented in Python (Pillow).',
+          hsCapClip: 'Cyclops in-game capture (720p, 28 Dec build — earlier HUD layout). HTML5/WebGL 2 export already builds cleanly via tools/game.sh build web.',
+          hsCapImp: 'Imp full animation sheet — PixelLab image-to-animation from base drawings, followed by Python (Pillow) speck cleanup, palette snapping, eye-glow alpha restore, and second-wing pixel compositing.',
+          hsCapBrute: 'Brute full animation sheet — including chest beat, charge wind-up, and Python-generated charge skid (no rig in production).',
+          hsCapBoss: 'Imp King boss fight — 16 timestamped gameplay moments from the Ashen Halls.',
+          hsTakeaway: '"AI doesn\'t replace engineering discipline—discipline, automated checks, and pairing each model with programmatic Python cleanup are what make multi-agent AI ship real software."',
+          hsH1: '<strong>Pragmatic tool selection:</strong> Tried PixelLab, Gemini image generation, code-written sprites, three.js/Blender 3D-to-sprite renders, and a jointed 3D puppet. Judged by eye, 3D/puppet motion looked unnatural and Gemini character sheets didn\'t hold up—so <strong>PixelLab</strong> (<code>animate_image_pixminimax</code> + style/rotate tools) handles character animation while <strong>Gemini</strong> supplies walls and props.',
+          hsH2: '<strong>Code over generation where it fits:</strong> Python (Pillow) scripts remove stray specks, snap colours to each character\'s own palette, restore eye-glow alpha, and generate idle bob, stun wobble/stars, melee swipe, and charge skid directly in code. Walls and props pass through a separate GDScript quantiser (<code>tools/art/quantize.gd</code>).',
+          hsH3: '<strong>One source of truth &amp; verification:</strong> Every weapon, demon, timing, colour, and drop rate lives in data (<code>design/data/*.json</code> synced to Godot <code>.tres</code>), paired with git worktrees per ticket, automated GUT tests, headless runs, and a working 36 MB HTML5/WebGL 2 export.',
           mpBadge: 'Technique + Tech',
           mpYearBadge: '2026 · Internal AI Platform',
           mpTitle: 'Claude Code Plugin Marketplace',
@@ -1790,15 +1866,13 @@
           mpH2: '<strong>Zero-config repo detection:</strong> Base branch, ticket prefix, and tech stack are detected live from git history and manifests, layered cleanly through a central <code>skills-config</code> resolver + <code>doctor --fix</code> CLI.',
           mpH3: '<strong>Full-org coverage:</strong> Dedicated plugins for Core Engineering, React Native Mobile, Serverless TypeScript Backend, Playwright QA Squad, Product Management (Jira/Confluence sync), and an MCP server calling internal APIs.',
           bcBadge: 'Philosophy + Tech',
-          bcAngle: 'Pragmatic Native iOS Craft · Claude Wireframing · Unified Nutrition Data Pipeline',
-          bcSummary: 'A fast, personal food diary for iPhone built in <strong>SwiftUI (iOS 26 Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and a custom local nutrition dataset unified from <strong>4 public food composition databases</strong> (USDA, CIQUAL, Fineli, CoFID). Also the proving ground where my structured AI factory workflow and <strong>Claude-driven wireframing</strong> process originated.',
-          bcMediaTitle: 'Claude Wireframes → Shipped iOS 26 Screens (Coming Next)',
-          bcMediaDesc: 'Reserved for side-by-side comparisons of approved Claude wireframe artifacts alongside the implemented SwiftUI Liquid Glass views.',
-          bcPillWireframes: 'Wireframes · Adding Soon',
-          bcTakeaway: '"Zero-friction UX backed by clean data pipelines, approved wireframes before code, and local-first simplicity."',
-          bcH1: '<strong>Wireframe-first UI delivery:</strong> Screens are designed and approved as interactive wireframes with Claude first, then implemented screen-by-screen to match exact layout, typography, and swipe ergonomics.',
-          bcH2: '<strong>Modular &amp; testable Swift architecture:</strong> Core domain logic lives in <code>Packages/BocadoKit</code> so unit tests run natively on macOS via <code>swift test</code> without booting an iOS Simulator; Xcode projects are generated reproducibly via XcodeGen.',
-          bcH3: '<strong>Multi-source nutrition ETL:</strong> Bundled offline food catalogue normalized across USDA FoodData Central, ANSES CIQUAL, Fineli, and UK CoFID under EU per-100g reference intakes.',
+          bcAngle: 'Board-First Native iOS 26 Craft · Swift 6 & Liquid Glass · 6,347-Food Offline Pipeline',
+          bcSummary: 'A personal iPhone food diary in <strong>SwiftUI &amp; Swift 6 (iOS 26+ Liquid Glass)</strong> with <strong>VisionKit</strong> barcode scanning, Open Food Facts lookup, and an offline dataset of <strong>6,347 foods in 8,390 forms</strong> consolidated from 4 public databases (USDA, CIQUAL, Fineli, CoFID). Designed and built with Claude using a strict <strong>board-first workflow</strong> where every screen is approved as a wireframe before code is written.',
+          bcCap: 'Current approved screen board (left) beside iOS 26 simulator capture with sample data (right). Boards are approved before coding and updated from code after merge.',
+          bcTakeaway: '"Wireframes settle structure before a line of Swift is written; a single theme.json supplies the look, and 2,800 unit tests keep every change honest."',
+          bcH1: '<strong>49 permanent screen boards:</strong> Greyscale boards (<code>DIA-01</code>, <code>ADD-01</code>, etc.) cover empty, offline, error, long-name, and over-goal states before coding starts. Design decisions happen on the board—from Week report redesigns to one-tap logging merged the same day.',
+          bcH2: '<strong>Modular Swift 6 package &amp; 3,100+ tests:</strong> Domain, analytics, food data, storage, Health, on-device intelligence, and UI live in separate modules (UI never imports storage), backed by <strong>2,799 unit tests</strong> in <code>BocadoKit</code> running natively on macOS plus <strong>327 UI tests</strong>.',
+          bcH3: '<strong>Reproducible 4-database nutrition ETL:</strong> Consolidates 11,373 USDA FoodData Central and ANSES CIQUAL records—enriched by Fineli and UK CoFID—into <strong>6,347 foods (8,390 forms)</strong> from checksummed sources where missing nutrients stay unknown, never <code>0</code>.',
           etBadge: 'Philosophy + Tech',
           etAngle: 'Single Source of Truth & Codegen · Perceptually Checked OKLCH Dark Theme Across 11+ Tools',
           etSummary: 'A dark developer theme family (teal → ember gradient) engineered from <strong>one OKLCH-verified colour palette</strong> and generated cleanly across <strong>11+ targets</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, JetBrains IDEs, and the Claude desktop app.',
@@ -1837,16 +1911,16 @@
           visPublic: 'Público · Open Source',
           visPrivate: 'Repo privado',
           hsBadge: 'Destacado · Técnica + Filosofía',
-          hsAngle: 'Factoría Multi-Agente · Evaluación de Modelos Especialistas · Roguelite 3D Pixel-Art',
-          hsSummary: 'Roguelite run-and-gun con alturas en <strong>Godot 4.8</strong> (3D real renderizado a 320×180 con iluminación escalonada, entorno destructible y fuego propagable). Construido como laboratorio real de <strong>ingeniería multi-agente</strong>: repartiendo carriles por fortaleza del modelo—<strong>Claude</strong> para lógica verificable headless, geometría y coordinación de PRs; <strong>Gemini</strong> para boards visuales y dirección de arte; y evaluando modelos especialistas de pixel art hasta elegir <strong>PixelLab</strong> como ganador.',
-          hsMediaTitle: 'Vídeo de Gameplay y Demo Web Jugable (Próximamente)',
-          hsMediaDesc: 'Espacio reservado para el vídeo de 60s de gameplay + flujo multi-agente, los boards de sprites con PixelLab y una demo jugable en HTML5.',
-          hsPillVideo: 'Vídeo · Pronto',
-          hsPillDemo: 'Demo Web · En plan',
-          hsTakeaway: '"La IA no sustituye la disciplina de ingeniería: la disciplina, las verificaciones automáticas y elegir el modelo especialista adecuado son lo que hace que la IA multi-agente entregue software real."',
-          hsH1: '<strong>Especialización por carril:</strong> Claude desarrolla GDScript tipado, sistemas de motor y PRs verificables headless; Gemini diseña boards, paletas y dirección visual; y se compararon modelos de pixel art mano a mano resultando <strong>PixelLab</strong> ganador en calidad de sprites.',
-          hsH2: '<strong>Una única fuente de verdad:</strong> Cada arma, demonio, timing, color y ratio vive en datos (<code>design/data/*.json</code> sincronizados a recursos <code>.tres</code> de Godot), sin números mágicos en scripts.',
-          hsH3: '<strong>La verificación marca el ritmo:</strong> Git worktrees por ticket, aprobación visual de boards antes de construir, tests automáticos GUT, ejecuciones headless y una wiki de producto autogenerada desde docs y datos.',
+          hsAngle: 'Factoría Multi-Agente · Pipeline Híbrido (PixelLab + Gemini + Python) · Roguelite Godot 4.8',
+          hsSummary: 'Roguelite run-and-gun con alturas en <strong>Godot 4.8</strong> (3D real renderizado a 320×180, HUD a 640×360, escalado por píxeles enteros, iluminación escalonada, props destructibles y fuego propagable). Construido como laboratorio de <strong>ingeniería multi-agente</strong>: <strong>Claude</strong> lleva el GDScript tipado, sistemas de motor y coordinación de PRs; <strong>Gemini</strong> aporta muros, props y boards; y tras probar renders 3D, marionetas y sprites en código a ojo, <strong>PixelLab</strong> ganó en animación de personajes—limpiados, ajustados a paleta y completados en Python (Pillow).',
+          hsCapClip: 'Captura in-game de Cyclops (720p, build del 28 dic — HUD anterior). La exportación HTML5/WebGL 2 ya compila con tools/game.sh build web.',
+          hsCapImp: 'Hoja completa del Imp — animación de PixelLab desde los diseños base, más limpieza de motas, ajuste de paleta, alpha de ojos y composición de la segunda ala en Python (Pillow).',
+          hsCapBrute: 'Hoja completa del Brute — golpe de pecho, carga y derrape generado en Python (sin rig en producción).',
+          hsCapBoss: 'Combate contra el Imp King — 16 instantes con marcas de tiempo en Ashen Halls.',
+          hsTakeaway: '"La IA no sustituye la disciplina de ingeniería: la disciplina, las verificaciones automáticas y combinar cada modelo con limpieza programática en Python son lo que hace que la IA multi-agente entregue software real."',
+          hsH1: '<strong>Selección pragmática de herramientas:</strong> Se probaron PixelLab, generación con Gemini, sprites en código, renders 3D (three.js y Blender) y una marioneta 3D articulada. Evaluado a ojo, el movimiento 3D/marioneta no resultaba natural y las hojas de personaje de Gemini no aguantaban—así que <strong>PixelLab</strong> (<code>animate_image_pixminimax</code>) anima personajes y <strong>Gemini</strong> genera muros y props.',
+          hsH2: '<strong>Código antes que generación cuando encaja:</strong> Scripts en Python (Pillow) limpian píxeles sueltos, ajustan la paleta de cada personaje, restauran el alpha de ojos y generan el balanceo idle, aturdimiento, golpe cuerpo a cuerpo y derrape directamente en código. Muros y props pasan por <code>tools/art/quantize.gd</code>.',
+          hsH3: '<strong>Una única fuente de verdad y verificación:</strong> Armas, demonios, timings, colores y ratios viven en datos (<code>design/data/*.json</code> a <code>.tres</code>), con git worktrees por ticket, tests automáticos GUT, ejecuciones headless y un build HTML5/WebGL 2 de 36 MB.',
           mpBadge: 'Técnica + Tecnología',
           mpYearBadge: '2026 · Plataforma IA Interna',
           mpTitle: 'Marketplace de Plugins para Claude Code',
@@ -1857,15 +1931,13 @@
           mpH2: '<strong>Detección zero-config:</strong> La rama base, el prefijo de ticket y el stack se detectan en vivo desde git y manifiestos, resueltos mediante capas con <code>skills-config</code> y <code>doctor --fix</code>.',
           mpH3: '<strong>Cobertura de toda la organización:</strong> Plugins dedicados para Core, Mobile React Native, Backend TypeScript Serverless, QA Squad con Playwright, Producto (Jira/Confluence) y un servidor MCP para APIs internas.',
           bcBadge: 'Filosofía + Tecnología',
-          bcAngle: 'Producto Nativo iOS · Wireframing con Claude · Pipeline Unificado de Datos Nutricionales',
-          bcSummary: 'Diario nutricional rápido para iPhone en <strong>SwiftUI (iOS 26 Liquid Glass)</strong> con escaneo de códigos de barras vía <strong>VisionKit</strong>, consulta a Open Food Facts y un dataset local unificado desde <strong>4 bases públicas de composición de alimentos</strong> (USDA, CIQUAL, Fineli, CoFID). También es el proyecto donde nació mi flujo de factoría IA y el proceso de <strong>wireframing interactivo con Claude</strong>.',
-          bcMediaTitle: 'Wireframes con Claude → Pantallas iOS 26 (Próximamente)',
-          bcMediaDesc: 'Espacio reservado para mostrar los wireframes aprobados con Claude junto a las vistas finales implementadas en SwiftUI Liquid Glass.',
-          bcPillWireframes: 'Wireframes · Próximamente',
-          bcTakeaway: '"UX sin fricción respaldada por pipelines de datos limpios, wireframes aprobados antes de programar y simplicidad local-first."',
-          bcH1: '<strong>UI guiada por wireframes:</strong> Cada pantalla se diseña y aprueba primero como wireframe interactivo con Claude y después se implementa respetando layout, tipografía y ergonomía.',
-          bcH2: '<strong>Arquitectura Swift modular y testeable:</strong> La lógica de dominio vive en <code>Packages/BocadoKit</code> para ejecutar <code>swift test</code> de forma nativa en macOS sin simulador; proyectos generados con XcodeGen.',
-          bcH3: '<strong>ETL nutricional multifuente:</strong> Catálogo offline normalizado a partir de USDA FoodData Central, ANSES CIQUAL, Fineli y UK CoFID bajo ingestas de referencia de la UE.',
+          bcAngle: 'Producto Nativo iOS 26 · Swift 6 y Liquid Glass · 6.347 Alimentos Offline',
+          bcSummary: 'Diario nutricional personal para iPhone en <strong>SwiftUI y Swift 6 (iOS 26+ Liquid Glass)</strong> con escaneo de códigos de barras vía <strong>VisionKit</strong>, consulta a Open Food Facts y un dataset offline de <strong>6.347 alimentos en 8.390 formas</strong> consolidado desde 4 bases públicas (USDA, CIQUAL, Fineli, CoFID). Diseñado y construido con Claude mediante un flujo <strong>board-first</strong> donde cada pantalla se aprueba como wireframe antes de programarse.',
+          bcCap: 'Board de pantalla actual aprobado (izquierda) junto a captura del simulador iOS 26 con datos de ejemplo (derecha). Los boards se aprueban antes de programar y se actualizan tras el merge.',
+          bcTakeaway: '"Los wireframes fijan la estructura antes de escribir Swift; un único theme.json define el aspecto y 2.800 tests unitarios respaldan cada cambio."',
+          bcH1: '<strong>49 boards permanentes:</strong> Boards en escala de grises (<code>DIA-01</code>, <code>ADD-01</code>, etc.) definen estados vacíos, offline, errores, textos largos y objetivos antes de escribir código.',
+          bcH2: '<strong>Paquete Swift 6 modular y 3.100+ tests:</strong> Dominio, analítica, datos, almacenamiento, Health, inteligencia en dispositivo e interfaz viven en módulos separados, con <strong>2.799 tests unitarios</strong> en <code>BocadoKit</code> nativos en macOS más <strong>327 tests de UI</strong>.',
+          bcH3: '<strong>ETL nutricional reproducible de 4 fuentes:</strong> Consolida 11.373 registros de USDA y ANSES CIQUAL—enriquecidos con Fineli y CoFID—en <strong>6.347 alimentos (8.390 formas)</strong> desde fuentes verificadas por checksum donde los nutrientes faltantes quedan como desconocidos, nunca <code>0</code>.',
           etBadge: 'Filosofía + Tecnología',
           etAngle: 'Fuente Única de Verdad y Codegen · Tema Oscuro OKLCH Generado para 11+ Herramientas',
           etSummary: 'Familia de temas oscuros para desarrolladores (gradiente teal → brasa) diseñada desde <strong>una única paleta verificada en OKLCH</strong> y generada automáticamente para <strong>11+ entornos</strong>: iTerm2, Alacritty, Ghostty, kitty, WezTerm, Windows Terminal, Warp, tmux, VS Code, IDEs JetBrains y Claude Desktop.',
@@ -2121,6 +2193,41 @@
           const key = tab.dataset.fnView;
           fnTabs.forEach((t) => t.classList.toggle('active', t === tab));
           Object.entries(fnPanels).forEach(([name, panel]) => {
+            if (panel) panel.classList.toggle('visible', name === key);
+          });
+        });
+      });
+
+      // Hellspire Media Tabs
+      const hsTabs = document.querySelectorAll('[data-hs-view]');
+      const hsPanels = {
+        clip: document.getElementById('hsClipPanel'),
+        imp: document.getElementById('hsImpPanel'),
+        brute: document.getElementById('hsBrutePanel'),
+        boss: document.getElementById('hsBossPanel')
+      };
+      hsTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.hsView;
+          hsTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          Object.entries(hsPanels).forEach(([name, panel]) => {
+            if (panel) panel.classList.toggle('visible', name === key);
+          });
+        });
+      });
+
+      // Bocado Board vs App Tabs
+      const bcTabs = document.querySelectorAll('[data-bc-view]');
+      const bcPanels = {
+        diary: document.getElementById('bcDiaryPanel'),
+        add: document.getElementById('bcAddPanel'),
+        log: document.getElementById('bcLogPanel')
+      };
+      bcTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.bcView;
+          bcTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          Object.entries(bcPanels).forEach(([name, panel]) => {
             if (panel) panel.classList.toggle('visible', name === key);
           });
         });
