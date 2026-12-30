@@ -1038,7 +1038,12 @@
         </p>
 
         <div class="asset-frame">
-          <img src="./assets/embertide-palette.svg" alt="EmberTide OKLCH dark theme colour palette" loading="lazy" />
+          <div class="character-tabs" role="tablist" aria-label="EmberTide previews" style="margin-bottom: 12px;">
+            <button class="char-tab active" type="button" role="tab" data-et-view="terminal">Terminal (Ghostty)</button>
+            <button class="char-tab" type="button" role="tab" data-et-view="vscode">VS Code</button>
+            <button class="char-tab" type="button" role="tab" data-et-view="palette">OKLCH Palette</button>
+          </div>
+          <img id="etPreviewImg" src="./assets/embertide-terminal.svg" alt="EmberTide dark terminal theme preview" loading="lazy" />
         </div>
 
         <blockquote class="takeaway" data-i18n="etTakeaway">
@@ -1458,6 +1463,24 @@
       document.getElementById('prevStyleBtn').addEventListener('click', () => renderStyle(styleIdx - 1));
       document.getElementById('nextStyleBtn').addEventListener('click', () => renderStyle(styleIdx + 1));
       renderStyle(0);
+
+      // EmberTide Preview Tabs (Terminal / VS Code / Palette)
+      const ET_VIEWS = {
+        terminal: { src: './assets/embertide-terminal.svg', alt: 'EmberTide dark terminal theme preview' },
+        vscode: { src: './assets/embertide-vscode.svg', alt: 'EmberTide VS Code theme preview' },
+        palette: { src: './assets/embertide-palette.svg', alt: 'EmberTide OKLCH dark theme colour palette' }
+      };
+      const etTabs = document.querySelectorAll('[data-et-view]');
+      const etImg = document.getElementById('etPreviewImg');
+      etTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const view = ET_VIEWS[tab.dataset.etView];
+          if (!view || !etImg) return;
+          etImg.src = view.src;
+          etImg.alt = view.alt;
+          etTabs.forEach((t) => t.classList.toggle('active', t === tab));
+        });
+      });
     })();
   </script>
 </body>
