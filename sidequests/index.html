@@ -869,7 +869,25 @@
     }
 
     @media (max-width: 720px) {
-      .hs-cast-grid { grid-template-columns: 1fr; }
+      .hs-cast-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .hs-cast-grid::-webkit-scrollbar { display: none; }
+      .hs-actor-card {
+        flex: 0 0 74%;
+        scroll-snap-align: center;
+        padding: 12px 10px;
+      }
+      .hs-actor-canvas {
+        width: 168px;
+        height: 168px;
+      }
     }
 
     /* Bocado Huerta Dark Stage */
@@ -982,7 +1000,21 @@
     }
 
     @media (max-width: 720px) {
-      .bc-compare-grid { grid-template-columns: 1fr; }
+      .bc-compare-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .bc-stage { padding: 12px; }
+      .bc-pane { padding: 8px; border-radius: 8px; }
+      .bc-pane-label {
+        font-size: 9px;
+        margin-bottom: 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .bc-phone-wrap { border-radius: 14px; }
+      .bc-phone-wrap img { border-radius: 11px; }
     }
 
     .et-gradient-strip {
@@ -1245,8 +1277,30 @@
     footer a:hover { color: var(--accent-bright); }
 
     @media (max-width: 768px) {
-      .container { padding: 32px 18px 72px; }
-      .project-card { padding: 20px; }
+      .container { padding: 24px 14px 64px; }
+      .topbar { margin-bottom: 28px; gap: 10px; }
+      .hero { margin-bottom: 28px; }
+      .hero-sub { font-size: 14.5px; margin-bottom: 18px; }
+      .lens-bar { margin-bottom: 18px; padding-bottom: 12px; }
+      .projects-stack { gap: 16px; }
+      .project-card { padding: 18px 15px; }
+      .project-angle { font-size: 13px; margin-bottom: 10px; }
+      .project-summary { font-size: 13.5px; margin-bottom: 14px; }
+      .asset-frame { padding: 10px; margin-bottom: 14px; }
+      .hs-stage { padding: 12px; }
+      .character-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .character-tabs::-webkit-scrollbar { display: none; }
+      .char-tab { white-space: nowrap; flex-shrink: 0; }
+      .stat-strip { gap: 6px; margin-bottom: 12px; }
+      .stat-pill { font-size: 10.5px; padding: 3px 8px; }
+      .et-swatch-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .et-palette-panel { padding: 12px; }
       .compact-grid { grid-template-columns: 1fr; }
     }
 
@@ -1831,6 +1885,7 @@
         </p>
 
         <div class="asset-frame">
+          <div class="et-gradient-strip"></div>
           <div class="character-tabs" role="tablist" aria-label="Faena macOS previews" style="margin-bottom: 12px;">
             <button class="char-tab active" type="button" role="tab" data-fn-view="timeline">Daily Timeline</button>
             <button class="char-tab" type="button" role="tab" data-fn-view="menubar">Menu Bar Popover</button>
